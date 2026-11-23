@@ -1,28 +1,58 @@
-# Future Echo — Hackathon Design Thinking Documentation
+# Future Echo — Documentation Index
 
 > **Project:** Future Echo
 > **Tagline:** Meet the person you're becoming.
 > **Hackathon:** Build Your Own Website (Roxten Studios) — Nov 16–25, 2026
-> **Status:** Stage 0.1 Contradiction Review complete — 7 must-fix items identified before Stage 0.2
+> **Status:** Stage 0.2A Personalization Architecture locked — Stage 0.2B (Becoming Architecture) pending
 > **Last updated:** Nov 23, 2026
+
+---
+
+## Folder Structure (phase-based)
+
+| Folder | Phase / Contents |
+|---|---|
+| `01-discovery/` | Empathize + Define research (Agents A–E, research tasks F/G/H, opportunity mapping) |
+| `02-ideation/` | Ideation spec (Future Echo) + validated tech stack |
+| `03-narrative-foundation/` | The 4 Bibles: Narrative, Character (Deep), Story Arc, Experience Design |
+| `04-production-planning/` | Master Execution Plan, Contradiction Review (0.1), Personalization Architecture (0.2A) |
+| `05-design/` | *(Stage 3–4 outputs: art direction, design system, wireframes, high-fi screens)* |
+| `06-development/` | *(Stage 5–7 outputs: architecture, assets, implementation)* |
+| `07-launch/` | *(Stage 8–12 outputs: polish, judge engineering, submission, release)* |
+
+Empty folders are placeholders for upcoming phases. New docs should be added to the matching phase folder.
 
 ---
 
 ## Navigation
 
+### 01-discovery/
+| Document | Purpose |
+|---|---|
+| [Empathize Research](./01-discovery/empathize-research.md) | Agents A–E findings: hackathon winners, Gen Z complaints, AI gaps, emotional products, UI trends |
+| [Define Phase](./01-discovery/define-phase.md) | Opportunity mapping, scoring, concept selection, "Memory × Future" gap |
+| [Research Tasks F/G/H](./01-discovery/research-tasks.md) | Decision psychology, memorable websites, immersive web tech |
+
+### 02-ideation/
+| Document | Purpose |
+|---|---|
+| [Ideation — Future Echo](./02-ideation/ideation-future-echo.md) | Full product spec: emotional arc, 7 scenes, visual identity, demo script |
+| [Tech Stack & Architecture](./02-ideation/tech-stack.md) | Validated stack, wiring, performance rules, hackathon scope |
+
+### 03-narrative-foundation/
 | # | Document | Purpose |
 |---|---|---|
-| 01 | [Empathize Research](./01-empathize-research.md) | Agents A–E findings: hackathon winners, Gen Z complaints, AI gaps, emotional products, UI trends |
-| 02 | [Define Phase](./02-define-phase.md) | Opportunity mapping, scoring, concept selection, "Memory × Future" gap |
-| 03 | [Research Tasks F/G/H](./03-research-tasks.md) | Decision psychology, memorable websites, immersive web tech |
-| 04 | [Ideation — Future Echo](./04-ideation-future-echo.md) | Full product spec: emotional arc, 7 scenes, visual identity, demo script |
-| 05 | [Tech Stack & Architecture](./05-tech-stack.md) | Validated stack, wiring, performance rules, hackathon scope |
-| 06 | [Narrative Bible](./06-narrative-bible.md) | Core theme, message, world rules, symbol system |
-| 07 | [Character Bible](./07-character-bible.md) | Present You, The Echo, The Silence, The Futures — voices & roles |
-| 08 | [Story Arc Bible](./08-story-arc-bible.md) | 7 chapters, emotional arc, transitions, narrative objectives |
-| 09 | [Experience Design Bible](./09-experience-design-bible.md) | Visual/motion/sound/interaction language, composition, memory & judge strategy |
-| 10 | [Master Execution Plan](./10-master-execution-plan.md) | Stages 0–12 production plan, recommended execution order |
-| 11 | [Contradiction Review (Stage 0.1)](./11-contradiction-review.md) | v1.0 critical audit: contradictions, missing systems, approval status |
+| 01 | [Narrative Bible](./03-narrative-foundation/01-narrative-bible.md) | Core theme, message, world rules, symbol system |
+| 02 | [Character Bible (Deep)](./03-narrative-foundation/02-character-bible.md) | Traveler, Echo, Silence, Futures — voices, matrix, dialogue framework |
+| 03 | [Story Arc Bible](./03-narrative-foundation/03-story-arc-bible.md) | 7 chapters, emotional arc, transitions, narrative objectives |
+| 04 | [Experience Design Bible](./03-narrative-foundation/04-experience-design-bible.md) | Visual/motion/sound/interaction language, composition, memory & judge strategy |
+
+### 04-production-planning/
+| Document | Purpose |
+|---|---|
+| [Master Execution Plan](./04-production-planning/master-execution-plan.md) | Stages 0–12 production plan, recommended execution order |
+| [Contradiction Review (Stage 0.1)](./04-production-planning/contradiction-review.md) | v1.0 critical audit: contradictions, missing systems, approval status |
+| [Personalization Architecture (Stage 0.2A)](./04-production-planning/personalization-architecture.md) | 10-layer cognitive engine: archetypes, fear, futures, consequence, echo, letter, replay, trust |
 
 ---
 
