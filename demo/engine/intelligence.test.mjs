@@ -8,7 +8,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { buildIdentity } from "./identity.js";
+import { buildIdentity, fearIntensity, FEAR_TIERS } from "./identity.js";
 import { buildEcho } from "./echo.js";
 import { buildLetter, auditLetter, letterWordCount, LETTER_PARTS, LETTER_WORDS } from "./letter.js";
 import { suggestPromises } from "./promise.js";
@@ -235,4 +235,51 @@ test("medical, financial, legal and ultimatum language is refused", () => {
 test("the authored library never trips a guardrail", () => {
   const surfaces = [echo.turns.map((turn) => turn.text).join(" "), letter.paragraphs.join(" "), letter.handwritten];
   for (const text of surfaces) assert.equal(hasBannedContent(text), false, text.slice(0, 80));
+});
+
+/* ---------------- 6.4 intensity ---------------- */
+
+test("intensity is a tier with boundaries, not a free number", () => {
+  const tierAt = (confidence) => {
+    const probe = { fear: { primary: "regret", confidence: { regret: confidence } } };
+    return fearIntensity(probe).tier;
+  };
+  assert.equal(tierAt(40), "steady");
+  assert.equal(tierAt(55), "present");
+  assert.equal(tierAt(74), "present");
+  assert.equal(tierAt(75), "acute");
+  assert.equal(tierAt(100), "acute");
+  assert.deepEqual(FEAR_TIERS.map((tier) => tier.id), ["steady", "present", "acute"]);
+});
+
+test("intensity never leaves 0..1 even with a hostile confidence", () => {
+  assert.equal(fearIntensity({ fear: { primary: "x", confidence: { x: 400 } } }).value, 1);
+  assert.equal(fearIntensity({ fear: { primary: "x", confidence: {} } }).value, 0);
+  assert.equal(fearIntensity(null).value, 0);
+});
+
+test("at acute intensity the smallest promise is suggested first", () => {
+  const calm = buildIdentity({ ...profile, fear: "I am afraid of wasted potential." });
+  const acute = buildIdentity({ ...profile, fear: "I am afraid of wasted potential." });
+  acute.fear.confidence[acute.fear.primary] = 92;
+
+  assert.notEqual(fearIntensity(calm).tier, "acute");
+  assert.equal(fearIntensity(acute).tier, "acute");
+
+  const acuteSuggestions = suggestPromises({ identity: acute, futureId: "brave" });
+  const lengths = acuteSuggestions.map((line) => line.length);
+  assert.deepEqual(lengths, [...lengths].sort((a, b) => a - b));
+  assert.equal(acuteSuggestions.length, 3);
+});
+
+test("the same three promises are offered at every intensity", () => {
+  const calm = buildIdentity(profile);
+  const acute = buildIdentity(profile);
+  acute.fear.confidence[acute.fear.primary] = 90;
+
+  const sortKey = (list) => [...list].sort().join("|");
+  assert.equal(
+    sortKey(suggestPromises({ identity: calm, futureId: "brave" })),
+    sortKey(suggestPromises({ identity: acute, futureId: "brave" })),
+  );
 });

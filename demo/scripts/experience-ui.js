@@ -6,6 +6,7 @@
    ============================================================ */
 
 import { Experience } from "../engine/index.js";
+import { createSceneEngine } from "./scene-engine.js";
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -61,25 +62,43 @@ function chrome(stepId) {
 
 let keyCleanup = null;
 
-function render(stepId) {
-  const view = views[stepId];
-  if (!view) throw new Error("Unknown step: " + stepId);
+let echoStop = null;
 
-  if (keyCleanup) {
-    keyCleanup();
-    keyCleanup = null;
+// 5.2 / 7.3 — scenes own their lifecycle; the engine owns the ordering.
+// Built lazily because `views` is declared below this point.
+let sceneEngine = null;
+
+function getSceneEngine() {
+  if (!sceneEngine) {
+    sceneEngine = createSceneEngine({
+      views,
+      mount(view, stepId) {
+        if (keyCleanup) {
+          keyCleanup();
+          keyCleanup = null;
+        }
+
+        stage.innerHTML = view.html;
+        window.FutureEchoStars?.scan(stage);
+        chrome(stepId);
+
+        if (view.mount) view.mount();
+
+        const focusTarget = stage.querySelector("[data-focus]");
+        if (focusTarget) focusTarget.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      },
+    });
   }
+  return sceneEngine;
+}
 
-  const { html, mount } = view();
-  stage.innerHTML = html;
-  window.FutureEchoStars?.scan(stage);
-  chrome(stepId);
-
-  if (mount) mount();
-
-  const focusTarget = stage.querySelector("[data-focus]");
-  if (focusTarget) focusTarget.focus({ preventScroll: true });
-  window.scrollTo(0, 0);
+function render(stepId) {
+  return getSceneEngine()
+    .show(stepId)
+    .catch((error) => {
+      console.error("Scene failed:", stepId, error);
+    });
 }
 
 /* ---------------- views ---------------- */
@@ -469,7 +488,12 @@ const views = {
           </div>
         </section>`,
       mount() {
-        runConversation(plan.turns);
+        echoStop = runConversation(plan.turns);
+      },
+      // Stop the typewriter when the scene is left: no timer writes into a dead DOM.
+      exit() {
+        if (echoStop) echoStop();
+        echoStop = null;
       },
     };
   },
@@ -498,7 +522,10 @@ const views = {
           </div>
         </section>`,
       mount() {
-        document.getElementById("continue").addEventListener("click", () => render("promise"));
+        document.getElementById("continue").addEventListener("click", () => {
+          exp.markLetterRead();
+          render("promise");
+        });
         document.getElementById("save").addEventListener("click", () => {
           const blob = new Blob([toPlainLetter(letter)], { type: "text/plain" });
           const url = URL.createObjectURL(blob);
@@ -748,6 +775,10 @@ function choiceStep({ step, key, eyebrow, title, sub, options, next, cta }) {
 /* ---------------- echo playback ---------------- */
 
 function runConversation(turns) {
+  let typing = null;
+  const type = (element, text, done) => {
+    typing = typeInto(element, text, done);
+  };
   const speaker = document.getElementById("speaker");
   const line = document.getElementById("line");
   const dots = document.getElementById("dots");
@@ -776,7 +807,7 @@ function runConversation(turns) {
     line.textContent = "";
     marks.forEach((mark, position) => mark.classList.toggle("done", position < index));
 
-    typeInto(line, turn.text, () => {
+    type(line, turn.text, () => {
       index += 1;
       actions.innerHTML = "";
 
@@ -812,13 +843,17 @@ function runConversation(turns) {
   keyCleanup = () => window.removeEventListener("keydown", onKey);
 
   show();
+
+  return () => {
+    if (typing) window.clearInterval(typing);
+  };
 }
 
 function typeInto(element, text, done) {
   if (reduceMotion) {
     element.textContent = text;
     done();
-    return;
+    return null;
   }
 
   let position = 0;
@@ -830,6 +865,8 @@ function typeInto(element, text, done) {
       done();
     }
   }, 16);
+
+  return timer;
 }
 
 function toPlainLetter(letter) {
@@ -884,7 +921,16 @@ function renderDev() {
       }`
     : `<div class="row"><span>quality</span><span>nothing generated yet</span></div>`;
 
+  const analytics = exp.analytics ? exp.analytics.summary() : null;
+  const analyticsRows = analytics
+    ? `
+      <div class="row"><span>chapters</span><span>${analytics.chaptersCompleted}/8</span></div>
+      <div class="row"><span>KPIs</span><span>echo ${analytics.kpis.reachedEcho ? "yes" : "no"} · promise ${analytics.kpis.promiseCreated ? "yes" : "no"}</span></div>`
+    : `<div class="row"><span>events</span><span>not recording</span></div>`;
+
   devpanel.innerHTML = `
+    <h3>Analytics (5.9)</h3>
+    ${analyticsRows}
     <h3>State (2.6)</h3>
     <div class="row"><span>machine</span><span>${esc(snapshot.state)}</span></div>
     <div class="row"><span>documented budget</span><span>${esc(snapshot.chapters.documentedBudget)}s</span></div>

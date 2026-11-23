@@ -21,7 +21,7 @@ No dependencies. Fonts load from Fontshare/Google with system fallbacks; the dem
 The journey (`experience.html`) is a single page and needs the server, because the engine is loaded as ES modules. Frames work straight from disk.
 
 ```bash
-cd demo && node --test engine/*.test.mjs   # 46 engine + intelligence tests, no DOM needed
+cd demo && node --test engine/*.test.mjs scripts/*.test.mjs plan/*.test.mjs   # 64 tests, no DOM needed
 cd demo && node --test system/*.test.mjs   # 27 design-system tests
 cd demo && node --test screens/*.test.mjs  # 24 screen-registry tests
 cd demo && node tools/smoke.mjs            # walks all 16 scenes in headless Chrome
@@ -46,7 +46,9 @@ The smoke test starts its own Chrome against the served page, clicks the real bu
 | `screens/` | **Stage 4 screen registry**: 17 screens, production manifest, QA board, 24 tests |
 | `engine/*.js` | Pure ESM experience engine (no DOM): profile, identity, futures, echo, letter, promise, capsule, state machine |
 | `engine/engine.test.mjs` | 24 tests over the engine |
-| `engine/intelligence.test.mjs` | 22 Stage 6 tests: prompt contracts, evaluation rubric, guardrails |
+| `engine/analytics.test.mjs` | 6 Stage 5.9 tests: event log, KPIs, privacy, cap |
+| `engine/intelligence.test.mjs` | 26 Stage 6 tests: prompt contracts, evaluation rubric, guardrails, intensity |
+
 | `engine/prompts.js` | The chained prompt library: system prompt, payload, output schema, validator per engine |
 | `engine/evaluate.js` | Stage 6.11 scoring: voice, prediction risk, narrative, personalization, becoming |
 | `engine/guardrails.js` | Seven named guardrail categories shared by the Echo and the letter |
@@ -87,6 +89,14 @@ What changed because of it:
 - The **promise** engine now rejects goals: "I will become successful" fails, "I will talk to one potential customer" passes.
 
 The dev panel (`#devToggle`) shows the live scores.
+
+## The scene engine (`scripts/scene-engine.js`)
+
+Stage 5.2 and 7.3 implemented: a scene owns view, motion, audio, actions and transition, and the engine guarantees `previous.exit → next.preload → mount → next.enter`. Covered by `scripts/scene-engine.test.mjs` (6 tests).
+
+## The plan module (`plan/`)
+
+Stage 7 as data: repository, folders, scenes, stores, sprints, build order, exit criteria and the canonical demo script. `plan/plan.test.mjs` (2 tests) proves the plan is consistent and that the canonical demo runs end to end through the engine.
 
 ## The screen registry (`screens/`)
 

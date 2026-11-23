@@ -10,6 +10,26 @@
 
 const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
 
+/** Stage 6.4: intensity is a tier, not a number to display. */
+export const FEAR_TIERS = [
+  { id: "steady", min: 0, max: 0.55, meaning: "The fear is present but not driving." },
+  { id: "present", min: 0.55, max: 0.75, meaning: "The fear shapes decisions at the edges." },
+  { id: "acute", min: 0.75, max: 1, meaning: "The fear is steering; start with the smallest step." },
+];
+
+export const ACUTE_COMPLETION = 0.75;
+
+export function fearIntensity(identity) {
+  const value = Number(identity?.fear?.confidence?.[identity.fear.primary] || 0) / 100;
+  const ratio = clamp(Number.isFinite(value) ? value : 0, 0, 1);
+  const tier = ratio >= ACUTE_COMPLETION ? "acute" : ratio >= 0.55 ? "present" : "steady";
+  return {
+    value: Number(ratio.toFixed(2)),
+    tier,
+    meaning: FEAR_TIERS.find((entry) => entry.id === tier).meaning,
+  };
+}
+
 /** Match a stem at a word start: "build" hits "building" and "builder", never "startup" for "art". */
 function countHits(text, stems) {
   let hits = 0;

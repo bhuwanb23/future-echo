@@ -62,8 +62,11 @@
       canvas.height = Math.floor(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+      // 5.7 particle budget: <=3000 desktop, <=800 on a phone. A count is a
+      // ceiling, not a hope: scenes may ask for more than the device allows.
+      const budget = window.innerWidth < 768 ? 800 : 3000;
       const scaled = Math.round(COUNT * Math.min(1, (w * h) / (1440 * 1024)));
-      const count = Math.max(50, scaled + Math.round(COUNT * 0.15));
+      const count = Math.min(budget, Math.max(50, scaled + Math.round(COUNT * 0.15)));
       stars = Array.from({ length: count }, () => makeStar());
       draw(0);
     }

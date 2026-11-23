@@ -8,6 +8,7 @@
    ============================================================ */
 
 import { PROMISE_SEEDS } from "./futures.js";
+import { fearIntensity } from "./identity.js";
 
 export const WEEKLY_ACTION = {
   explorer: "I will reach out to one new person this week.",
@@ -41,6 +42,14 @@ export function suggestPromises({ identity, futureId } = {}) {
   const anchor = WEEKLY_ACTION[identity?.primary] || "I will do one small thing this week.";
 
   const candidates = [futureSeeds[0], futureSeeds[1], anchor].filter(Boolean);
+
+  // 6.4: at acute intensity the smallest step leads. Same three suggestions,
+  // ordered by cost, so the first thing read is the cheapest thing to do.
+  const intensity = fearIntensity(identity);
+  if (intensity.tier === "acute") {
+    candidates.sort((a, b) => a.length - b.length);
+  }
+
   const seen = new Set();
   const suggestions = [];
 

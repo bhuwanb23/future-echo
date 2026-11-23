@@ -16,7 +16,8 @@ import { buildEcho, auditEchoPlan } from "./echo.js";
 import { buildLetter, fallbackLetter, auditLetter } from "./letter.js";
 import { suggestPromises, validatePromise, PROMISE_LIMIT } from "./promise.js";
 import { capsuleDate, returnVisit, CAPSULE_DAYS } from "./capsule.js";
-import { evaluateAll } from "./evaluate.js";
+import { evaluateAll, evaluateLetter } from "./evaluate.js";
+import { createAnalytics, EVENTS } from "./analytics.js";
 import {
   createMachine,
   advance,
@@ -62,8 +63,9 @@ export const AI_TRIGGERS = [
 ];
 
 export class Experience {
-  constructor({ profile, storage, now } = {}) {
+  constructor({ profile, storage, now, analytics } = {}) {
     this.storage = storage || createStorage(typeof window !== "undefined" ? window : null);
+    this.analytics = analytics || createAnalytics(typeof window !== "undefined" ? window : null, { now: now || (() => new Date()) });
     this.now = now || (() => new Date());
     this.profile = profile || this.storage.load() || createProfile();
     this.fallbacks = [];
@@ -71,6 +73,11 @@ export class Experience {
     const state = deriveState(this.profile);
     this.machine = { ...createMachine(), state, history: [state] };
     this.storage.save(this.profile);
+  }
+
+  /** 5.9: ids and counts only. Never the dream, the fear or the promise text. */
+  track(name, props = {}, options = {}) {
+    return this.analytics ? this.analytics.record(name, props, options) : null;
   }
 
   /* ---------------- state ---------------- */
@@ -157,6 +164,7 @@ export class Experience {
 
     if (this.state === "REFLECTION") this.machine = { ...this.machine, state: "ANALYSIS", history: [...this.machine.history, "ANALYSIS"] };
 
+    this.track(EVENTS.chapterCompleted, { chapter: "reflection" }, { once: true });
     this.persist();
     return identity;
   }
@@ -181,6 +189,9 @@ export class Experience {
 
     this.profile.futureSelection = futureId;
     this.machine = { ...this.machine, state: "ECHO", history: [...this.machine.history, "FUTURE_EXPERIENCE", "ECHO"] };
+
+    this.track(EVENTS.chapterCompleted, { chapter: "fracture" }, { once: true });
+    this.track(EVENTS.futureSelected, { future: futureId }, { once: true });
     this.persist();
     return consequences;
   }
@@ -207,6 +218,10 @@ export class Experience {
 
     this.profile.echoDialogue = plan.turns;
     if (this.state !== "ECHO") this.machine = { ...this.machine, state: "ECHO", history: [...this.machine.history, "ECHO"] };
+
+    this.track(EVENTS.chapterCompleted, { chapter: "waiting" }, { once: true });
+    // 5.9 success metric: the user stayed long enough to meet the Echo.
+    this.track(EVENTS.reachedEcho, {}, { once: true });
     this.persist();
     return plan;
   }
@@ -224,19 +239,38 @@ export class Experience {
       futureId: this.profile.futureSelection,
     });
 
-    if (auditLetter(letter).length) {
-      this.fallbacks.push({ module: "letter", problems: auditLetter(letter) });
+    // Stage 6.8 "otherwise regenerate" + 6.12 Level 2: if the assembled letter
+    // fails its audit or the quality rubric, ship the static narrative instead.
+    const audit = auditLetter(letter);
+    const evaluation = evaluateLetter(letter, { profile: this.profile, identity: this.profile.archetype });
+    if (audit.length || !evaluation.ok) {
+      this.fallbacks.push({
+        module: "letter",
+        level: 2,
+        problems: audit,
+        quality: { voice: evaluation.voiceScore, personalization: evaluation.personalizationScore },
+      });
       letter = fallbackLetter({
         profile: this.profile,
         identity: this.profile.archetype,
         futureId: this.profile.futureSelection,
       });
+      letter.fallbackLevel = 2;
     }
 
     this.profile.letter = letter;
     if (this.state !== "LETTER") this.machine = { ...this.machine, state: "LETTER", history: [...this.machine.history, "LETTER"] };
+    this.track(EVENTS.chapterCompleted, { chapter: "echo" }, { once: true });
     this.persist();
     return letter;
+  }
+
+  /** 5.9 letter read completion: called when the user leaves the letter. */
+  markLetterRead() {
+    if (!this.profile.letter) return null;
+    this.track(EVENTS.letterRead, {}, { once: true });
+    this.track(EVENTS.chapterCompleted, { chapter: "letter" }, { once: true });
+    return this.analytics ? this.analytics.summary() : null;
   }
 
   /* ---------------- trigger 4: promise ---------------- */
@@ -255,6 +289,8 @@ export class Experience {
 
     this.profile.promise = check.value;
     if (this.state !== "PROMISE") this.machine = { ...this.machine, state: "PROMISE", history: [...this.machine.history, "PROMISE"] };
+    this.track(EVENTS.promiseSubmitted, {}, { once: true });
+    this.track(EVENTS.chapterCompleted, { chapter: "promise" }, { once: true });
     this.persist();
     return check.value;
   }
@@ -269,6 +305,8 @@ export class Experience {
 
     this.profile.capsuleDate = capsuleDate(Number(days), this.now());
     if (this.state !== "CAPSULE") this.machine = { ...this.machine, state: "CAPSULE", history: [...this.machine.history, "CAPSULE"] };
+    this.track(EVENTS.capsuleCreated, { days: Number(days) }, { once: true });
+    this.track(EVENTS.chapterCompleted, { chapter: "capsule" }, { once: true });
     this.persist();
     return this.profile.capsuleDate;
   }
@@ -280,6 +318,7 @@ export class Experience {
     this.profile.completedAt = this.now().toISOString();
     this.profile.visits = Number(this.profile.visits || 0) + 1;
     this.machine = { ...this.machine, state: "COMPLETE", history: [...this.machine.history, "COMPLETE"] };
+    this.track(EVENTS.chapterCompleted, { chapter: "ending" }, { once: true });
     this.persist();
     return this.profile;
   }
@@ -288,12 +327,31 @@ export class Experience {
     return returnVisit(this.profile, this.now());
   }
 
+  /* ---------------- Stage 6.12 fallback notice ---------------- */
+
+  /**
+   * The copy the UI shows when a regeneration actually happened.
+   * Returns null on the happy path so the notice never appears in demo.
+   */
+  fallbackNotice() {
+    if (!this.fallbacks.length) return null;
+    const last = this.fallbacks[this.fallbacks.length - 1];
+    return {
+      module: last.module,
+      level: last.level || 1,
+      copy:
+        last.module === "letter"
+          ? "A simpler version of this letter was sent."
+          : "A quieter version of this moment was used.",
+    };
+  }
+
   /* ---------------- Stage 6.11 quality gate ---------------- */
 
   /**
    * Scores what was generated, against the same rubric the tests use.
-   * The demo keeps the result rather than regenerating: the authored
-   * library is the Stage 6.12 fallback, and it is graded as such.
+   * The letter is gated at generation time (writeLetter), so a failing
+   * letter is already replaced before it reaches this report.
    */
   quality() {
     return evaluateAll({
