@@ -3,7 +3,7 @@
 > **Project:** Future Echo
 > **Tagline:** Meet the person you're becoming.
 > **Hackathon:** Build Your Own Website (Roxten Studios) — Nov 16–25, 2026
-> **Status:** Stages 0–4 documented + throwaway demo built from them: frame kit, Stage 2 engine and playable journey, Stage 3 design system, Stage 4 screen registry and production board — next: Stage 5 Technical Architecture & Engineering Design
+> **Status:** Stages 0–6 documented + throwaway demo built from them: frame kit, Stage 2 engine and playable journey, Stage 3 design system, Stage 4 screen registry, Stage 6 prompt contracts, evaluation and guardrails — next: Stage 7 Engineering Execution & Development Planning
 > **Last updated:** Nov 23, 2026
 
 ---
@@ -17,10 +17,10 @@
 | `03-narrative-foundation/` | The 4 Bibles: Narrative, Character (Deep), Story Arc, Experience Design |
 | `04-production-planning/` | Master Execution Plan (root) + stage-0/1/2 subfolders (validation, narrative production, experience architecture) |
 | `05-design/` | *(Stage 3–4 outputs: art direction, design system, wireframes, high-fi screens)* |
-| `06-development/` | *(Stage 5–7 outputs: architecture, assets, implementation)* |
+| `06-development/` | Stage 5 Technical Architecture (5.1–5.11) + Stage 6 AI Intelligence Layer (6.1–6.13) |
 | `07-launch/` | *(Stage 8–12 outputs: polish, judge engineering, submission, release)* |
 
-Empty folders are placeholders for upcoming phases. New docs should be added to the matching phase folder.
+`07-launch/` is still a placeholder for the launch phases. New docs should be added to the matching phase folder.
 
 ---
 
@@ -150,6 +150,48 @@ cd demo && node tools/screens-smoke.mjs    # checks the Stage 4 QA board
 | [2.9-replay-architecture.md](./04-production-planning/stage-2-experience-architecture/2.9-replay-architecture.md) | 4 return visits: potential/progress/transformation/legacy |
 | [2.10-production-blueprint.md](./04-production-planning/stage-2-experience-architecture/2.10-production-blueprint.md) | 7 engineering modules, 4 architectural risks, completion status |
 | [2.11-stage-2-contradictions-resolved.md](./04-production-planning/stage-2-experience-architecture/2.11-stage-2-contradictions-resolved.md) | Tie-breaker for 2.1–2.10: budget arithmetic, the fifth input, the ending chapter, the archetype set |
+
+### 06-development/
+| Document | Purpose |
+|---|---|
+| [Stage 5 – Technical Architecture (folder)](./06-development/stage-5-technical-architecture/) | 11 sub-phase files: system, scenes, state, AI, prompts, persistence, performance, security, analytics, deployment, conformance |
+
+#### Stage 5 sub-phases (`06-development/stage-5-technical-architecture/`)
+| File | Phase |
+|---|---|
+| [5.1-system-architecture.md](./06-development/stage-5-technical-architecture/5.1-system-architecture.md) | System architecture: engineering principles, orchestrator, frontend stack, why this architecture |
+| [5.2-scene-engine-architecture.md](./06-development/stage-5-technical-architecture/5.2-scene-engine-architecture.md) | Scene contract, scene registry, orchestrator responsibilities and pseudo-flow |
+| [5.3-state-management-architecture.md](./06-development/stage-5-technical-architecture/5.3-state-management-architecture.md) | Zustand rationale, four stores, persistence scope |
+| [5.4-ai-orchestration-architecture.md](./06-development/stage-5-technical-architecture/5.4-ai-orchestration-architecture.md) | The AI-never-controls-navigation rule, pipeline, four trigger points |
+| [5.5-prompt-engineering-architecture.md](./06-development/stage-5-technical-architecture/5.5-prompt-engineering-architecture.md) | Layered prompts A–E and their outputs |
+| [5.6-persistence-architecture.md](./06-development/stage-5-technical-architecture/5.6-persistence-architecture.md) | localStorage schema, Supabase tables, capsule strategy |
+| [5.7-performance-architecture.md](./06-development/stage-5-technical-architecture/5.7-performance-architecture.md) | FPS and load targets, single canvas, scene-based loading, particle budgets |
+| [5.8-security-privacy-architecture.md](./06-development/stage-5-technical-architecture/5.8-security-privacy-architecture.md) | Minimum data, input sanitisation, AI safety layer, Echo prohibitions |
+| [5.9-analytics-architecture.md](./06-development/stage-5-technical-architecture/5.9-analytics-architecture.md) | Five tracked events, emotional KPI system |
+| [5.10-deployment-architecture.md](./06-development/stage-5-technical-architecture/5.10-deployment-architecture.md) | Environments, AI hosting options, milestones E1–E6, readiness audit |
+| [5.11-stage-5-contradictions-resolved.md](./06-development/stage-5-technical-architecture/5.11-stage-5-contradictions-resolved.md) | Tie-breaker: five-field payload, ageBracket naming, stage model, one persisted record, budgets, enforced Echo safety |
+
+### 06-development/ — Stage 6
+| Document | Purpose |
+|---|---|
+| [Stage 6 – AI Intelligence Layer (folder)](./06-development/stage-6-ai-intelligence/) | 13 sub-phase files: philosophy, prompt architecture, seven engines, safety, evaluation, fallback, conformance |
+
+#### Stage 6 sub-phases (`06-development/stage-6-ai-intelligence/`)
+| File | Phase |
+|---|---|
+| [6.1-intelligence-philosophy.md](./06-development/stage-6-ai-intelligence/6.1-intelligence-philosophy.md) | Narrative reflection engine, not an advisor; "a possible future", never "your future" |
+| [6.2-prompt-architecture.md](./06-development/stage-6-ai-intelligence/6.2-prompt-architecture.md) | Chained prompts, the four-part contract shape, chain invariants |
+| [6.3-identity-analysis-engine.md](./06-development/stage-6-ai-intelligence/6.3-identity-analysis-engine.md) | Five-input payload, seven archetypes, confidence, system prompt |
+| [6.4-fear-intelligence-engine.md](./06-development/stage-6-ai-intelligence/6.4-fear-intelligence-engine.md) | Six fear categories, intensity, what intensity affects |
+| [6.5-becoming-intelligence-engine.md](./06-development/stage-6-ai-intelligence/6.5-becoming-intelligence-engine.md) | Five stages, adjacent nextStage, transformation not personality |
+| [6.6-future-construction-engine.md](./06-development/stage-6-ai-intelligence/6.6-future-construction-engine.md) | Trajectories not outcomes; theme, coreLesson, risk, possibility |
+| [6.7-echo-intelligence-engine.md](./06-development/stage-6-ai-intelligence/6.7-echo-intelligence-engine.md) | Memory → Recognition → Perspective → Truth → Invitation, temperature 0.7 |
+| [6.8-letter-intelligence-engine.md](./06-development/stage-6-ai-intelligence/6.8-letter-intelligence-engine.md) | Eight parts, 400–700 words, 300–900 hard limits, letter rubric |
+| [6.9-promise-intelligence-engine.md](./06-development/stage-6-ai-intelligence/6.9-promise-intelligence-engine.md) | Micro-actions, not goals; dream + fear + habit + future |
+| [6.10-safety-and-guardrails.md](./06-development/stage-6-ai-intelligence/6.10-safety-and-guardrails.md) | Forbidden topics, predictions and style; approved tone |
+| [6.11-evaluation-and-quality.md](./06-development/stage-6-ai-intelligence/6.11-evaluation-and-quality.md) | Five quality tests, thresholds, evaluation schema |
+| [6.12-fallback-architecture.md](./06-development/stage-6-ai-intelligence/6.12-fallback-architecture.md) | Cached templates, static narrative, cost architecture |
+| [6.13-stage-6-contradictions-resolved.md](./06-development/stage-6-ai-intelligence/6.13-stage-6-contradictions-resolved.md) | Tie-breaker: five-field payload, confidence scales, the Echo rewrite, the 104-word letter, rubric mapping |
 
 ---
 

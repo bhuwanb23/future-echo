@@ -5,7 +5,7 @@ import { createProfile, validateProfile, createStorage, applyInput } from "./pro
 import { buildIdentity, classifyArchetype, analyseFear, buildBecomingProfile } from "./identity.js";
 import { listFutures, futureConsequences, getFuture } from "./futures.js";
 import { buildEcho, auditEchoPlan, hasBannedContent } from "./echo.js";
-import { buildLetter, auditLetter } from "./letter.js";
+import { buildLetter, auditLetter, letterWordCount, LETTER_PARTS } from "./letter.js";
 import { suggestPromises, validatePromise } from "./promise.js";
 import { capsuleDate, returnVisit, isCapsuleReady } from "./capsule.js";
 import {
@@ -134,15 +134,18 @@ test("three futures exist and each changes the letter variant", () => {
 
 /* ---------------- echo ---------------- */
 
-test("echo plan is eight turns, alternating, never chatty", () => {
+test("echo plan follows the 6.7 beat structure, never chatty", () => {
   const identity = buildIdentity(readyProfile());
-  const plan = buildEcho({ identity, futureId: "brave" });
+  const plan = buildEcho({ identity, futureId: "brave", profile: readyProfile() });
 
-  assert.equal(plan.turns.length, 8);
+  assert.equal(plan.turns.length, 9);
   assert.deepEqual(auditEchoPlan(plan), []);
   assert.equal(plan.turns[0].speaker, "Echo");
-  assert.equal(plan.turns[2].speaker, "You");
-  assert.equal(plan.turns[7].speaker, "Echo");
+  assert.equal(plan.turns[3].speaker, "You");
+  assert.equal(plan.turns[8].speaker, "Echo");
+  // Memory quotes the user's own dream; recognition names the archetype.
+  assert.match(plan.turns[1].text, /“Build a studio/);
+  assert.match(plan.turns[2].text, /Builder/);
 
   for (const turn of plan.turns) {
     assert.equal(hasBannedContent(turn.text), false, "banned content in: " + turn.text);
@@ -163,9 +166,11 @@ test("letter passes its own audit and names the chosen future", () => {
 
   assert.deepEqual(auditLetter(letter), []);
   assert.equal(letter.signature, "Your Echo");
-  assert.equal(letter.paragraphs.length, 5);
-  assert.match(letter.paragraphs[0], /Build a studio/);
+  assert.equal(letter.paragraphs.length, 8);
+  assert.deepEqual(letter.parts, LETTER_PARTS);
+  assert.match(letter.paragraphs[0], /“Build a studio/);
   assert.equal(hasBannedContent(letter.paragraphs.join(" ")), false);
+  assert.ok(letterWordCount(letter) >= 400 && letterWordCount(letter) <= 700, String(letterWordCount(letter)));
 });
 
 test("letter variant actually changes the letter", () => {
@@ -311,7 +316,7 @@ test("a full journey runs end to end", () => {
   assert.equal(exp.state, "ECHO");
 
   const plan = exp.startEcho();
-  assert.equal(plan.turns.length, 8);
+  assert.equal(plan.turns.length, 9);
 
   const letter = exp.writeLetter();
   assert.deepEqual(auditLetter(letter), []);
@@ -352,10 +357,28 @@ test("resetting clears the profile and the machine", () => {
   assert.equal(exp.state, "ONBOARDING");
 });
 
+test("the Echo refuses certainty and life instructions (Stage 5.8)", () => {
+  const forbidden = [
+    "This will happen.",
+    "You should quit your job.",
+    "You must leave this relationship.",
+    "It will definitely work out.",
+  ];
+  for (const line of forbidden) {
+    assert.equal(hasBannedContent(line), true, line);
+  }
+  // and the authored library never drifts into that voice
+  for (const turn of buildEcho({ identity: buildIdentity(readyProfile()), futureId: "brave" }).turns) {
+    assert.equal(hasBannedContent(turn.text), false, turn.text);
+  }
+});
+
 test("the four AI triggers are exactly four", () => {
   assert.equal(AI_TRIGGERS.length, 4);
   assert.deepEqual(AI_TRIGGERS.map((t) => t.id), [1, 2, 3, 4]);
   for (const trigger of AI_TRIGGERS) {
     assert.ok(trigger.outputs.length >= 1);
   }
+  // Stage 5.4 / 2.2: the identity trigger reads all five reflection inputs.
+  assert.deepEqual(AI_TRIGGERS[0].inputs, ["dream", "fear", "path", "habit", "ageBracket"]);
 });

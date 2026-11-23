@@ -864,11 +864,33 @@ function renderDev() {
       <div class="row"><span>stage</span><span>${esc(identity.stage.name)}</span></div>`
     : `<div class="row"><span>identity</span><span>not derived yet</span></div>`;
 
+  const quality = exp.profile.letter ? exp.quality() : null;
+  const qualityRows = quality
+    ? `
+      ${
+        quality.letter
+          ? `<div class="row"><span>letter</span><span>voice ${quality.letter.voiceScore} · personal ${quality.letter.personalizationScore} · risk ${quality.letter.predictionRisk}</span></div>`
+          : ""
+      }
+      ${
+        quality.echo
+          ? `<div class="row"><span>echo</span><span>voice ${quality.echo.voiceScore} · narrative ${quality.echo.narrativeScore} · risk ${quality.echo.predictionRisk}</span></div>`
+          : ""
+      }
+      ${
+        quality.promise
+          ? `<div class="row"><span>promise</span><span>${quality.promise.ok ? "action" : "flagged"} · voice ${quality.promise.voiceScore}</span></div>`
+          : ""
+      }`
+    : `<div class="row"><span>quality</span><span>nothing generated yet</span></div>`;
+
   devpanel.innerHTML = `
     <h3>State (2.6)</h3>
     <div class="row"><span>machine</span><span>${esc(snapshot.state)}</span></div>
     <div class="row"><span>documented budget</span><span>${esc(snapshot.chapters.documentedBudget)}s</span></div>
     <div class="row"><span>judge cut</span><span>${esc(snapshot.chapters.judgeCut)}s</span></div>
+    <h3>Quality (6.11)</h3>
+    ${qualityRows}
     <h3>Derived (never shown)</h3>
     ${rows}
     <h3>Choice</h3>

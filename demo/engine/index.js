@@ -16,6 +16,7 @@ import { buildEcho, auditEchoPlan } from "./echo.js";
 import { buildLetter, fallbackLetter, auditLetter } from "./letter.js";
 import { suggestPromises, validatePromise, PROMISE_LIMIT } from "./promise.js";
 import { capsuleDate, returnVisit, CAPSULE_DAYS } from "./capsule.js";
+import { evaluateAll } from "./evaluate.js";
 import {
   createMachine,
   advance,
@@ -189,11 +190,19 @@ export class Experience {
       throw new TransitionError("future_not_selected", "Choose a future before meeting the Echo.");
     }
 
-    const plan = buildEcho({ identity: this.profile.archetype, futureId: this.profile.futureSelection });
+    const plan = buildEcho({
+      identity: this.profile.archetype,
+      futureId: this.profile.futureSelection,
+      profile: this.profile,
+    });
     const problems = auditEchoPlan(plan);
     if (problems.length) {
       this.fallbacks.push({ module: "echo", problems });
-      plan.turns = buildEcho({ identity: null, futureId: this.profile.futureSelection }).turns;
+      plan.turns = buildEcho({
+        identity: null,
+        futureId: this.profile.futureSelection,
+        profile: this.profile,
+      }).turns;
     }
 
     this.profile.echoDialogue = plan.turns;
@@ -277,6 +286,22 @@ export class Experience {
 
   returnVisit() {
     return returnVisit(this.profile, this.now());
+  }
+
+  /* ---------------- Stage 6.11 quality gate ---------------- */
+
+  /**
+   * Scores what was generated, against the same rubric the tests use.
+   * The demo keeps the result rather than regenerating: the authored
+   * library is the Stage 6.12 fallback, and it is graded as such.
+   */
+  quality() {
+    return evaluateAll({
+      letter: this.profile.letter,
+      echo: this.profile.echoDialogue ? { turns: this.profile.echoDialogue } : null,
+      promise: this.profile.promise || null,
+      context: { profile: this.profile, identity: this.profile.archetype },
+    });
   }
 
   /* ---------------- derived helpers for the UI ---------------- */

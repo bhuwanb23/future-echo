@@ -21,7 +21,7 @@ No dependencies. Fonts load from Fontshare/Google with system fallbacks; the dem
 The journey (`experience.html`) is a single page and needs the server, because the engine is loaded as ES modules. Frames work straight from disk.
 
 ```bash
-cd demo && node --test engine/*.test.mjs   # 23 engine tests, no DOM needed
+cd demo && node --test engine/*.test.mjs   # 46 engine + intelligence tests, no DOM needed
 cd demo && node --test system/*.test.mjs   # 27 design-system tests
 cd demo && node --test screens/*.test.mjs  # 24 screen-registry tests
 cd demo && node tools/smoke.mjs            # walks all 16 scenes in headless Chrome
@@ -45,7 +45,11 @@ The smoke test starts its own Chrome against the served page, clicks the real bu
 | `system/` | **Stage 3 design system**: `feds.js` tokens + audits, living spec page, 27 conformance tests |
 | `screens/` | **Stage 4 screen registry**: 17 screens, production manifest, QA board, 24 tests |
 | `engine/*.js` | Pure ESM experience engine (no DOM): profile, identity, futures, echo, letter, promise, capsule, state machine |
-| `engine/engine.test.mjs` | 23 tests over the engine |
+| `engine/engine.test.mjs` | 24 tests over the engine |
+| `engine/intelligence.test.mjs` | 22 Stage 6 tests: prompt contracts, evaluation rubric, guardrails |
+| `engine/prompts.js` | The chained prompt library: system prompt, payload, output schema, validator per engine |
+| `engine/evaluate.js` | Stage 6.11 scoring: voice, prediction risk, narrative, personalization, becoming |
+| `engine/guardrails.js` | Seven named guardrail categories shared by the Echo and the letter |
 | `tools/smoke.mjs` | Headless-Chrome smoke test over the whole journey |
 | `components.html` | FEDS v1.0 component library: color, type, buttons, chips, nodes, glass, dialogue, motion tokens |
 | `styles/tokens.css` | Design tokens from Stage 3.2 (colors, glows, 8pt spacing, radius, type scale, motion) |
@@ -67,6 +71,22 @@ What it does that the frames cannot:
 - The archetype, the fear theme and the becoming stage are computed from the five inputs, then quoted back in one line — never as numbers.
 - The Echo's eight turns respond to the future you chose. Choosing Brave and choosing Waiting produce different conversations from the same inputs.
 - `#devToggle` opens the dev panel: machine state, documented and judge-cut budgets, the derived identity (never shown to the user), and the full profile JSON.
+
+## The intelligence layer (`engine/prompts.js`, `evaluate.js`, `guardrails.js`)
+
+Stage 6 defines what the AI thinks. The demo has no model, so the layer is split into the parts that do not need one:
+
+- **Contracts.** Seven prompts (`identity`, `fear`, `becoming`, `future`, `echo`, `letter`, `promise`), each with a system prompt, a payload builder, an output schema and a validator. The authored engines are the reference adapter, so a test can prove the deterministic output is the shape a model would have to return.
+- **Evaluation.** Five scores per surface — voice, personalization, prediction risk, narrative, becoming — with thresholds and a `regenerate` flag. This is how the Echo was caught: it scored 0.4 on personalization because it never mentioned the dream, the archetype or the habit.
+- **Guardrails.** Seven categories — voice, certainty, instruction, medical, financial, legal, ultimatum — shared by the Echo and the letter, so a rule cannot be enforced in one place and forgotten in the other.
+
+What changed because of it:
+
+- The **letter** was 104 words with an ungrammatical dream interpolation. It is now eight parts, 401–444 words, quotes the dream instead of splicing it, and passes the 6.8 rubric.
+- The **Echo** is nine turns with a memory that quotes the user's own words and a recognition that names the archetype.
+- The **promise** engine now rejects goals: "I will become successful" fails, "I will talk to one potential customer" passes.
+
+The dev panel (`#devToggle`) shows the live scores.
 
 ## The screen registry (`screens/`)
 
@@ -126,6 +146,7 @@ Two properties matter for a demo:
 
 - **Deterministic.** The same five inputs always produce the same archetype, Echo and letter. Nothing is random, so the journey can be tested and shown twice.
 - **The fallback is the demo.** Everything the Echo and the letter say is authored copy resolved from the content library — the Stage 2.8 path. The demo therefore proves the fallback path on every run, rather than only in failure.
+- **The Echo cannot give advice.** Stage 5.8's prohibitions are enforced in `hasBannedContent()`: future certainty, job instructions and relationship instructions are rejected, alongside exclamation marks, the word "journey" and AI self-reference.
 
 Budget figures follow Stage 2.11: documented 780s, full 815s, judge cut 480s. `auditEmotions()` and `auditFlow()` fail if the documents' own rules stop holding.
 

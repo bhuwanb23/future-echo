@@ -188,7 +188,9 @@ try {
 
   await waitFor('document.querySelector("[data-scene]").dataset.scene === "letter"', "letter");
   const paragraphs = await evaluate('document.querySelectorAll(".sheet p.body-text").length');
-  if (paragraphs !== 5) problems.push("expected 5 letter paragraphs, got " + paragraphs);
+  if (paragraphs !== 8) problems.push("expected 8 letter paragraphs, got " + paragraphs);
+  const letterWords = await evaluate('document.querySelector(".sheet")?.innerText.split(/\\s+/).filter(Boolean).length || 0');
+  if (letterWords < 400) problems.push("letter is too short on screen: " + letterWords + " words");
   const signature = await evaluate('document.querySelector(".sheet .sig span:last-child")?.textContent || ""');
   if (signature !== "Your Echo") problems.push("bad signature: " + signature);
   await click("#continue");
@@ -229,7 +231,11 @@ try {
   if (socket) socket.close();
   chrome.kill();
   await sleep(300);
-  rmSync(profileDir, { recursive: true, force: true });
+  try {
+    rmSync(profileDir, { recursive: true, force: true, maxRetries: 3 });
+  } catch {
+    /* Windows can keep a handle on the Chrome profile briefly; a leftover temp dir is harmless. */
+  }
 }
 
 if (problems.length) {

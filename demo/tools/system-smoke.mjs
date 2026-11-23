@@ -147,7 +147,11 @@ try {
   if (socket) socket.close();
   chrome.kill();
   await sleep(300);
-  rmSync(profileDir, { recursive: true, force: true });
+  try {
+    rmSync(profileDir, { recursive: true, force: true, maxRetries: 3 });
+  } catch {
+    /* Windows can keep a handle on the Chrome profile briefly; a leftover temp dir is harmless. */
+  }
 }
 
 if (problems.length) {

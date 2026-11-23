@@ -7,25 +7,28 @@
    fallback. The user never sees a generation error.
    ============================================================ */
 
+import { dreamQuote } from "./letter.js";
+
 const OPENERS = {
-  familiar: "You chose the life that already fits. I'm not here to talk you out of it.",
-  brave: "You chose the harder one.",
-  waiting: "You chose to wait. So did I, once.",
+  familiar: "You chose the life that already fits. I am not here to talk you out of it.",
+  brave: "You chose the harder one. I remember what that cost, because I paid it.",
+  waiting: "You chose to wait. So did I, once, and I remember how reasonable it felt.",
 };
 
+/** Recognition names the archetype: a conversation that never says it is generic. */
 const RECOGNITION = {
-  explorer: "You are afraid of the door closing before you have looked through it.",
-  builder: "You are measuring yourself against a finish line nobody drew for you.",
-  creator: "You are waiting to feel ready enough to be seen.",
-  caregiver: "You are afraid that choosing yourself would cost someone else.",
-  seeker: "You are waiting for meaning to arrive before you commit to anything.",
-  rebuilder: "You are afraid the restart was just the same life with new furniture.",
-  dreamer: "You are keeping the dream safe by never testing it.",
+  explorer: "You are an Explorer afraid the door will close before you look through it.",
+  builder: "You are a Builder measuring your progress against a finish line nobody drew.",
+  creator: "You are a Creator still waiting to feel ready enough to be seen.",
+  caregiver: "You are a Caregiver afraid that choosing yourself would cost someone else.",
+  seeker: "You are a Seeker waiting for meaning to arrive before you commit to anything.",
+  rebuilder: "You are a Rebuilder afraid the restart was the same life with new furniture.",
+  dreamer: "You are a Dreamer keeping the dream safe by never testing it.",
 };
 
 const PERSPECTIVE = {
   explorer: "The opportunities that changed my life rarely looked important when they arrived.",
-  builder: "Success never arrived as a moment. It accumulated quietly through consistency.",
+  builder: "Nothing changed in one moment. It changed in the ordinary Tuesdays I kept showing up for.",
   creator: "The work that mattered most began when I stopped worrying whether people would approve.",
   caregiver: "The people you showed up for shaped who you became — but so did the version of you who stayed.",
   seeker: "Purpose arrived slowly. Usually disguised as curiosity.",
@@ -45,7 +48,7 @@ const INVITATION = {
 
 const TRUTH = {
   failure: "Mistakes were survivable. Most of them did not even leave a mark.",
-  regret: "Inaction had consequences too. Quieter ones, but they compounded.",
+  regret: "Regret is quieter than failure. It compounds in the years you keep calling still time.",
   rejection: "The people who mattered were attracted by the thing I was hiding.",
   mediocrity: "Meaning did not come from scale. It came from specificity.",
   uncertainty: "Clarity did not arrive before movement. It arrived because of it.",
@@ -63,6 +66,14 @@ const PUSHBACK = {
 
 const DOUBT = "That sounds easier from where you are standing.";
 
+const HABIT_WORD = {
+  building: "building",
+  learning: "learning",
+  reflecting: "telling yourself the truth",
+  connecting: "showing up for people",
+  avoiding: "waiting",
+};
+
 const CLOSE = "I am not asking you to be certain. I am asking you to be specific.";
 
 export const FALLBACK_ECHO = {
@@ -72,11 +83,9 @@ export const FALLBACK_ECHO = {
   invitation: "What is the smallest true thing you could do next?",
 };
 
-export const BANNED_PATTERNS = [/!/, /\bjourney\b/i, /\bas an ai\b/i, /\bAI\b/];
-
-export function hasBannedContent(text) {
-  return BANNED_PATTERNS.some((pattern) => pattern.test(text));
-}
+// Guardrails live in guardrails.js so the letter cannot drift from the Echo.
+export { BANNED_PATTERNS, hasBannedContent, bannedCategories } from "./guardrails.js";
+import { hasBannedContent } from "./guardrails.js";
 
 /**
  * @param {object} input
@@ -84,9 +93,11 @@ export function hasBannedContent(text) {
  * @param {string} input.futureId
  * @returns {{turns: Array<{speaker: string, text: string, state: string}>, theme: string, question: string, fallbackUsed: string[]}}
  */
-export function buildEcho({ identity, futureId } = {}) {
+export function buildEcho({ identity, futureId, profile } = {}) {
   const archetype = identity?.primary;
   const fear = identity?.fear?.primary;
+  const habit = profile?.habit || identity?.habitKey || "building";
+  const dream = profile?.dream || "";
   const fallbackUsed = [];
 
   const pick = (bank, key, fallback) => {
@@ -96,21 +107,35 @@ export function buildEcho({ identity, futureId } = {}) {
     return fallback;
   };
 
+  // 6.7 structure: Memory → Recognition → Perspective → Truth → Invitation,
+  // with two turns from the user so it reads as a conversation, not a monologue.
+  const memory = dream
+    ? "You wrote: " + dreamQuote(dream, 10) + " I have kept that sentence."
+    : FALLBACK_ECHO.recognition;
+
   const turns = [
     { speaker: "Echo", text: OPENERS[futureId] || "You came.", state: "speaking" },
+    { speaker: "Echo", text: memory, state: "speaking" },
     { speaker: "Echo", text: pick(RECOGNITION, archetype, FALLBACK_ECHO.recognition), state: "speaking" },
     { speaker: "You", text: PUSHBACK[fear] || "I don't know if I believe that.", state: "reflecting" },
     { speaker: "Echo", text: pick(PERSPECTIVE, archetype, FALLBACK_ECHO.perspective), state: "speaking" },
     { speaker: "Echo", text: pick(TRUTH, fear, FALLBACK_ECHO.truth), state: "speaking" },
     { speaker: "You", text: DOUBT, state: "reflecting" },
     { speaker: "Echo", text: pick(INVITATION, archetype, FALLBACK_ECHO.invitation), state: "speaking" },
-    { speaker: "Echo", text: CLOSE, state: "speaking" },
+    {
+      speaker: "Echo",
+      text:
+        "You kept " +
+        (HABIT_WORD[habit] || "going") +
+        " when it was boring. That is what becoming looks like from the inside.",
+      state: "speaking",
+    },
   ];
 
   return {
     turns,
     theme: identity?.fear?.theme || "Becoming",
-    question: turns[6].text,
+    question: turns[7].text,
     fallbackUsed,
   };
 }
