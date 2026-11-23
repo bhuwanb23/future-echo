@@ -22,7 +22,9 @@ The journey (`experience.html`) is a single page and needs the server, because t
 
 ```bash
 cd demo && node --test engine/*.test.mjs   # 23 engine tests, no DOM needed
+cd demo && node --test system/*.test.mjs   # 27 design-system tests
 cd demo && node tools/smoke.mjs            # walks all 16 scenes in headless Chrome
+cd demo && node tools/system-smoke.mjs     # loads the FEDS spec page
 ```
 
 The smoke test starts its own Chrome against the served page, clicks the real buttons, and fails on any console error, uncaught exception or missing persisted promise. Set `CHROME=` if Chrome is not at the default Windows path.
@@ -38,6 +40,7 @@ The smoke test starts its own Chrome against the served page, clicks the real bu
 | `experience.html` | **Stage 2 playable journey** — the 16-screen flow, one page, real state |
 | `scripts/experience-ui.js` | Scene views and wiring for the journey (reads and writes only through the engine) |
 | `styles/experience.css` | Journey chrome: scene shell, fracture, worlds, Echo room, letter sheet, capsule |
+| `system/` | **Stage 3 design system**: `feds.js` tokens + audits, living spec page, 27 conformance tests |
 | `engine/*.js` | Pure ESM experience engine (no DOM): profile, identity, futures, echo, letter, promise, capsule, state machine |
 | `engine/engine.test.mjs` | 23 tests over the engine |
 | `tools/smoke.mjs` | Headless-Chrome smoke test over the whole journey |
@@ -61,6 +64,26 @@ What it does that the frames cannot:
 - The archetype, the fear theme and the becoming stage are computed from the five inputs, then quoted back in one line — never as numbers.
 - The Echo's eight turns respond to the future you chose. Choosing Brave and choosing Waiting produce different conversations from the same inputs.
 - `#devToggle` opens the dev panel: machine state, documented and judge-cut budgets, the derived identity (never shown to the user), and the full profile JSON.
+
+## The design system (`system/`)
+
+Stage 3 describes an interface in four documents. `system/` is that interface as code, and the only place its numbers exist.
+
+| File | What it holds |
+|---|---|
+| `feds.js` | Tokens (3 surfaces, 5 meaning colours, 3 ink levels, 8pt scale, 6 type steps, radii, grid, 5 motion tokens) plus the audits and the six component builders |
+| `index.html` | Living spec: swatches with measured contrast, type specimens, all six components in every state, motion tokens you can watch, hero sequences rendered as beat timelines |
+| `system.test.mjs` | 27 tests. Includes a parity check: if `styles/tokens.css` and `feds.js` disagree on any value, the suite fails |
+| `system.css` | Spec page only — every value is a `var()` |
+
+What the audits already caught:
+
+- `--ink-3` at 0.44 alpha was **2.62:1** — below WCAG AA everywhere it was used. Now 0.72 (5.43:1).
+- `--r-sm` was 18px, under the documented 20px panel floor.
+- 3.2's four motion names and 3.4's five ranges disagreed; the five ranges win and 3.2's names are aliases.
+- The Fracture is documented at 12–18s, longer than any motion token — so heroes are beat timelines, each beat inside a token.
+
+Open in the browser while the folder is served: **`/system/index.html`**.
 
 ## Stage 2 engine
 

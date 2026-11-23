@@ -387,9 +387,9 @@ body.journey {
   box-shadow: 0 26px 100px -24px var(--u-glow);
 }
 
-.u-familiar { --u-top: #10243a; --u-glow: rgba(110, 231, 255, 0.3); }
-.u-brave { --u-top: #2a2314; --u-glow: rgba(255, 209, 102, 0.3); }
-.u-waiting { --u-top: #161a24; --u-glow: rgba(107, 114, 128, 0.22); }
+.u-familiar { --u-top: #10243a; --u-glow: var(--glow-cyan); }
+.u-brave { --u-top: #2a2314; --u-glow: var(--glow-gold); }
+.u-waiting { --u-top: var(--c-echo); --u-glow: rgba(107, 114, 128, 0.22); }
 
 /* ---------------- waiting room ---------------- */
 
@@ -675,7 +675,7 @@ body.journey {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: radial-gradient(circle, #eaffff, #6ee7ff 60%, transparent 70%);
+  background: radial-gradient(circle, #eaffff, var(--c-possibility) 60%, transparent 70%);
   box-shadow: 0 0 40px 8px rgba(110, 231, 255, 0.55);
   animation: breathe 5s var(--ease-in-out) infinite;
 }
@@ -733,7 +733,7 @@ body.journey {
   height: 12px;
   margin-left: -6px;
   border-radius: 50%;
-  background: radial-gradient(circle, #fff, #ffe9b8 45%, #ffd166 70%, transparent 72%);
+  background: radial-gradient(circle, #fff, #ffe9b8 45%, var(--c-courage) 70%, transparent 72%);
   box-shadow: 0 0 24px 6px rgba(255, 233, 184, 0.8), 0 0 90px 26px rgba(255, 209, 102, 0.35);
   animation: breathe 6s var(--ease-in-out) infinite;
   z-index: 2;

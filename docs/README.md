@@ -3,7 +3,7 @@
 > **Project:** Future Echo
 > **Tagline:** Meet the person you're becoming.
 > **Hackathon:** Build Your Own Website (Roxten Studios) — Nov 16–25, 2026
-> **Status:** Stages 0–4 documented + throwaway demo built from them: frame kit (Stages 0–4), Stage 2 experience engine and playable journey — next: Stage 5 Technical Architecture & Engineering Design
+> **Status:** Stages 0–4 documented + throwaway demo built from them: frame kit, Stage 2 experience engine and playable journey, Stage 3 design system with conformance tests — next: Stage 5 Technical Architecture & Engineering Design
 > **Last updated:** Nov 23, 2026
 
 ---
@@ -44,13 +44,18 @@ Not documentation: a static, dependency-free demo built *from* the docs to test 
 | [`demo/engine/`](../demo/engine/) | **Stage 2 experience engine**: identity, futures, Echo, letter, promise, capsule, state machine, budget + audits (pure ESM, no DOM) |
 | [`demo/engine/engine.test.mjs`](../demo/engine/engine.test.mjs) | 23 engine tests: all seven archetypes reachable, four AI triggers, budget and screen-order audits, full journey |
 | [`demo/tools/smoke.mjs`](../demo/tools/smoke.mjs) | Headless-Chrome walk of the whole journey; fails on any console error or uncaught exception |
+| [`demo/system/`](../demo/system/) | **Stage 3 design system (FEDS v1.0) as code**: tokens, six components, motion tokens, audits |
+| [`demo/system/index.html`](../demo/system/index.html) | Living spec: every token, component state and motion rule, with the live conformance verdict |
+| [`demo/system/system.test.mjs`](../demo/system/system.test.mjs) | 27 conformance tests: 8pt scale, type scale, WCAG AA contrast, motion ranges, hero beats, tokens.css parity |
 | [`demo/README.md`](../demo/README.md) | What each frame is testing, deliberate omissions, known gaps |
 
 Run with `npx serve demo` (or open `demo/index.html` directly). The journey needs a server (ES modules); the engine tests and smoke test run on Node 20+:
 
 ```bash
-cd demo && node --test engine/*.test.mjs   # 23 tests
+cd demo && node --test engine/*.test.mjs   # 23 engine tests
+cd demo && node --test system/*.test.mjs   # 27 design-system tests
 cd demo && node tools/smoke.mjs            # walks all 16 scenes in headless Chrome
+cd demo && node tools/system-smoke.mjs     # checks the FEDS spec page
 ```
 
 ### 01-discovery/
@@ -77,7 +82,7 @@ cd demo && node tools/smoke.mjs            # walks all 16 scenes in headless Chr
 ### 05-design/
 | Document | Purpose |
 |---|---|
-| [Stage 3 – Visual Design System (folder)](./05-design/stage-3-visual-design-system/) | Art direction & visual worldbuilding (3.1) + future phases |
+| [Stage 3 – Visual Design System (folder)](./05-design/stage-3-visual-design-system/) | 5 sub-phase files: art direction, design system, visual blueprint, motion bible, conformance |
 | [Stage 4 – UX & Screen Design (folder)](./05-design/stage-4-ux-screen-design/) | Low-fidelity wireframes & screen specifications (4.1) + future phases |
 
 #### Stage 4 sub-phases (`05-design/stage-4-ux-screen-design/`)
@@ -94,6 +99,7 @@ cd demo && node tools/smoke.mjs            # walks all 16 scenes in headless Chr
 | [3.2-design-system-interface-language.md](./05-design/stage-3-visual-design-system/3.2-design-system-interface-language.md) | Phase 3.2 — Design system: grid, spacing (8pt), typography scale, color/glow tokens, glassmorphism, shape language, 6 components, interaction/motion tokens, accessibility, responsive, signature components |
 | [3.3-scene-by-scene-visual-blueprint.md](./05-design/stage-3-visual-design-system/3.3-scene-by-scene-visual-blueprint.md) | Phase 3.3 — Scene-by-scene visual blueprint: cinematic storyboard, global visual structure, 17 screens (O-01 to 7.5), 5 locked Devpost screenshots, visual production audit |
 | [3.4-motion-language-choreography-bible.md](./05-design/stage-3-visual-design-system/3.4-motion-language-choreography-bible.md) | Phase 3.4 — Motion language & choreography bible: 4 motion states, motion hierarchy, scroll choreography, particle/star behavior, Fracture/Echo/Letter choreography, motion tokens, performance budgets, signature motion moments |
+| [3.5-stage-3-conformance-and-contradictions.md](./05-design/stage-3-visual-design-system/3.5-stage-3-conformance-and-contradictions.md) | Phase 3.5 — Tie-breaker for 3.1–3.4: radius floor, AA contrast failure, the two motion vocabularies, hero beats, cinematic spacing, palette ownership, Material 4 gap |
 
 ### 04-production-planning/
 | Document | Purpose |

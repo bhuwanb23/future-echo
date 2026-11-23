@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FEDS v1.0 — Future Echo Design System</title>
+  <meta name="description" content="Stage 3 implemented: tokens, six components and motion rules, audited against the design documents." />
+
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&family=Caveat:wght@500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="system.css" />
+</head>
+<body>
+  <div class="topbar">
+    <a href="../index.html">← Demo kit</a>
+    <nav>
+      <a href="#conformance">Conformance</a>
+      <a href="#space">Space</a>
+      <a href="#type">Type</a>
+      <a href="#color">Color</a>
+      <a href="#components">Components</a>
+      <a href="#motion">Motion</a>
+    </nav>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">Future Echo Design System · FEDS v1.0</p>
+      <h1>Every number in Stage 3,<br />in one place.</h1>
+      <p class="lede" style="margin-top: var(--s-lg)">
+        The design documents (3.1–3.4) describe an interface. This page is that interface
+        as code: tokens, the six components, and the motion rules. Nothing here is
+        re-typed from the documents — the values come from <code>feds.js</code>, and the
+        checks below run against <code>tokens.css</code> on every test run.
+      </p>
+    </header>
+
+    <section id="conformance">
+      <div class="section-head">
+        <h2>Conformance</h2>
+        <span class="meta">6 audits</span>
+      </div>
+      <div class="verdict" id="verdict" aria-live="polite"></div>
+    </section>
+
+    <section id="grid">
+      <div class="section-head">
+        <h2>Grid &amp; foundations</h2>
+        <span class="meta">3.2</span>
+      </div>
+      <div class="grid grid--3" id="gridCards"></div>
+    </section>
+
+    <section id="space">
+      <div class="section-head">
+        <h2>Spacing</h2>
+        <span class="meta">8pt scale</span>
+      </div>
+      <div class="card">
+        <div id="spaceRows"></div>
+      </div>
+      <div class="grid grid--2" style="margin-top: var(--s-md)" id="narrativeSpace"></div>
+    </section>
+
+    <section id="type">
+      <div class="section-head">
+        <h2>Typography</h2>
+        <span class="meta">6 steps · max 60ch</span>
+      </div>
+      <div class="card" id="typeSpecimens"></div>
+    </section>
+
+    <section id="color">
+      <div class="section-head">
+        <h2>Color</h2>
+        <span class="meta">3 surfaces · 5 meanings</span>
+      </div>
+      <div class="grid grid--3" id="surfaces"></div>
+      <div class="grid grid--3" id="meanings" style="margin-top: var(--s-md)"></div>
+
+      <div class="section-head" style="margin-top: var(--s-xl)">
+        <h2 style="font-size: 20px">Ink &amp; contrast</h2>
+        <span class="meta">WCAG AA · 4.5:1</span>
+      </div>
+      <div class="grid grid--2">
+        <div class="card" id="inkSwatches"></div>
+        <div class="card">
+          <table>
+            <thead>
+              <tr><th>Ink</th><th>Surface</th><th>Ratio</th><th>AA</th></tr>
+            </thead>
+            <tbody id="contrastBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="shape">
+      <div class="section-head">
+        <h2>Shape &amp; glass</h2>
+        <span class="meta">20–28px · blur 18</span>
+      </div>
+      <div class="grid grid--2">
+        <div class="card">
+          <p class="meta" style="margin-bottom: var(--s-md)">Radius</p>
+          <div class="node-row" id="radii"></div>
+        </div>
+        <div class="card glass">
+          <p class="meta" style="margin-bottom: var(--s-md)">Narrative glass</p>
+          <p class="muted">blur(18px) · 8% fill · 1px 10% border. Used for input panels, letter surfaces and future previews — never as decoration.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="components">
+      <div class="section-head">
+        <h2>Components</h2>
+        <span class="meta">C01 – C06</span>
+      </div>
+      <div class="grid" id="componentList"></div>
+    </section>
+
+    <section id="motion">
+      <div class="section-head">
+        <h2>Motion</h2>
+        <span class="meta">FEMS · 5 tokens</span>
+      </div>
+      <div class="card motion-table" id="motionTokens"></div>
+
+      <div class="section-head" style="margin-top: var(--s-xl)">
+        <h2 style="font-size: 20px">Four states, four layers</h2>
+        <span class="meta">3.4</span>
+      </div>
+      <div class="state-grid" id="motionStates"></div>
+
+      <div class="section-head" style="margin-top: var(--s-xl)">
+        <h2 style="font-size: 20px">Signature sequences</h2>
+        <span class="meta">beats, not single tokens</span>
+      </div>
+      <div class="grid" id="heroes"></div>
+
+      <div class="card" style="margin-top: var(--s-md)" id="perfBudget"></div>
+    </section>
+
+    <section id="a11y">
+      <div class="section-head">
+        <h2>Accessibility</h2>
+        <span class="meta">3.2 rules</span>
+      </div>
+      <div class="grid grid--2" id="a11yCards"></div>
+    </section>
+
+    <footer>
+      <p>Checked by <code>demo/system/system.test.mjs</code> — <code>cd demo &amp; node --test system/*.test.mjs</code></p>
+      <p>Tokens are declared once in <code>demo/styles/tokens.css</code> and mirrored in <code>demo/system/feds.js</code>; the test fails if the two disagree.</p>
+      <p><a href="../experience.html">Play the journey</a> · <a href="../index.html">Frame index</a> · <a href="../../docs/05-design/stage-3-visual-design-system/">Stage 3 documents</a></p>
+    </footer>
+  </div>
+
+  <script type="module">
+    import {
+      COLORS,
+      INK,
+      GLASS,
+      SPACING,
+      NARRATIVE_SPACE,
+      TYPE,
+      TYPE_RULES,
+      RADIUS,
+      GRID,
+      MOTION,
+      MOTION_ALIASES,
+      MOTION_STATES,
+      MOTION_LAYERS,
+      MOTION_HEROES,
+      PERF_BUDGET,
+      COMPONENTS,
+      auditAll,
+      contrastTable,
+      contrastRatio,
+      hexToRgb,
+      render,
+    } from "./feds.js";
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (value) =>
+      String(value ?? "").replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
+    const px = (value) => `${value}px`;
+
+    /* ---------- verdict ---------- */
+
+    const audit = auditAll();
+    const failures = audit.problems;
+    $("verdict").innerHTML = `
+      <div class="verdict-row">
+        <span class="badge ${audit.ok ? "badge--pass" : "badge--fail"}">${audit.ok ? "Conformant" : "Drift detected"}</span>
+        <span class="muted">${audit.checks} checks across contrast, spacing, type, motion, shape and grid</span>
+      </div>
+      ${
+        failures.length
+          ? `<ul class="problems">${failures.map((problem) => `<li>${esc(problem)}</li>`).join("")}</ul>`
+          : `<p class="muted">Every documented rule holds. Contrast is measured against the three surface tokens, not against a design tool's assumption.</p>`
+      }
+      ${Object.entries(audit.audits)
+        .map(([name, result]) => `<div class="verdict-row"><span class="meta">${esc(name)}</span><span class="muted">${result.checks} checks · ${result.ok ? "pass" : result.problems.length + " problem(s)"}</span></div>`)
+        .join("")}
+    `;
+
+    /* ---------- grid ---------- */
+
+    $("gridCards").innerHTML = [
+      { label: "Desktop", value: `${GRID.desktop.columns} columns`, detail: `margin ${GRID.desktop.margin} · gutter ${GRID.desktop.gutter} · canvas ${GRID.desktop.max}` },
+      { label: "Tablet", value: `${GRID.tablet.min}–${GRID.tablet.max}px`, detail: "single column narrative, two-column cards" },
+      { label: "Mobile", value: `${GRID.mobile.columns} columns`, detail: `margin ${GRID.mobile.margin} · gutter ${GRID.mobile.gutter} · from ${GRID.mobile.min}px` },
+    ]
+      .map(
+        (card) => `
+        <div class="card">
+          <p class="meta">${esc(card.label)}</p>
+          <p style="font-family: var(--font-display); font-size: 22px; margin-top: 6px">${esc(card.value)}</p>
+          <p class="muted" style="font-size: 14px; margin-top: 6px">${esc(card.detail)}</p>
+        </div>`,
+      )
+      .join("");
+
+    /* ---------- spacing ---------- */
+
+    $("spaceRows").innerHTML = Object.entries(SPACING)
+      .map(
+        ([name, value]) => `
+        <div class="space-row">
+          <span class="meta">${esc(name)}</span>
+          <span class="space-bar" style="width:${Math.max(2, Math.round((value / SPACING["5xl"]) * 100))}%"></span>
+          <code>${value}px</code>
+        </div>`,
+      )
+      .join("");
+
+    $("narrativeSpace").innerHTML = [
+      { label: "Section floor", value: NARRATIVE_SPACE.section, detail: "minimum gap between story moments" },
+      { label: "Cinematic", value: `${NARRATIVE_SPACE.cinema}–${NARRATIVE_SPACE.cinemaLarge}`, detail: "chapter transitions, Echo scene, letter reveal" },
+    ]
+      .map(
+        (item) => `
+        <div class="card">
+          <p class="meta">${esc(item.label)}</p>
+          <p style="font-family: var(--font-display); font-size: 26px; margin-top: 6px">${esc(item.value)}${typeof item.value === "number" ? "px" : "px"}</p>
+          <p class="muted" style="font-size: 14px; margin-top: 6px">${esc(item.detail)}</p>
+        </div>`,
+      )
+      .join("");
+
+    /* ---------- type ---------- */
+
+    const samples = {
+      hero: "Meet the person you're becoming.",
+      chapter: "The Weight You Carry",
+      scene: "What are you most afraid of becoming?",
+      bodyLarge: "You said the words out loud, and the room stayed quiet.",
+      body: "A letter is the only thing here that cannot be generated twice.",
+      meta: "Chapter 5 · The Echo",
+    };
+
+    $("typeSpecimens").innerHTML = Object.entries(TYPE)
+      .map(
+        ([name, style]) => `
+        <div class="specimen">
+          <div class="specimen__label">
+            <span>${esc(name)} · ${style.size}px / ${style.weight} / ${style.lineHeight}</span>
+            <span>${esc(style.font)} · max ${style.maxWords} words</span>
+          </div>
+          <p class="specimen__sample" style="font:${style.weight} clamp(${Math.round(style.size * 0.45)}px, ${(style.size / 16).toFixed(2)}vw, ${style.size}px)/${style.lineHeight} var(--font-${style.font}); max-width: 60ch">
+            ${esc(samples[name])}
+          </p>
+        </div>`,
+      )
+      .join("");
+
+    /* ---------- color ---------- */
+
+    const swatch = (name, hex, use, dark = false) => `
+      <div class="swatch">
+        <div class="swatch__chip" style="background:${hex}; color:${dark ? "rgba(238,244,255,.9)" : "rgba(5,7,13,.8)"}">
+          ${esc(use)}
+        </div>
+        <div class="swatch__body">
+          <span class="swatch__name">${esc(name)}</span>
+          <span class="swatch__value">${esc(hex)}</span>
+        </div>
+      </div>`;
+
+    $("surfaces").innerHTML = [
+      swatch("Deep Void", COLORS.void, "page, endings", true),
+      swatch("Observatory", COLORS.space, "cosmic scenes", true),
+      swatch("Echo Chamber", COLORS.echo, "the room", true),
+    ].join("");
+
+    const meaningUse = {
+      possibility: "Possibility · links, focus",
+      becoming: "Becoming · transformation",
+      courage: "Courage · the brave future",
+      waiting: "Waiting · the forgotten future",
+      warning: "Warning · used sparingly",
+    };
+
+    $("meanings").innerHTML = ["possibility", "becoming", "courage", "waiting", "warning"]
+      .map((name) => {
+        const ratio = contrastRatio(hexToRgb(COLORS[name]), hexToRgb(COLORS.void));
+        return swatch(name[0].toUpperCase() + name.slice(1), COLORS[name], `${meaningUse[name]} · ${ratio.toFixed(1)}:1`);
+      })
+      .join("");
+
+    $("inkSwatches").innerHTML = Object.entries(INK)
+      .map(([name, ink]) => {
+        const rgb = ink.rgb.split(",").map(Number);
+        return `
+        <div class="state" style="justify-items: start; margin-bottom: var(--s-md)">
+          <span style="color: rgba(${ink.rgb}, ${ink.alpha}); font-size: 18px">The future is not a prediction.</span>
+          <span class="meta">${esc(name)} · rgba(${ink.rgb}, ${ink.alpha}) · ${esc(ink.use)}</span>
+        </div>`;
+      })
+      .join("");
+
+    $("contrastBody").innerHTML = contrastTable()
+      .map(
+        (row) => `
+        <tr>
+          <td>${esc(row.ink)}</td>
+          <td>${esc(row.surface)}</td>
+          <td>${row.ratio.toFixed(2)}:1</td>
+          <td class="${row.pass ? "pass" : "fail"}">${row.pass ? "pass" : "fail"}</td>
+        </tr>`,
+      )
+      .join("");
+
+    /* ---------- shape ---------- */
+
+    $("radii").innerHTML = Object.entries(RADIUS)
+      .map(
+        ([name, value]) => `
+        <div class="state">
+          <span style="display:block;width:44px;height:44px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:${name === "full" ? "999px" : px(value)}"></span>
+          <span class="meta">${esc(name)}</span>
+          <span class="meta" style="font-size:10px">${name === "full" ? "999px" : px(value)}</span>
+        </div>`,
+      )
+      .join("");
+
+    /* ---------- components ---------- */
+
+    const stateLabels = (component) => `<div class="comp__states">${component.states.map((state) => `<span class="meta">${esc(state)}</span>`).join("")}</div>`;
+
+    $("componentList").innerHTML = `
+      <div class="comp">
+        <div class="comp__head"><h3>${COMPONENTS[0].id} · ${esc(COMPONENTS[0].name)}</h3><span class="meta">48–96px</span></div>
+        <p class="comp__rule">${esc(COMPONENTS[0].rule)}</p>
+        <div class="comp__states">
+          ${render.futureNode({ size: 48, state: "default", label: "Dream" })}
+          ${render.futureNode({ size: 72, state: "hover", label: "Habit" })}
+          ${render.futureNode({ size: 96, state: "active", label: "Future" })}
+          ${render.futureNode({ size: 72, state: "chosen", label: "Chosen" })}
+          ${render.futureNode({ size: 72, state: "fading", label: "Neglected" })}
+        </div>
+        ${stateLabels(COMPONENTS[0])}
+      </div>
+
+      <div class="comp">
+        <div class="comp__head"><h3>${COMPONENTS[1].id} · ${esc(COMPONENTS[1].name)}</h3><span class="meta">1–2px</span></div>
+        <p class="comp__rule">${esc(COMPONENTS[1].rule)}</p>
+        <div class="comp__states">
+          ${render.constellationLink({ state: "default" })}
+          ${render.constellationLink({ state: "flowing" })}
+          ${render.constellationLink({ state: "breaking" })}
+          ${render.constellationLink({ state: "broken" })}
+        </div>
+        ${stateLabels(COMPONENTS[1])}
+      </div>
+
+      <div class="comp">
+        <div class="comp__head"><h3>${COMPONENTS[2].id} · ${esc(COMPONENTS[2].name)}</h3><span class="meta">320–420px</span></div>
+        <p class="comp__rule">${esc(COMPONENTS[2].rule)}</p>
+        <div class="comp__states" style="align-items: stretch">
+          ${render.chapterCard({ title: "The Familiar", meta: "Future 01", state: "default", width: 320 })}
+          ${render.chapterCard({ title: "The Brave", meta: "Future 02", state: "hover", width: 360 })}
+          ${render.chapterCard({ title: "The Waiting", meta: "Future 03", state: "chosen", width: 360 })}
+        </div>
+        ${stateLabels(COMPONENTS[2])}
+      </div>
+
+      <div class="comp">
+        <div class="comp__head"><h3>${COMPONENTS[3].id} · ${esc(COMPONENTS[3].name)}</h3><span class="meta">1 statement</span></div>
+        <p class="comp__rule">${esc(COMPONENTS[3].rule)}</p>
+        ${render.echoPanel({ line: "I've been waiting for you. Not for the version of you that arrives — for this one.", state: "speaking" })}
+        ${stateLabels(COMPONENTS[3])}
+      </div>
+
+      <div class="comp">
+        <div class="comp__head"><h3>${COMPONENTS[4].id} · ${esc(COMPONENTS[4].name)}</h3><span class="meta">720px max</span></div>
+        <p class="comp__rule">${esc(COMPONENTS[4].rule)}</p>
+        ${render.letter({ state: "read" })}
+        ${stateLabels(COMPONENTS[4])}
+      </div>
+
+      <div class="comp">
+        <div class="comp__head"><h3>${COMPONENTS[5].id} · ${esc(COMPONENTS[5].name)}</h3><span class="meta">640px</span></div>
+        <p class="comp__rule">${esc(COMPONENTS[5].rule)}</p>
+        <div style="display:grid;gap:var(--s-md)">
+          ${render.promiseInput({ state: "empty" })}
+          ${render.promiseInput({ value: "I will begin before I feel ready.", state: "valid" })}
+        </div>
+        ${stateLabels(COMPONENTS[5])}
+      </div>
+    `;
+
+    /* ---------- motion ---------- */
+
+    const motionRows = Object.entries(MOTION)
+      .map(
+        ([name, token]) => `
+        <div style="display:grid;grid-template-columns:56px 1fr 96px;gap:var(--s-md);align-items:center">
+          <span class="meta">${esc(name)}</span>
+          <div class="track" title="${esc(token.use)}">
+            <span class="track__fill" style="--demo-duration:${Math.max(150, Math.min(3200, token.value))}ms"></span>
+          </div>
+          <span class="meta" style="text-align:right">${token.value}ms</span>
+        </div>
+        <p class="muted" style="font-size:13px;margin:-8px 0 8px 68px">${token.min}–${token.max}ms · ${esc(token.use)}</p>`,
+      )
+      .join("");
+
+    $("motionTokens").innerHTML = `
+      ${motionRows}
+      <div class="verdict-row" style="margin-top:var(--s-md)">
+        <span class="meta">3.2 names</span>
+        ${Object.entries(MOTION_ALIASES)
+          .map(([alias, target]) => `<span class="badge" style="color:var(--ink-2);border-color:rgba(255,255,255,.12)">${esc(alias)} → ${esc(target.token)} · ${target.ms}ms</span>`)
+          .join("")}
+      </div>
+    `;
+
+    $("motionStates").innerHTML = Object.entries(MOTION_STATES)
+      .map(([name, state]) => {
+        const layer = MOTION_LAYERS[state.layer];
+        return `
+        <div class="state-card">
+          <p class="meta">${esc(name)}</p>
+          <p style="font-family:var(--font-display);font-size:20px;margin-top:4px">${esc(state.meaning)}</p>
+          <p class="muted" style="font-size:14px;margin-top:6px">${esc(state.emotion)} · Layer ${state.layer} ${esc(layer.name)} · ${esc(layer.velocity)}</p>
+        </div>`;
+      })
+      .join("");
+
+    $("heroes").innerHTML = MOTION_HEROES.map((hero) => {
+      const total = hero.beats.reduce((sum, beat) => sum + beat.ms, 0);
+      return `
+        <div class="comp">
+          <div class="comp__head">
+            <h3>${esc(hero.title)}</h3>
+            <span class="meta">${total}ms · ${hero.runtime[0] / 1000}–${hero.runtime[1] / 1000}s documented</span>
+          </div>
+          <div class="beats">
+            ${hero.beats
+              .map(
+                (beat, index) => `
+                <span class="beat" style="flex:${beat.ms} 1 0;background:${index % 2 ? "var(--c-becoming)" : "var(--c-possibility)"}" title="${esc(beat.label)} · ${beat.ms}ms · token ${beat.token}">
+                  <span>${esc(beat.label)}</span>
+                </span>`,
+              )
+              .join("")}
+          </div>
+          <p class="muted" style="font-size:14px">Judge: “${esc(hero.judge)}”</p>
+        </div>`;
+    }).join("");
+
+    $("perfBudget").innerHTML = `
+      <p class="meta">Performance budget</p>
+      <p class="muted" style="margin-top:6px">
+        Desktop ${PERF_BUDGET.desktop.fps} FPS · ${PERF_BUDGET.desktop.particles.join("–")} particles ·
+        Mobile ${PERF_BUDGET.mobile.fps[0]}–${PERF_BUDGET.mobile.fps[1]} FPS · ${PERF_BUDGET.mobile.particles.join("–")} particles ·
+        ${PERF_BUDGET.desktop.canvases} canvas. The journey loads 420–1300 stars per scene, inside both budgets.
+      </p>
+    `;
+
+    /* ---------- accessibility ---------- */
+
+    $("a11yCards").innerHTML = [
+      { title: "Contrast", body: `Minimum ${4.5}:1 for body and meta, measured against every surface token. The audit failed at ink-3 = 0.44 and passes at ${INK.ink3.alpha}.` },
+      { title: "Reduced motion", body: "prefers-reduced-motion collapses animation to 0.01ms in the base layer; the journey swaps spatial transitions for fades." },
+      { title: "Keyboard", body: "Every scene is reachable by Tab, chips expose aria-pressed, the progress bar exposes aria-valuenow, and focus uses Possibility cyan — never default blue." },
+      { title: "Reading", body: `Paragraphs cap at ${TYPE_RULES.maxMeasure}ch, narrate in blocks of ${TYPE_RULES.narrationMaxLines} lines, and body text never drops below ${TYPE_RULES.minBody}px.` },
+    ]
+      .map(
+        (card) => `
+        <div class="card">
+          <h3>${esc(card.title)}</h3>
+          <p class="muted" style="margin-top:8px;font-size:15px">${esc(card.body)}</p>
+        </div>`,
+      )
+      .join("");
+  </script>
+</body>
+</html>

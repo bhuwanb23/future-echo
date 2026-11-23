@@ -20,7 +20,8 @@
   /* ---------- Ink ---------- */
   --ink-1: rgba(238, 244, 255, 0.95);
   --ink-2: rgba(203, 214, 233, 0.68);
-  --ink-3: rgba(170, 182, 205, 0.44);
+  /* 0.44 failed WCAG AA (2.6:1). 0.72 composites to 5.2:1 on the void. */
+  --ink-3: rgba(170, 182, 205, 0.72);
 
   /* ---------- Glows (never pure white) ---------- */
   --glow-cyan: rgba(110, 231, 255, 0.34);
@@ -44,9 +45,14 @@
   --s-4xl: 96px;
   --s-5xl: 128px;
 
-  /* ---------- Radius: Soft Precision ---------- */
-  --r-sm: 18px;
-  --r-md: 20px;
+  /* Narrative spacing (3.2): 128px floor between story sections,
+     200–320px at chapter transitions. */
+  --s-cinema: 200px;
+  --s-cinema-lg: 320px;
+
+  /* ---------- Radius: Soft Precision (20–28px panel band) ---------- */
+  --r-sm: 20px;
+  --r-md: 22px;
   --r-lg: 24px;
   --r-xl: 28px;
   --r-full: 999px;
@@ -69,7 +75,8 @@
   --margin-desk: 96px;
   --gutter: 24px;
 
-  /* ---------- Motion tokens ---------- */
+  /* ---------- Motion tokens (FEMS, 3.4 ranges) ----------
+     xs 150–200 · sm 300–500 · md 700–1200 · lg 1500–2500 · xl 3000–8000 */
   --m-xs: 200ms;
   --m-sm: 400ms;
   --m-md: 900ms;
