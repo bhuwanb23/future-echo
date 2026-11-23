@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stage 4 — Screen Registry &amp; Production Board · Future Echo</title>
+  <meta name="description" content="Every Stage 4 screen, frame, journey scene and asset, checked against Stage 2 and the FEDS design system." />
+
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="../system/system.css" />
+  <link rel="stylesheet" href="screens.css" />
+</head>
+<body>
+  <div class="topbar">
+    <a href="../index.html">← Demo kit</a>
+    <nav>
+      <a href="#verdict">Verdict</a>
+      <a href="#inventory">Inventory</a>
+      <a href="#screens">Screens</a>
+      <a href="#production">Production</a>
+      <a href="#assets">Assets</a>
+    </nav>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">Stage 4 · UX &amp; Screen Design</p>
+      <h1>Seventeen screens.<br />One registry.</h1>
+      <p class="lede" style="margin-top: var(--s-lg)">
+        Stage 4 describes every screen, its layout, its states and the production plan behind it.
+        This board is that description as data: the same registry the journey and the frame kit are
+        checked against. File existence and journey wiring are verified in Node, not here.
+      </p>
+    </header>
+
+    <section id="verdict">
+      <div class="section-head">
+        <h2>Conformance</h2>
+        <span class="meta" id="verdictMeta">—</span>
+      </div>
+      <div class="verdict" id="verdictBody" aria-live="polite"></div>
+    </section>
+
+    <section id="inventory">
+      <div class="section-head">
+        <h2>Screen inventory</h2>
+        <span class="meta">16 navigable + 1 inset</span>
+      </div>
+      <div class="card" style="padding: var(--s-md)">
+        <table class="inventory">
+          <thead>
+            <tr>
+              <th>ID</th><th>Screen</th><th>Chapter</th><th>Frame</th><th>Journey</th><th>Priority</th><th>Devpost</th>
+            </tr>
+          </thead>
+          <tbody id="inventoryBody"></tbody>
+        </table>
+      </div>
+      <p class="hint" style="margin-top: var(--s-md)">
+        Flow order is set by the narrative, not by the suffix: <span id="flowLine" class="flowline"></span>
+      </p>
+    </section>
+
+    <section id="screens">
+      <div class="section-head">
+        <h2>Screen specifications</h2>
+        <span class="meta">4.1 + 4.2</span>
+      </div>
+      <div class="screen-grid" id="screenGrid"></div>
+    </section>
+
+    <section id="production">
+      <div class="section-head">
+        <h2>Production streams</h2>
+        <span class="meta">4.3</span>
+      </div>
+      <div class="grid grid--2" id="streams"></div>
+
+      <div class="section-head" style="margin-top: var(--s-xl)">
+        <h2 style="font-size: 20px">Component inventory</h2>
+        <span class="meta" id="componentTotal"></span>
+      </div>
+      <div class="buckets" id="buckets"></div>
+
+      <div class="section-head" style="margin-top: var(--s-xl)">
+        <h2 style="font-size: 20px">Build order</h2>
+        <span class="meta">critical path first</span>
+      </div>
+      <div class="card" id="buildOrder"></div>
+
+      <div class="grid grid--2" style="margin-top: var(--s-md)">
+        <div class="card">
+          <p class="meta">Critical path</p>
+          <ol style="margin: var(--s-sm) 0 0; padding-left: var(--s-lg); color: var(--ink-2); font-size: 14px" id="criticalPath"></ol>
+        </div>
+        <div class="card">
+          <p class="meta">Milestones</p>
+          <div style="display:grid;gap:10px;margin-top:var(--s-sm)" id="milestones"></div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top: var(--s-xl)">
+        <h2 style="font-size: 20px">Risks</h2>
+        <span class="meta">with mitigation</span>
+      </div>
+      <div class="card">
+        <table class="inventory">
+          <thead><tr><th>Risk</th><th>Severity</th><th>Mitigation</th><th>In this demo</th></tr></thead>
+          <tbody id="riskBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="assets">
+      <div class="section-head">
+        <h2>Asset manifest</h2>
+        <span class="meta" id="assetMeta"></span>
+      </div>
+      <div class="grid" id="assetGroups"></div>
+      <p class="hint" style="margin-top: var(--s-md)">
+        Audio is intentionally absent: the demo is silent, and every spoken moment still carries text.
+        Motion assets marked partial are CSS stand-ins, not the production sequences.
+      </p>
+    </section>
+
+    <section id="mobile">
+      <div class="section-head">
+        <h2>Mobile adaptation</h2>
+        <span class="meta">keep · compress · remove</span>
+      </div>
+      <div class="grid grid--3" id="mobileRules"></div>
+    </section>
+
+    <footer>
+      <p>Registry audits: <code>cd demo &amp; node --test screens/*.test.mjs</code> — 24 checks, including frame existence and journey wiring.</p>
+      <p>Design tokens come from Stage 3: <a href="../system/index.html">FEDS spec</a>. Flow comes from Stage 2: <a href="../experience.html">the journey</a>.</p>
+      <p><a href="../index.html">Frame index</a> · <a href="../../docs/05-design/stage-4-ux-screen-design/">Stage 4 documents</a></p>
+    </footer>
+  </div>
+
+  <script type="module">
+    import {
+      SCREENS,
+      FRAMES,
+      LAYERS,
+      QA_TESTS,
+      DEMO_SHOTS,
+      PRIMITIVES,
+      navigable,
+      insets,
+      byId,
+      auditInventory,
+      auditTypography,
+      auditComponents,
+    } from "./specs.js";
+
+    import {
+      STREAMS,
+      FIGMA_PAGES,
+      ASSETS,
+      COMPONENT_INVENTORY,
+      COMPONENT_TOTAL_RANGE,
+      BUILD_ORDER,
+      CRITICAL_PATH,
+      RISKS,
+      MILESTONES,
+      MOBILE_RULES,
+      auditAssets,
+      auditBuildOrder,
+      auditInventory as auditComponentInventory,
+      auditPlan,
+    } from "./manifest.js";
+
+    import { SCREEN_ORDER } from "../engine/experience.js";
+    import { TYPE, COMPONENTS as FEDS_COMPONENTS } from "../system/feds.js";
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (value) =>
+      String(value ?? "").replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
+    const stars = (count) => "★".repeat(count) + "☆".repeat(5 - count);
+
+    /* ---------- verdict ---------- */
+
+    const checks = [
+      { name: "inventory", problems: auditInventory() },
+      { name: "typography", problems: auditTypography(Object.keys(TYPE)) },
+      { name: "components", problems: auditComponents(FEDS_COMPONENTS.map((component) => component.id), PRIMITIVES) },
+      { name: "screen order", problems: navigable().map((screen) => screen.id).join(",") === SCREEN_ORDER.join(",") ? [] : ["SCREEN_ORDER and the registry disagree"] },
+      { name: "assets", problems: auditAssets() },
+      { name: "build order", problems: auditBuildOrder(navigable().map((screen) => screen.id)) },
+      { name: "component inventory", problems: auditComponentInventory() },
+      { name: "plan", problems: auditPlan() },
+    ];
+
+    const failures = checks.flatMap((check) => check.problems.map((problem) => `[${check.name}] ${problem}`));
+    const total = 17 + 16 + 24 + ASSETS.length + COMPONENT_INVENTORY.length;
+
+    $("verdictMeta").textContent = `${checks.length} audits`;
+    $("verdictBody").innerHTML = `
+      <div class="verdict-row">
+        <span class="badge ${failures.length ? "badge--fail" : "badge--pass"}">${failures.length ? "Drift detected" : "Conformant"}</span>
+        <span class="muted">${SCREENS.length} screens · ${ASSETS.length} assets · ${BUILD_ORDER.length} build phases · ${total} records checked</span>
+      </div>
+      ${failures.length
+        ? `<ul class="problems">${failures.map((problem) => `<li>${esc(problem)}</li>`).join("")}</ul>`
+        : `<p class="muted">Every screen has a goal, a purpose, states and five passing QA tests. Flow order matches Stage 2, typography is on the Stage 3 scale, and every asset that claims to exist points at a path the Node tests verify on disk.</p>`}
+    `;
+
+    /* ---------- inventory ---------- */
+
+    $("inventoryBody").innerHTML = SCREENS.map((screen) => {
+      const frame = screen.frame
+        ? `<a href="../frames/${screen.frame}.html">${esc(screen.frame)}.html</a>`
+        : `<span class="status status--inset">${screen.insetOf ? "in " + esc(screen.insetOf) : "none"}</span>`;
+      const journey = screen.journey
+        ? `<a href="../experience.html" title="The journey renders this scene as ${esc(screen.journey)}">${esc(screen.journey)}</a>`
+        : `<span class="hint">—</span>`;
+      return `
+        <tr>
+          <td>${esc(screen.id)}</td>
+          <td><strong style="font-weight:500">${esc(screen.title)}</strong>${screen.insetOf ? ' <span class="status status--inset">inset</span>' : ""}</td>
+          <td class="muted">${esc(screen.chapter)}</td>
+          <td>${frame}</td>
+          <td>${journey}</td>
+          <td class="stars">${stars(screen.priority)}</td>
+          <td>${screen.screenshot ? "#" + screen.screenshot : '<span class="hint">—</span>'}</td>
+        </tr>`;
+    }).join("");
+
+    $("flowLine").innerHTML = SCREEN_ORDER.map((id, index) => {
+      const arrow = index ? '<span class="arrow">→</span>' : "";
+      return `${arrow}<span>${esc(id)}</span>`;
+    }).join("");
+
+    /* ---------- screen cards ---------- */
+
+    $("screenGrid").innerHTML = SCREENS.map((screen) => `
+      <article class="screen">
+        <div class="screen__head">
+          <div>
+            <p class="screen__id">${esc(screen.id)}${screen.insetOf ? " · inset of " + esc(screen.insetOf) : ""}</p>
+            <p class="screen__title">${esc(screen.title)}</p>
+          </div>
+          <span class="stars">${stars(screen.priority)}</span>
+        </div>
+        <p class="screen__purpose">${esc(screen.purpose)}</p>
+        <dl class="kv">
+          <dt>Goal</dt><dd>${esc(screen.goal)}</dd>
+          <dt>Inputs</dt><dd>${screen.inputs.length ? esc(screen.inputs.join(", ")) : "none"}</dd>
+          <dt>Outputs</dt><dd>${screen.outputs.length ? esc(screen.outputs.join(", ")) : "none"}</dd>
+          <dt>Components</dt><dd>${screen.components.length ? esc(screen.components.join(", ")) : "none"}</dd>
+          <dt>States</dt><dd>${esc(screen.states.join(" · "))}</dd>
+          <dt>Personal</dt><dd>${esc(screen.personalization)}</dd>
+          <dt>Mobile</dt><dd>${esc(screen.responsive)}</dd>
+          ${screen.notes ? `<dt>Note</dt><dd>${esc(screen.notes)}</dd>` : ""}
+          ${screen.frameNote ? `<dt>Frame</dt><dd>${esc(screen.frameNote)}</dd>` : ""}
+        </dl>
+        <div class="links">
+          ${screen.frame ? `<a href="../frames/${screen.frame}.html">Open frame</a>` : ""}
+          ${screen.journey ? `<a href="../experience.html">Play the journey</a>` : ""}
+        </div>
+      </article>
+    `).join("");
+
+    /* ---------- production ---------- */
+
+    const statusClass = (status) =>
+      ({ complete: "status--built", built: "status--built", partial: "status--partial", ready: "status--partial", "not-started": "status--not-built", "not-built": "status--not-built" }[status] || "");
+
+    $("streams").innerHTML = STREAMS.map((stream) => `
+      <div class="card">
+        <div class="comp__head">
+          <h3>Stream ${esc(stream.id)} · ${esc(stream.name)}</h3>
+          <span class="status ${statusClass(stream.status)}">${esc(stream.status)}</span>
+        </div>
+        <p class="muted" style="font-size:14px;margin-top:8px">${esc(stream.deliverables.join(" · "))}</p>
+        <p class="hint" style="margin-top:8px">Priority: ${esc(stream.priority)}</p>
+      </div>
+    `).join("");
+
+    const componentTotal = COMPONENT_INVENTORY.reduce((sum, bucket) => sum + bucket.count, 0);
+    $("componentTotal").textContent = `${componentTotal} components · target ${COMPONENT_TOTAL_RANGE.join("–")}`;
+    $("buckets").innerHTML = COMPONENT_INVENTORY.map((bucket) => `
+      <div class="bucket">
+        <p class="meta">${esc(bucket.bucket)}</p>
+        <p style="margin-top:4px"><b>${bucket.count}</b></p>
+        <p class="hint" style="margin-top:6px">${esc(bucket.examples.join(" · "))}</p>
+      </div>
+    `).join("");
+
+    $("buildOrder").innerHTML = BUILD_ORDER.map((phase) => `
+      <div class="phase">
+        <div class="phase__head">
+          <span><strong style="font-weight:500">Phase ${esc(phase.phase)}</strong> · ${esc(phase.name)}</span>
+          <span class="hint">${esc(phase.deliverable)}</span>
+        </div>
+        ${phase.screens.length ? `<div class="flowline">${phase.screens.map((id) => `<span>${esc(id)}</span>`).join("")}</div>` : `<p class="hint">${esc(phase.note)}</p>`}
+      </div>
+    `).join("");
+
+    $("criticalPath").innerHTML = CRITICAL_PATH.map((item) => `<li>${esc(item.name)} <span class="hint">— blocks ${esc(item.blocks)}</span></li>`).join("");
+
+    $("milestones").innerHTML = MILESTONES.map((milestone) => `
+      <div>
+        <p style="font-size:14px"><strong style="font-weight:500">${milestone.id}. ${esc(milestone.name)}</strong></p>
+        <p class="hint">“${esc(milestone.success)}” · ${esc(milestone.screens.join(", "))}</p>
+      </div>
+    `).join("");
+
+    $("riskBody").innerHTML = RISKS.map((risk) => `
+      <tr>
+        <td>${esc(risk.risk)}</td>
+        <td><span class="status ${risk.severity === "high" ? "status--not-built" : risk.severity === "medium" ? "status--partial" : "status--built"}">${esc(risk.severity)}</span></td>
+        <td class="muted">${esc(risk.mitigation)}</td>
+        <td><span class="status ${risk.demoStatus === "mitigated" ? "status--built" : "status--partial"}">${esc(risk.demoStatus)}</span></td>
+      </tr>
+    `).join("");
+
+    /* ---------- assets ---------- */
+
+    const categories = {
+      A: { title: "A · Visual", note: "Generated art, UI art and environments" },
+      B: { title: "B · Audio", note: "Ambience, impacts and themes" },
+      C: { title: "C · AI", note: "Prompt library — the demo runs the authored path" },
+      D: { title: "D · Motion", note: "Sequences, not tokens" },
+    };
+
+    $("assetMeta").textContent = `${ASSETS.length} assets · ${ASSETS.filter((asset) => asset.status === "built").length} built`;
+
+    $("assetGroups").innerHTML = Object.entries(categories).map(([key, meta]) => {
+      const items = ASSETS.filter((asset) => asset.category === key);
+      return `
+        <div class="card">
+          <div class="comp__head">
+            <h3>${esc(meta.title)}</h3>
+            <span class="hint">${esc(meta.note)}</span>
+          </div>
+          <table class="inventory" style="margin-top: var(--s-md)">
+            <tbody>
+              ${items.map((asset) => `
+                <tr>
+                  <td>${esc(asset.id)}</td>
+                  <td>
+                    <strong style="font-weight:500">${esc(asset.name)}</strong>
+                    <div class="hint">${esc(asset.need)} · ${esc(asset.ownership)}${asset.note ? " · " + esc(asset.note) : ""}</div>
+                  </td>
+                  <td><span class="status ${statusClass(asset.status)}">${esc(asset.status)}</span></td>
+                </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>`;
+    }).join("");
+
+    /* ---------- mobile ---------- */
+
+    $("mobileRules").innerHTML = MOBILE_RULES.map((rule) => {
+      const [kind, items] = Object.entries(rule)[0];
+      return `
+        <div class="card">
+          <p class="meta">${esc(kind)}</p>
+          <p style="margin-top:6px;color:var(--ink-2);font-size:14px">${esc(items.join(" · "))}</p>
+          <p class="hint" style="margin-top:8px">${esc(rule.change)}</p>
+        </div>`;
+    }).join("");
+  </script>
+</body>
+</html>

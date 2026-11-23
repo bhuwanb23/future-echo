@@ -1,0 +1,228 @@
+/* ============================================================
+   Stage 4 QA board — table, inventory and status styling.
+   Colours and space come from ../styles/tokens.css.
+   ============================================================ */
+
+.inventory {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.inventory th {
+  position: sticky;
+  top: 0;
+  background: var(--c-void);
+  z-index: 2;
+}
+
+.inventory td,
+.inventory th {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  vertical-align: top;
+}
+
+.inventory td:first-child {
+  font-family: ui-monospace, monospace;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.inventory a {
+  color: var(--ink-1);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--r-full);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.status--built {
+  color: #b8ffd9;
+  border-color: rgba(110, 255, 180, 0.3);
+  background: rgba(110, 255, 180, 0.07);
+}
+
+.status--partial {
+  color: #ffe6ae;
+  border-color: rgba(255, 209, 102, 0.32);
+  background: rgba(255, 209, 102, 0.07);
+}
+
+.status--not-built {
+  color: var(--ink-3);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.status--inset {
+  color: #d9c9ff;
+  border-color: rgba(192, 132, 252, 0.32);
+  background: rgba(192, 132, 252, 0.07);
+}
+
+.stars {
+  color: var(--c-courage);
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.screen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--s-md);
+}
+
+.screen {
+  display: grid;
+  gap: var(--s-sm);
+  padding: var(--s-lg);
+  border-radius: var(--r-md);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.screen__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-sm);
+}
+
+.screen__id {
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.screen__title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+.screen__purpose {
+  color: var(--ink-2);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.kv {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 2px var(--s-sm);
+  font-size: 13px;
+}
+
+.kv dt {
+  color: var(--ink-3);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 11px;
+  padding-top: 2px;
+}
+
+.kv dd {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.links {
+  display: flex;
+  gap: var(--s-md);
+  font-size: 13px;
+}
+
+.links a {
+  color: var(--c-possibility);
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.flowline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.flowline span {
+  padding: 4px 10px;
+  border-radius: var(--r-full);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: ui-monospace, monospace;
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+
+.flowline .inset {
+  border-color: rgba(192, 132, 252, 0.4);
+  color: #d9c9ff;
+}
+
+.flowline .arrow {
+  border: 0;
+  padding: 0 2px;
+  color: var(--ink-3);
+}
+
+.phase {
+  display: grid;
+  gap: 6px;
+  padding: var(--s-md) 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+}
+
+.phase:last-child {
+  border-bottom: 0;
+}
+
+.phase__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-md);
+  flex-wrap: wrap;
+}
+
+.buckets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--s-md);
+}
+
+.bucket {
+  padding: var(--s-md);
+  border-radius: var(--r-md);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.bucket b {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 26px;
+}
+
+@media (max-width: 767px) {
+  .inventory {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .kv {
+    grid-template-columns: 80px 1fr;
+  }
+}

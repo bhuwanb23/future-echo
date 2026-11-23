@@ -3,7 +3,7 @@
 > **Project:** Future Echo
 > **Tagline:** Meet the person you're becoming.
 > **Hackathon:** Build Your Own Website (Roxten Studios) — Nov 16–25, 2026
-> **Status:** Stages 0–4 documented + throwaway demo built from them: frame kit, Stage 2 experience engine and playable journey, Stage 3 design system with conformance tests — next: Stage 5 Technical Architecture & Engineering Design
+> **Status:** Stages 0–4 documented + throwaway demo built from them: frame kit, Stage 2 engine and playable journey, Stage 3 design system, Stage 4 screen registry and production board — next: Stage 5 Technical Architecture & Engineering Design
 > **Last updated:** Nov 23, 2026
 
 ---
@@ -47,6 +47,9 @@ Not documentation: a static, dependency-free demo built *from* the docs to test 
 | [`demo/system/`](../demo/system/) | **Stage 3 design system (FEDS v1.0) as code**: tokens, six components, motion tokens, audits |
 | [`demo/system/index.html`](../demo/system/index.html) | Living spec: every token, component state and motion rule, with the live conformance verdict |
 | [`demo/system/system.test.mjs`](../demo/system/system.test.mjs) | 27 conformance tests: 8pt scale, type scale, WCAG AA contrast, motion ranges, hero beats, tokens.css parity |
+| [`demo/screens/`](../demo/screens/) | **Stage 4 screen registry**: 17 screens, 27 assets, build order, risks, milestones — plus the QA board |
+| [`demo/screens/index.html`](../demo/screens/index.html) | QA board: every screen beside its frame and journey scene, with a live conformance verdict |
+| [`demo/screens/screens.test.mjs`](../demo/screens/screens.test.mjs) | 24 tests: inventory, frame existence, journey wiring, SCREEN_ORDER parity, FEDS type scale, asset paths |
 | [`demo/README.md`](../demo/README.md) | What each frame is testing, deliberate omissions, known gaps |
 
 Run with `npx serve demo` (or open `demo/index.html` directly). The journey needs a server (ES modules); the engine tests and smoke test run on Node 20+:
@@ -54,8 +57,10 @@ Run with `npx serve demo` (or open `demo/index.html` directly). The journey need
 ```bash
 cd demo && node --test engine/*.test.mjs   # 23 engine tests
 cd demo && node --test system/*.test.mjs   # 27 design-system tests
+cd demo && node --test screens/*.test.mjs  # 24 screen-registry tests
 cd demo && node tools/smoke.mjs            # walks all 16 scenes in headless Chrome
 cd demo && node tools/system-smoke.mjs     # checks the FEDS spec page
+cd demo && node tools/screens-smoke.mjs    # checks the Stage 4 QA board
 ```
 
 ### 01-discovery/
@@ -83,7 +88,7 @@ cd demo && node tools/system-smoke.mjs     # checks the FEDS spec page
 | Document | Purpose |
 |---|---|
 | [Stage 3 – Visual Design System (folder)](./05-design/stage-3-visual-design-system/) | 5 sub-phase files: art direction, design system, visual blueprint, motion bible, conformance |
-| [Stage 4 – UX & Screen Design (folder)](./05-design/stage-4-ux-screen-design/) | Low-fidelity wireframes & screen specifications (4.1) + future phases |
+| [Stage 4 – UX & Screen Design (folder)](./05-design/stage-4-ux-screen-design/) | 4 sub-phase files: wireframes, high-fi specs, production plan, conformance |
 
 #### Stage 4 sub-phases (`05-design/stage-4-ux-screen-design/`)
 | File | Phase |
@@ -91,6 +96,7 @@ cd demo && node tools/system-smoke.mjs     # checks the FEDS spec page
 | [4.1-low-fidelity-wireframes-screen-specifications.md](./05-design/stage-4-ux-screen-design/4.1-low-fidelity-wireframes-screen-specifications.md) | Phase 4.1 — Screen inventory (S00–S14), wireframes, user flow map, inputs/outputs, personalization points, mobile strategy |
 | [4.2-high-fidelity-screen-design-specification.md](./05-design/stage-4-ux-screen-design/4.2-high-fidelity-screen-design-specification.md) | Phase 4.2 — High-fidelity screen specs: global frame system, layer hierarchy, S01–S14 layouts/typography/spacing, desktop vs mobile adaptation, design QA checklist |
 | [4.3-production-planning-asset-manifest.md](./05-design/stage-4-ux-screen-design/4.3-production-planning-asset-manifest.md) | Phase 4.3 — Production planning & asset manifest: 5 production streams, Figma architecture, asset/audio/AI/motion manifests, component inventory, repo structure, build order, critical path, risk matrix, milestones |
+| [4.4-stage-4-contradictions-resolved.md](./05-design/stage-4-ux-screen-design/4.4-stage-4-contradictions-resolved.md) | Phase 4.4 — Tie-breaker for 4.1–4.3: 17 screens, the S04A order bug, chip radius, letter type, S06 duration, component counts, world surfaces, audio gap |
 
 #### Stage 3 sub-phases (`05-design/stage-3-visual-design-system/`)
 | File | Phase |

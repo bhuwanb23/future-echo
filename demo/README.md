@@ -23,8 +23,10 @@ The journey (`experience.html`) is a single page and needs the server, because t
 ```bash
 cd demo && node --test engine/*.test.mjs   # 23 engine tests, no DOM needed
 cd demo && node --test system/*.test.mjs   # 27 design-system tests
+cd demo && node --test screens/*.test.mjs  # 24 screen-registry tests
 cd demo && node tools/smoke.mjs            # walks all 16 scenes in headless Chrome
 cd demo && node tools/system-smoke.mjs     # loads the FEDS spec page
+cd demo && node tools/screens-smoke.mjs    # loads the Stage 4 QA board
 ```
 
 The smoke test starts its own Chrome against the served page, clicks the real buttons, and fails on any console error, uncaught exception or missing persisted promise. Set `CHROME=` if Chrome is not at the default Windows path.
@@ -41,6 +43,7 @@ The smoke test starts its own Chrome against the served page, clicks the real bu
 | `scripts/experience-ui.js` | Scene views and wiring for the journey (reads and writes only through the engine) |
 | `styles/experience.css` | Journey chrome: scene shell, fracture, worlds, Echo room, letter sheet, capsule |
 | `system/` | **Stage 3 design system**: `feds.js` tokens + audits, living spec page, 27 conformance tests |
+| `screens/` | **Stage 4 screen registry**: 17 screens, production manifest, QA board, 24 tests |
 | `engine/*.js` | Pure ESM experience engine (no DOM): profile, identity, futures, echo, letter, promise, capsule, state machine |
 | `engine/engine.test.mjs` | 23 tests over the engine |
 | `tools/smoke.mjs` | Headless-Chrome smoke test over the whole journey |
@@ -64,6 +67,24 @@ What it does that the frames cannot:
 - The archetype, the fear theme and the becoming stage are computed from the five inputs, then quoted back in one line — never as numbers.
 - The Echo's eight turns respond to the future you chose. Choosing Brave and choosing Waiting produce different conversations from the same inputs.
 - `#devToggle` opens the dev panel: machine state, documented and judge-cut budgets, the derived identity (never shown to the user), and the full profile JSON.
+
+## The screen registry (`screens/`)
+
+Stage 4 describes 17 screens and a production plan. `screens/` is that description as data, checked against what actually exists.
+
+| File | What it holds |
+|---|---|
+| `specs.js` | Every screen: goal, purpose, inputs, outputs, components, states, personalization, typography, responsive rule, screenshot rank, priority, five QA tests |
+| `manifest.js` | 5 streams, 6 Figma pages, 27 assets with real statuses, 53-component inventory, build order, critical path, risks, milestones |
+| `index.html` | QA board: inventory table, per-screen specs, production plan, asset manifest, live verdict |
+| `screens.test.mjs` | 24 tests, including that every claimed frame file exists and every screen maps to a scene the journey renders |
+
+What the registry caught:
+
+- The engine ordered **S04A between S04 and S05** — suffix order. The journey, Stage 2.2 and 2.11 all put age after habit. Fixed, with a regression test.
+- 4.1 counts 15 screens, Stage 2 needs 16, and 4.2 invents S10A. Resolved as **16 navigable + 1 inset**.
+- 4.2's chip radius (18px) and letter body (22px) both break the Stage 3 system; both now use the token scale.
+- S04A is the only screen with no frame — recorded, not hidden.
 
 ## The design system (`system/`)
 

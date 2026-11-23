@@ -23,7 +23,7 @@ export const STATE_ORDER = [
 
 export const SCREEN_ORDER = [
   "S00", "S01",            // onboarding
-  "S02", "S03", "S04", "S04A", "S05", // reflection (5 inputs)
+  "S02", "S03", "S04", "S05", "S04A", // reflection (5 inputs)
   "S06",                   // analysis / constellation
   "S07", "S08",            // fracture + future selection
   "S09",                   // waiting room
@@ -45,7 +45,7 @@ export const SCREEN_ORDER = [
 export const CHAPTERS = [
   { id: "intro", title: "Intro", state: "ONBOARDING", emotion: "Curiosity", budget: 45, screens: ["S00"] },
   { id: "observatory", title: "Observatory", state: "ONBOARDING", emotion: "Wonder", budget: 60, screens: ["S01"] },
-  { id: "reflection", title: "Reflection", state: "REFLECTION", emotion: "Recognition", budget: 90, screens: ["S02", "S03", "S04", "S04A", "S05"] },
+  { id: "reflection", title: "Reflection", state: "REFLECTION", emotion: "Recognition", budget: 90, screens: ["S02", "S03", "S04", "S05", "S04A"] },
   { id: "weight", title: "The Weight You Carry", state: "ANALYSIS", emotion: "Vulnerability", budget: 45, screens: ["S06"] },
   { id: "fracture", title: "The Fracture", state: "FUTURE_SELECTION", emotion: "Awe", budget: 90, screens: ["S07", "S08"] },
   { id: "waiting", title: "Lost Futures", state: "FUTURE_EXPERIENCE", emotion: "Reflection", budget: 90, screens: ["S09"] },
