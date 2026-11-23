@@ -7,7 +7,8 @@ import { ObservatoryScene } from "@/scenes/observatory/ObservatoryScene";
 import { ReflectionScene } from "@/scenes/reflection/ReflectionScene";
 import { ConstellationScene } from "@/scenes/constellation/ConstellationScene";
 import { FractureScene } from "@/scenes/fracture/FractureScene";
-import { FutureScene } from "@/scenes/future/FutureScene";
+import { WaitingRoomScene } from "@/scenes/waiting-room/waiting-room-scene";
+import { EchoScene } from "@/scenes/echo/EchoScene";
 import { sceneTransition } from "@/motion/transitions";
 
 export function ExperienceOrchestrator() {
@@ -28,8 +29,11 @@ export function ExperienceOrchestrator() {
     case "fracture":
       content = <FractureScene />;
       break;
-    case "future":
-      content = <FutureScene />;
+    case "waiting-room":
+      content = <WaitingRoomScene />;
+      break;
+    case "echo":
+      content = <EchoScene />;
       break;
     default:
       content = <OpeningScene />;

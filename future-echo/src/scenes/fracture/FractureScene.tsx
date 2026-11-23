@@ -103,7 +103,7 @@ export function FractureScene() {
           >
             <button
               type="button"
-              onClick={() => setScene("future")}
+              onClick={() => setScene("waiting-room")}
               className="rounded-full border border-white/30 px-8 py-4 text-sm tracking-[0.2em] uppercase transition hover:border-cyan-200 hover:text-cyan-100"
             >
               Continue Forward
