@@ -1,9 +1,13 @@
 /* ============================================================
    Future Echo — Starfield (demo)
    Motion layer 1: Cosmic Motion. Very slow. Always alive.
+
    Usage: <canvas class="starfield" data-starfield
                   data-count="900" data-speed="0.12"
-                  data-hue="cyan" data-fade="false"></canvas>
+                  data-hue="cyan" data-fade="false" data-shrink="false"></canvas>
+
+   Exposes window.FutureEchoStars.scan(root) so dynamically rendered
+   scenes can mount a field without reloading the page.
    ============================================================ */
 
 (function () {
@@ -19,6 +23,7 @@
 
   function init(canvas) {
     const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
     const d = canvas.dataset;
 
     const COUNT = Number(d.count || 700);
@@ -30,12 +35,11 @@
 
     let w = 0;
     let h = 0;
-    let dpr = 1;
     let stars = [];
     let raf = null;
     let t = 0;
 
-    function makeStar(randomAge) {
+    function makeStar() {
       const z = Math.random(); // depth 0 (far) .. 1 (near)
       return {
         x: Math.random() * w,
@@ -46,20 +50,21 @@
         ph: Math.random() * Math.PI * 2,
         vx: (Math.random() - 0.5) * 0.06,
         vy: (Math.random() - 0.5) * 0.06,
-        life: randomAge ? Math.random() : 1,
       };
     }
 
     function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = canvas.clientWidth;
       h = canvas.clientHeight;
+      if (!w || !h) return;
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const target = Math.round(COUNT * Math.min(1, (w * h) / (1440 * 1024)) + COUNT * 0.15);
-      stars = Array.from({ length: Math.max(60, target) }, () => makeStar(true));
+      const scaled = Math.round(COUNT * Math.min(1, (w * h) / (1440 * 1024)));
+      const count = Math.max(50, scaled + Math.round(COUNT * 0.15));
+      stars = Array.from({ length: count }, () => makeStar());
       draw(0);
     }
 
@@ -67,10 +72,9 @@
       t += dt;
       ctx.clearRect(0, 0, w, h);
 
-      for (let i = 0; i < stars.length; i++) {
+      for (let i = 0; i < stars.length; i += 1) {
         const s = stars[i];
 
-        // Drift: possibility never stops moving.
         s.x += s.vx * (0.4 + s.z) * SPEED * 60 * dt;
         s.y += s.vy * (0.4 + s.z) * SPEED * 60 * dt;
 
@@ -87,24 +91,20 @@
         const twinkle = 0.55 + 0.45 * Math.sin(t * s.tw + s.ph);
         let alpha = (0.16 + s.z * 0.72) * twinkle * DIM;
 
-        if (FADE) {
-          // Neglect: light leaves slowly. Never dramatic.
-          alpha *= 0.55 + 0.45 * Math.cos(t * 0.06 + s.ph);
-        }
+        if (FADE) alpha *= 0.55 + 0.45 * Math.cos(t * 0.06 + s.ph);
 
-        const r = s.r;
         const [cr, cg, cb] = s.z > 0.88 ? PALETTES.warm : HUE;
 
         if (s.z > 0.72) {
           ctx.beginPath();
           ctx.fillStyle = "rgba(" + cr + "," + cg + "," + cb + "," + alpha * 0.16 + ")";
-          ctx.arc(s.x, s.y, r * 5.5, 0, Math.PI * 2);
+          ctx.arc(s.x, s.y, s.r * 5.5, 0, Math.PI * 2);
           ctx.fill();
         }
 
         ctx.beginPath();
         ctx.fillStyle = "rgba(" + cr + "," + cg + "," + cb + "," + alpha + ")";
-        ctx.arc(s.x, s.y, r, 0, Math.PI * 2);
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
       }
     }
@@ -120,11 +120,8 @@
     resize();
     window.addEventListener("resize", resize);
 
-    if (!reduceMotion) {
-      raf = requestAnimationFrame(loop);
-    }
+    if (!reduceMotion) raf = requestAnimationFrame(loop);
 
-    // Pause when the tab is hidden: never burn a judge's battery.
     document.addEventListener("visibilitychange", function () {
       if (reduceMotion) return;
       if (document.hidden) {
@@ -138,9 +135,27 @@
     return {
       stop: function () {
         cancelAnimationFrame(raf);
+        window.removeEventListener("resize", resize);
       },
     };
   }
 
-  document.querySelectorAll("[data-starfield]").forEach(init);
+  function scan(root) {
+    const scope = root || document;
+    scope.querySelectorAll("[data-starfield]").forEach(function (canvas) {
+      if (canvas.dataset.starfieldReady === "1") return;
+      canvas.dataset.starfieldReady = "1";
+      init(canvas);
+    });
+  }
+
+  window.FutureEchoStars = { init: init, scan: scan };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      scan(document);
+    });
+  } else {
+    scan(document);
+  }
 })();

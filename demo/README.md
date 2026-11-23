@@ -18,6 +18,15 @@ python -m http.server 8080 --directory demo
 
 No dependencies. Fonts load from Fontshare/Google with system fallbacks; the demo still reads correctly offline.
 
+The journey (`experience.html`) is a single page and needs the server, because the engine is loaded as ES modules. Frames work straight from disk.
+
+```bash
+cd demo && node --test engine/*.test.mjs   # 23 engine tests, no DOM needed
+cd demo && node tools/smoke.mjs            # walks all 16 scenes in headless Chrome
+```
+
+The smoke test starts its own Chrome against the served page, clicks the real buttons, and fails on any console error, uncaught exception or missing persisted promise. Set `CHROME=` if Chrome is not at the default Windows path.
+
 ---
 
 ## What's here
@@ -26,6 +35,12 @@ No dependencies. Fonts load from Fontshare/Google with system fallbacks; the dem
 |---|---|
 | `index.html` | Frame index, grouped by chapter, with visual scale + mood |
 | `frames/s00.html … s14.html` | All 15 screens from Phase 4.1 |
+| `experience.html` | **Stage 2 playable journey** — the 16-screen flow, one page, real state |
+| `scripts/experience-ui.js` | Scene views and wiring for the journey (reads and writes only through the engine) |
+| `styles/experience.css` | Journey chrome: scene shell, fracture, worlds, Echo room, letter sheet, capsule |
+| `engine/*.js` | Pure ESM experience engine (no DOM): profile, identity, futures, echo, letter, promise, capsule, state machine |
+| `engine/engine.test.mjs` | 23 tests over the engine |
+| `tools/smoke.mjs` | Headless-Chrome smoke test over the whole journey |
 | `components.html` | FEDS v1.0 component library: color, type, buttons, chips, nodes, glass, dialogue, motion tokens |
 | `styles/tokens.css` | Design tokens from Stage 3.2 (colors, glows, 8pt spacing, radius, type scale, motion) |
 | `styles/base.css` | Layout shell, typography, shared components, demo chrome, reduced-motion rules |
@@ -34,6 +49,45 @@ No dependencies. Fonts load from Fontshare/Google with system fallbacks; the dem
 | `assets/*.svg` | Export-ready seed art for the signature frames |
 
 ---
+
+## The journey (`experience.html`)
+
+Sixteen scenes in one page, in the order Stage 2 specifies: intro, observatory, five reflection screens (dream, fear, path, habit, age bracket), the analysis, the fracture, future selection, Lost Futures, the Echo, the letter, the promise, the capsule, the ending.
+
+What it does that the frames cannot:
+
+- Your answers survive a reload. Reload a completed journey and you land on the Stage 2.9 return visit — one question for the visit number, the sealed promise, and the countdown to the capsule — not the flow again.
+- The RESTART button in the chrome clears the profile and starts from the first screen.
+- The archetype, the fear theme and the becoming stage are computed from the five inputs, then quoted back in one line — never as numbers.
+- The Echo's eight turns respond to the future you chose. Choosing Brave and choosing Waiting produce different conversations from the same inputs.
+- `#devToggle` opens the dev panel: machine state, documented and judge-cut budgets, the derived identity (never shown to the user), and the full profile JSON.
+
+## Stage 2 engine
+
+The journey is built on `engine/`, a deterministic, framework-free implementation of Stage 2's architecture. It has no DOM code and no network calls: the UI asks it what happened, never the reverse.
+
+| Module | Stage 2 source | What it decides |
+|---|---|---|
+| `profile.js` | 2.2, 2.7 | Five inputs, validation, clamping, `localStorage` scope |
+| `identity.js` | 2.2, 2.4 | Archetype, fear profile, becoming profile, the single narration line |
+| `futures.js` | 2.1, 2.3 | Three futures and the two that were not chosen (Lost Futures) |
+| `echo.js` | 2.5 | Eight-turn Echo plan, plus the banned-content and length audits |
+| `letter.js` | 2.5 | Five-paragraph letter and its audit |
+| `promise.js` | 2.5 | Three suggestions, validation, the saved promise |
+| `capsule.js` | 2.9 | Sealed capsule, return visits, replay states |
+| `experience.js` | 2.1, 2.3, 2.6 | `SCREEN_ORDER` (16), `CHAPTERS`, the state machine, guards, budgets, audits |
+| `index.js` | 2.5, 2.6 | The `Experience` class: the four AI triggers and the fallback path |
+
+Two properties matter for a demo:
+
+- **Deterministic.** The same five inputs always produce the same archetype, Echo and letter. Nothing is random, so the journey can be tested and shown twice.
+- **The fallback is the demo.** Everything the Echo and the letter say is authored copy resolved from the content library — the Stage 2.8 path. The demo therefore proves the fallback path on every run, rather than only in failure.
+
+Budget figures follow Stage 2.11: documented 780s, full 815s, judge cut 480s. `auditEmotions()` and `auditFlow()` fail if the documents' own rules stop holding.
+
+```bash
+cd demo && node --test engine/*.test.mjs
+```
 
 ## Stage 0 & Stage 1 artifacts (data)
 

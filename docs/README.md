@@ -3,7 +3,7 @@
 > **Project:** Future Echo
 > **Tagline:** Meet the person you're becoming.
 > **Hackathon:** Build Your Own Website (Roxten Studios) — Nov 16–25, 2026
-> **Status:** Stage 4 complete (all four design stages documented) + throwaway demo frame kit built from Stages 0–4 — next: Stage 5 Technical Architecture & Engineering Design
+> **Status:** Stages 0–4 documented + throwaway demo built from them: frame kit (Stages 0–4), Stage 2 experience engine and playable journey — next: Stage 5 Technical Architecture & Engineering Design
 > **Last updated:** Nov 23, 2026
 
 ---
@@ -40,9 +40,18 @@ Not documentation: a static, dependency-free demo built *from* the docs to test 
 | [`demo/scripts/starfield.js`](../demo/scripts/starfield.js) | Cosmic motion layer: drifting/twinkling starfield with fade + shrink modes |
 | [`demo/data/`](../demo/data/) | Stage 0–1 artifacts as data: archetypes, personalization matrix, copy system, Echo dialogue, letter templates |
 | [`demo/assets/`](../demo/assets/) | Export-ready seed SVG art: constellation, fracture, capsule |
+| [`demo/experience.html`](../demo/experience.html) | **Stage 2 playable journey**: all 16 screens, driven by the engine, state persisted in `localStorage` |
+| [`demo/engine/`](../demo/engine/) | **Stage 2 experience engine**: identity, futures, Echo, letter, promise, capsule, state machine, budget + audits (pure ESM, no DOM) |
+| [`demo/engine/engine.test.mjs`](../demo/engine/engine.test.mjs) | 23 engine tests: all seven archetypes reachable, four AI triggers, budget and screen-order audits, full journey |
+| [`demo/tools/smoke.mjs`](../demo/tools/smoke.mjs) | Headless-Chrome walk of the whole journey; fails on any console error or uncaught exception |
 | [`demo/README.md`](../demo/README.md) | What each frame is testing, deliberate omissions, known gaps |
 
-Run with `npx serve demo` (or open `demo/index.html` directly).
+Run with `npx serve demo` (or open `demo/index.html` directly). The journey needs a server (ES modules); the engine tests and smoke test run on Node 20+:
+
+```bash
+cd demo && node --test engine/*.test.mjs   # 23 tests
+cd demo && node tools/smoke.mjs            # walks all 16 scenes in headless Chrome
+```
 
 ### 01-discovery/
 | Document | Purpose |
@@ -92,7 +101,7 @@ Run with `npx serve demo` (or open `demo/index.html` directly).
 | [Master Execution Plan](./04-production-planning/master-execution-plan.md) | Stages 0–12 production plan, recommended execution order (kept at folder root) |
 | [Stage 0 – Validation (folder)](./04-production-planning/stage-0-validation/) | 4 sub-phase files |
 | [Stage 1 – Narrative Production (folder)](./04-production-planning/stage-1-narrative-production/) | Screenplay parts I–VI + dialogue engine + letter system + copy system |
-| [Stage 2 – Experience Architecture (folder)](./04-production-planning/stage-2-experience-architecture/) | 10 sub-phase files |
+| [Stage 2 – Experience Architecture (folder)](./04-production-planning/stage-2-experience-architecture/) | 11 sub-phase files |
 
 #### Stage 0 sub-phases (`04-production-planning/stage-0-validation/`)
 | File | Phase |
@@ -128,6 +137,7 @@ Run with `npx serve demo` (or open `demo/index.html` directly).
 | [2.8-failure-fallback-architecture.md](./04-production-planning/stage-2-experience-architecture/2.8-failure-fallback-architecture.md) | AI/letter/audio/motion/mobile fallbacks |
 | [2.9-replay-architecture.md](./04-production-planning/stage-2-experience-architecture/2.9-replay-architecture.md) | 4 return visits: potential/progress/transformation/legacy |
 | [2.10-production-blueprint.md](./04-production-planning/stage-2-experience-architecture/2.10-production-blueprint.md) | 7 engineering modules, 4 architectural risks, completion status |
+| [2.11-stage-2-contradictions-resolved.md](./04-production-planning/stage-2-experience-architecture/2.11-stage-2-contradictions-resolved.md) | Tie-breaker for 2.1–2.10: budget arithmetic, the fifth input, the ending chapter, the archetype set |
 
 ---
 
@@ -140,7 +150,7 @@ Run with `npx serve demo` (or open `demo/index.html` directly).
 - **Target outcome:** A judge remembers the *feeling* 30 minutes later
 - **Tech stack:** Next.js + GSAP + Lenis + Framer Motion + React Three Fiber
 - **Design style:** Calm futuristic scrollytelling
-- **Duration:** 5–7 minute interactive journey
+- **Duration:** 13 minutes on the documented path, 8 minutes on the judge cut (see [2.11](./04-production-planning/stage-2-experience-architecture/2.11-stage-2-contradictions-resolved.md))
 
 ### Judge Scoring Weights (from Define phase)
 | Factor | Weight |
