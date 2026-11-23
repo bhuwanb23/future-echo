@@ -32,3 +32,8 @@ body {
   --golden-possibility: #ffd166;
   --waiting-gray: #6b7280;
 }
+
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-26px, -26px, 0); }
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useProfileStore } from "@/stores/profile-store";
+import { useExperienceStore } from "@/stores/experience-store";
 import { useReflectionStore } from "@/stores/reflection-store";
 import { ageSchema } from "@/lib/validation/reflection";
 import { buildConstellationSeed } from "@/modules/identity/constellation-seed";
@@ -16,6 +17,7 @@ export function AgeStep() {
   const setAgeBracket = useProfileStore((state) => state.setAgeBracket);
   const setConstellationSeed = useProfileStore((state) => state.setConstellationSeed);
   const back = useReflectionStore((state) => state.back);
+  const setScene = useExperienceStore((state) => state.setScene);
 
   const ageBracket = profile?.ageBracket ?? "";
   const canContinue = ageSchema.safeParse(ageBracket).success;
@@ -27,6 +29,7 @@ export function AgeStep() {
     const seed = buildConstellationSeed(profile);
     setConstellationSeed(seed);
     queueIdentityAnalysis(profile);
+    setScene("constellation");
   };
 
   return (

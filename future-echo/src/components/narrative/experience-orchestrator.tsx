@@ -5,6 +5,9 @@ import { useExperienceStore } from "@/stores/experience-store";
 import { OpeningScene } from "@/scenes/opening/OpeningScene";
 import { ObservatoryScene } from "@/scenes/observatory/ObservatoryScene";
 import { ReflectionScene } from "@/scenes/reflection/ReflectionScene";
+import { ConstellationScene } from "@/scenes/constellation/ConstellationScene";
+import { FractureScene } from "@/scenes/fracture/FractureScene";
+import { FutureScene } from "@/scenes/future/FutureScene";
 import { sceneTransition } from "@/motion/transitions";
 
 export function ExperienceOrchestrator() {
@@ -18,6 +21,15 @@ export function ExperienceOrchestrator() {
       break;
     case "reflection":
       content = <ReflectionScene />;
+      break;
+    case "constellation":
+      content = <ConstellationScene />;
+      break;
+    case "fracture":
+      content = <FractureScene />;
+      break;
+    case "future":
+      content = <FutureScene />;
       break;
     default:
       content = <OpeningScene />;
