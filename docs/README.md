@@ -3,7 +3,7 @@
 > **Project:** Future Echo
 > **Tagline:** Meet the person you're becoming.
 > **Hackathon:** Build Your Own Website (Roxten Studios) — Nov 16–25, 2026
-> **Status:** Creative Foundation Complete — Docs 1–4 locked
+> **Status:** Creative Foundation Complete — Docs 1–4 locked; Production Plan locked (Stages 0–12)
 > **Last updated:** Nov 23, 2026
 
 ---
@@ -21,6 +21,7 @@
 | 07 | [Character Bible](./07-character-bible.md) | Present You, The Echo, The Silence, The Futures — voices & roles |
 | 08 | [Story Arc Bible](./08-story-arc-bible.md) | 7 chapters, emotional arc, transitions, narrative objectives |
 | 09 | [Experience Design Bible](./09-experience-design-bible.md) | Visual/motion/sound/interaction language, composition, memory & judge strategy |
+| 10 | [Master Execution Plan](./10-master-execution-plan.md) | Stages 0–12 production plan, recommended execution order |
 
 ---
 
