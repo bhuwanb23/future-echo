@@ -3,7 +3,7 @@
 > **Project:** Future Echo
 > **Tagline:** Meet the person you're becoming.
 > **Hackathon:** Build Your Own Website (Roxten Studios) — Nov 16–25, 2026
-> **Status:** Creative Foundation Complete — Docs 1–4 locked; Production Plan locked (Stages 0–12)
+> **Status:** Stage 0.1 Contradiction Review complete — 7 must-fix items identified before Stage 0.2
 > **Last updated:** Nov 23, 2026
 
 ---
@@ -22,6 +22,7 @@
 | 08 | [Story Arc Bible](./08-story-arc-bible.md) | 7 chapters, emotional arc, transitions, narrative objectives |
 | 09 | [Experience Design Bible](./09-experience-design-bible.md) | Visual/motion/sound/interaction language, composition, memory & judge strategy |
 | 10 | [Master Execution Plan](./10-master-execution-plan.md) | Stages 0–12 production plan, recommended execution order |
+| 11 | [Contradiction Review (Stage 0.1)](./11-contradiction-review.md) | v1.0 critical audit: contradictions, missing systems, approval status |
 
 ---
 
