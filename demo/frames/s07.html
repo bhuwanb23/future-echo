@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>S07 · The Fracture — Future Echo</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="../styles/base.css" />
+  <style>
+    .frame {
+      padding: 0;
+      background: #04060b;
+      place-items: stretch;
+    }
+    .frame::after {
+      background: radial-gradient(55% 45% at 50% 50%, transparent 20%, rgba(4, 6, 11, 0.72) 85%);
+    }
+
+    .worlds {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-rows: 1fr 1fr 1fr;
+      width: 100%;
+      min-height: 100svh;
+    }
+
+    .world {
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      opacity: 0;
+      animation: world-in 2.4s var(--ease-cinema) forwards;
+    }
+
+    .world::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(70% 120% at 50% 50%, var(--world-glow), transparent 70%);
+      opacity: 0.85;
+    }
+
+    .world .haze {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(40% 60% at var(--x, 30%) 50%, rgba(255, 255, 255, 0.07), transparent 70%);
+      animation: drift-haze 22s linear infinite alternate;
+    }
+
+    .world-a {
+      --world-glow: rgba(110, 231, 255, 0.2);
+      animation-delay: 0.2s;
+    }
+    .world-b {
+      --world-glow: rgba(255, 209, 102, 0.2);
+      animation-delay: 0.8s;
+    }
+    .world-c {
+      --world-glow: rgba(107, 114, 128, 0.16);
+      animation-delay: 1.4s;
+    }
+
+    .world .label {
+      position: relative;
+      font-family: var(--font-display);
+      font-size: clamp(13px, 1.1vw, 15px);
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: rgba(236, 244, 255, 0.5);
+    }
+
+    .crack {
+      position: relative;
+      height: 2px;
+      z-index: 3;
+      background: linear-gradient(90deg, transparent, #ffffff 22%, #eafcff 50%, #ffffff 78%, transparent);
+      box-shadow:
+        0 0 18px 4px rgba(255, 255, 255, 0.55),
+        0 0 60px 10px rgba(110, 231, 255, 0.45),
+        0 0 160px 30px rgba(192, 132, 252, 0.28);
+      transform: scaleX(0);
+      animation: tear 1.5s var(--ease-cinema) forwards;
+    }
+    .crack--one { animation-delay: 2.6s; }
+    .crack--two { animation-delay: 3.1s; }
+
+    .crack::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 60%;
+      height: 220px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(closest-side, rgba(255, 255, 255, 0.2), transparent 70%);
+      filter: blur(18px);
+    }
+
+    .narration {
+      position: absolute;
+      z-index: 5;
+      bottom: var(--s-3xl);
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(680px, 86vw);
+      text-align: center;
+      opacity: 0;
+      animation: fade-in 1.6s var(--ease-out) 4.4s forwards;
+    }
+
+    .aftermath {
+      position: absolute;
+      z-index: 6;
+      bottom: var(--s-lg);
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+      animation: fade-in 1.2s var(--ease-out) 6.2s forwards;
+    }
+
+    @keyframes world-in {
+      from { opacity: 0; filter: blur(24px) brightness(0.4); transform: scale(1.06); }
+      to { opacity: 1; filter: none; transform: none; }
+    }
+
+    @keyframes tear {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    @keyframes drift-haze {
+      from { transform: translate3d(-4%, 0, 0) scale(1.1); }
+      to { transform: translate3d(6%, 0, 0) scale(1.25); }
+    }
+
+    @media (max-width: 767px) {
+      .narration { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="worlds">
+      <div class="world world-a">
+        <span class="haze" style="--x: 24%"></span>
+        <span class="label">Familiar</span>
+      </div>
+
+      <div class="crack crack--one" aria-hidden="true"></div>
+
+      <div class="world world-b">
+        <span class="haze" style="--x: 62%"></span>
+        <span class="label">Brave</span>
+      </div>
+
+      <div class="crack crack--two" aria-hidden="true"></div>
+
+      <div class="world world-c">
+        <span class="haze" style="--x: 40%"></span>
+        <span class="label">Waiting</span>
+      </div>
+    </div>
+
+    <p class="body-lg narration">
+      Every choice creates a universe. You are not choosing a path —
+      you are choosing which one you will be able to look at.
+    </p>
+
+    <div class="aftermath">
+      <a class="btn btn--gold" href="s08.html">Step through</a>
+    </div>
+  </div>
+
+  <a class="screen-tag" href="../index.html">S07 · The Fracture</a>
+  <nav class="pager">
+    <a href="s06.html">← S06</a>
+    <a href="../index.html">Index</a>
+    <a href="s08.html">S08 →</a>
+  </nav>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>S01 · Observatory Hero — Future Echo</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="../styles/base.css" />
+  <style>
+    .frame {
+      background: radial-gradient(80% 60% at 50% 30%, #0d1424 0%, var(--c-void) 75%);
+      padding-top: var(--s-5xl);
+      padding-bottom: var(--s-5xl);
+    }
+    .hero {
+      display: grid;
+      gap: var(--s-2xl);
+      justify-items: center;
+      text-align: center;
+    }
+    .hero h1 {
+      max-width: 720px;
+    }
+    .hero .body-lg {
+      max-width: 620px;
+    }
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: var(--s-lg);
+      margin-top: var(--s-md);
+    }
+    .hint {
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <canvas class="starfield" data-starfield data-count="1100" data-speed="0.1" data-hue="cyan"></canvas>
+
+    <div class="content hero">
+      <p class="meta rise">The Observatory of Futures</p>
+      <h1 class="display rise-2">Meet the person<br />you're becoming.</h1>
+      <p class="body-lg rise-3">
+        Every future begins as a possibility. Most possibilities disappear
+        without anyone noticing.
+      </p>
+      <div class="cta-row rise-3">
+        <a class="btn" href="s02.html">Enter Observatory</a>
+        <span class="hint">≈ 4 minutes</span>
+      </div>
+    </div>
+  </div>
+
+  <a class="screen-tag" href="../index.html">S01 · Observatory Hero</a>
+  <nav class="pager">
+    <a href="s00.html">← S00</a>
+    <a href="../index.html">Index</a>
+    <a href="s02.html">S02 →</a>
+  </nav>
+
+  <script src="../scripts/starfield.js"></script>
+</body>
+</html>

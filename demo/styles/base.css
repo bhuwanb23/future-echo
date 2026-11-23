@@ -1,0 +1,434 @@
+/* ============================================================
+   Future Echo — Base layer: layout, type, shared components
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--c-void);
+  color: var(--ink-1);
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ---------------- Frame shell ---------------- */
+
+.frame {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: var(--s-5xl) var(--margin-desk);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.frame--flush {
+  padding: 0;
+}
+
+.frame > canvas.starfield {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 50% 40%, transparent 30%, rgba(5, 7, 13, 0.55) 100%),
+    radial-gradient(60% 40% at 50% 100%, rgba(110, 231, 255, 0.06), transparent 70%);
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--frame-w);
+  margin: 0 auto;
+}
+
+/* ---------------- Typography ---------------- */
+
+.display,
+.h1,
+.h2 {
+  font-family: var(--font-display);
+  margin: 0;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.display {
+  font-size: var(--t-hero);
+  font-weight: 600;
+  line-height: 0.95;
+}
+
+.h1 {
+  font-size: var(--t-h1);
+  font-weight: 600;
+  line-height: 1.02;
+}
+
+.h2 {
+  font-size: var(--t-h2);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.body-lg {
+  font-size: var(--t-body-lg);
+  line-height: 1.55;
+  color: var(--ink-2);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.body {
+  font-size: var(--t-body);
+  color: var(--ink-2);
+  margin: 0;
+}
+
+.meta {
+  font-size: var(--t-meta);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin: 0;
+}
+
+.measure {
+  max-width: 720px;
+}
+
+.measure-sm {
+  max-width: 620px;
+}
+
+.measure-read {
+  max-width: 60ch;
+}
+
+.glow-cyan {
+  text-shadow: 0 0 32px var(--glow-cyan);
+}
+
+.glow-gold {
+  text-shadow: 0 0 40px var(--glow-gold);
+}
+
+/* ---------------- Components ---------------- */
+
+.glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-bd);
+  border-radius: var(--r-md);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-sm);
+  height: 64px;
+  padding: 0 var(--s-xl);
+  border-radius: var(--r-md);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  color: var(--ink-1);
+  font: inherit;
+  font-size: 17px;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    box-shadow var(--m-xs) var(--ease-out),
+    background var(--m-xs) var(--ease-out),
+    border-color var(--m-xs) var(--ease-out),
+    transform var(--m-xs) var(--ease-out);
+}
+
+.btn:hover {
+  background: rgba(110, 231, 255, 0.1);
+  border-color: rgba(110, 231, 255, 0.4);
+  box-shadow: 0 0 48px rgba(110, 231, 255, 0.22);
+  transform: scale(1.02);
+}
+
+.btn--gold:hover {
+  background: rgba(255, 209, 102, 0.1);
+  border-color: rgba(255, 209, 102, 0.42);
+  box-shadow: 0 0 48px rgba(255, 209, 102, 0.24);
+}
+
+.btn--ghost {
+  height: 48px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: var(--s-md);
+  width: 320px;
+  height: 64px;
+  padding: 0 var(--s-lg);
+  border-radius: var(--r-sm);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 17px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--m-xs) var(--ease-out),
+    box-shadow var(--m-xs) var(--ease-out),
+    color var(--m-xs) var(--ease-out),
+    background var(--m-xs) var(--ease-out);
+}
+
+.chip::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  flex: none;
+  transition: all var(--m-xs) var(--ease-out);
+}
+
+.chip:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink-1);
+}
+
+.chip[aria-pressed="true"] {
+  color: var(--ink-1);
+  border-color: rgba(110, 231, 255, 0.55);
+  background: rgba(110, 231, 255, 0.08);
+  box-shadow: 0 0 40px rgba(110, 231, 255, 0.18);
+}
+
+.chip[aria-pressed="true"]::before {
+  background: var(--c-possibility);
+  border-color: transparent;
+  box-shadow: 0 0 16px var(--glow-cyan);
+}
+
+.input {
+  width: 640px;
+  max-width: 100%;
+  height: 72px;
+  padding: 0 var(--s-lg);
+  border-radius: var(--r-md);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.055);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  color: var(--ink-1);
+  font: inherit;
+  font-size: 20px;
+  transition:
+    border-color var(--m-xs) var(--ease-out),
+    box-shadow var(--m-xs) var(--ease-out);
+}
+
+.input::placeholder {
+  color: var(--ink-3);
+}
+
+.input:focus {
+  outline: none;
+  border-color: rgba(110, 231, 255, 0.65);
+  box-shadow:
+    0 0 0 1px rgba(110, 231, 255, 0.35),
+    0 0 56px rgba(110, 231, 255, 0.16);
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-possibility);
+  outline-offset: 4px;
+}
+
+/* ---------------- Stars (CSS fallback / decoration) ---------------- */
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--c-possibility);
+  box-shadow: 0 0 12px var(--glow-cyan);
+  animation: twinkle 6s var(--ease-in-out) infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.rise {
+  animation: rise var(--m-lg) var(--ease-out) both;
+}
+
+.rise-2 {
+  animation: rise var(--m-lg) var(--ease-out) 300ms both;
+}
+
+.rise-3 {
+  animation: rise var(--m-lg) var(--ease-out) 700ms both;
+}
+
+/* ---------------- Demo chrome ---------------- */
+
+.screen-tag {
+  position: fixed;
+  top: var(--s-lg);
+  left: var(--s-lg);
+  z-index: 20;
+  padding: 8px 14px;
+  border-radius: var(--r-full);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(5, 7, 13, 0.5);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--ink-3);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color var(--m-xs) var(--ease-out);
+}
+
+.screen-tag:hover {
+  color: var(--ink-1);
+}
+
+.pager {
+  position: fixed;
+  right: var(--s-lg);
+  bottom: var(--s-lg);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--r-full);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(5, 7, 13, 0.55);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  opacity: 0.55;
+  transition: opacity var(--m-xs) var(--ease-out);
+}
+
+.pager:hover,
+.pager:focus-within {
+  opacity: 1;
+}
+
+.pager a {
+  padding: 6px 12px;
+  border-radius: var(--r-full);
+  color: var(--ink-3);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: color var(--m-xs) var(--ease-out);
+}
+
+.pager a:hover {
+  color: var(--ink-1);
+}
+
+/* ---------------- Accessibility ---------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .frame {
+    padding: var(--s-5xl) var(--s-lg);
+  }
+
+  .chip {
+    width: 100%;
+  }
+
+  .screen-tag {
+    display: none;
+  }
+}

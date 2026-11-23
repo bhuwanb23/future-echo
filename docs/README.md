@@ -3,7 +3,7 @@
 > **Project:** Future Echo
 > **Tagline:** Meet the person you're becoming.
 > **Hackathon:** Build Your Own Website (Roxten Studios) — Nov 16–25, 2026
-> **Status:** Stage 4 complete (Wireframes, High-Fidelity Specs, Production Planning & Asset Manifest) — next: Stage 5 Technical Architecture & Engineering Design
+> **Status:** Stage 4 complete (all four design stages documented) + throwaway demo frame kit built from Stages 0–4 — next: Stage 5 Technical Architecture & Engineering Design
 > **Last updated:** Nov 23, 2026
 
 ---
@@ -25,6 +25,24 @@ Empty folders are placeholders for upcoming phases. New docs should be added to 
 ---
 
 ## Navigation
+
+### Demo Kit (`../demo/`) — built artifacts
+
+Not documentation: a static, dependency-free demo built *from* the docs to test whether the art direction and screen blueprint survive contact with a browser. No framework, no backend, no AI calls.
+
+| Artifact | What it contains |
+|---|---|
+| [`demo/index.html`](../demo/index.html) | Frame index with all 15 screens, grouped by chapter |
+| [`demo/frames/`](../demo/frames/) | S00–S14 frames (Entry Portal → Final Observatory), full flow navigable |
+| [`demo/components.html`](../demo/components.html) | FEDS v1.0 component library: color, type, buttons, chips, nodes, glass, dialogue, motion tokens |
+| [`demo/styles/tokens.css`](../demo/styles/tokens.css) | Design tokens transcribed from Phase 3.2 |
+| [`demo/styles/base.css`](../demo/styles/base.css) | Layout shell, typography, shared components, reduced-motion rules |
+| [`demo/scripts/starfield.js`](../demo/scripts/starfield.js) | Cosmic motion layer: drifting/twinkling starfield with fade + shrink modes |
+| [`demo/data/`](../demo/data/) | Stage 0–1 artifacts as data: archetypes, personalization matrix, copy system, Echo dialogue, letter templates |
+| [`demo/assets/`](../demo/assets/) | Export-ready seed SVG art: constellation, fracture, capsule |
+| [`demo/README.md`](../demo/README.md) | What each frame is testing, deliberate omissions, known gaps |
+
+Run with `npx serve demo` (or open `demo/index.html` directly).
 
 ### 01-discovery/
 | Document | Purpose |

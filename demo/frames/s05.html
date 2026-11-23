@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>S05 · Habit Selection — Future Echo</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="../styles/base.css" />
+  <style>
+    .frame {
+      background: radial-gradient(60% 50% at 50% 30%, #0c1424 0%, var(--c-void) 74%);
+    }
+    .select {
+      display: grid;
+      justify-items: center;
+      gap: var(--s-2xl);
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .options { display: grid; gap: var(--s-md); justify-items: center; }
+    .step-dots { display: flex; gap: var(--s-sm); }
+    .step-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); }
+    .step-dots i.on { background: var(--c-possibility); box-shadow: 0 0 12px var(--glow-cyan); }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <canvas class="starfield" data-starfield data-count="260" data-speed="0.05" data-hue="cyan" data-dim="0.75"></canvas>
+
+    <div class="content">
+      <div class="select">
+        <div class="step-dots rise" aria-label="Identity 4 of 4">
+          <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+        </div>
+
+        <div class="rise-2">
+          <p class="meta">Identity · 4 of 4</p>
+          <h1 class="h2" style="margin-top: var(--s-md)">What do you practice<br />most often?</h1>
+          <p class="body" style="margin-top: var(--s-md); color: var(--ink-3)">
+            You become what you repeat.
+          </p>
+        </div>
+
+        <div class="options rise-3" role="group" aria-label="Habit">
+          <button class="chip" aria-pressed="false">Building</button>
+          <button class="chip" aria-pressed="false">Learning</button>
+          <button class="chip" aria-pressed="false">Reflecting</button>
+          <button class="chip" aria-pressed="false">Connecting</button>
+          <button class="chip" aria-pressed="false">Avoiding</button>
+        </div>
+
+        <a class="btn" id="go" href="s06.html" style="opacity: 0.45; pointer-events: none">Reveal my constellation</a>
+      </div>
+    </div>
+  </div>
+
+  <a class="screen-tag" href="../index.html">S05 · Habit Selection</a>
+  <nav class="pager">
+    <a href="s04.html">← S04</a>
+    <a href="../index.html">Index</a>
+    <a href="s06.html">S06 →</a>
+  </nav>
+
+  <script src="../scripts/starfield.js"></script>
+  <script>
+    var chips = document.querySelectorAll(".chip");
+    var go = document.getElementById("go");
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+        chip.setAttribute("aria-pressed", "true");
+        go.style.opacity = "1";
+        go.style.pointerEvents = "auto";
+      });
+    });
+  </script>
+</body>
+</html>

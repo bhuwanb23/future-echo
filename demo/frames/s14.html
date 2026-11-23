@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>S14 · Final Observatory — Future Echo</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="../styles/base.css" />
+  <style>
+    .frame {
+      background: radial-gradient(80% 60% at 50% 34%, #101a2e 0%, var(--c-void) 76%);
+      align-items: end;
+      padding-bottom: var(--s-4xl);
+    }
+
+    /* Your star. Brighter than the others, because you fed it. */
+    .your-star {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      top: 40%;
+      width: 14px;
+      height: 14px;
+      margin-left: -7px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, #ffe9b8 45%, #ffd166 70%, transparent 72%);
+      box-shadow:
+        0 0 24px 6px rgba(255, 233, 184, 0.85),
+        0 0 90px 24px rgba(255, 209, 102, 0.4),
+        0 0 260px 80px rgba(255, 209, 102, 0.12);
+      animation: breathe 6s var(--ease-in-out) infinite;
+    }
+
+    .your-star::after {
+      content: "Your star";
+      position: absolute;
+      top: 34px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255, 233, 184, 0.55);
+      white-space: nowrap;
+    }
+
+    .final {
+      display: grid;
+      gap: var(--s-xl);
+      justify-items: center;
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .quote {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.2vw, 48px);
+      line-height: 1.2;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      max-width: 720px;
+    }
+
+    .quote em {
+      font-style: normal;
+      color: var(--c-courage);
+      text-shadow: 0 0 40px var(--glow-gold);
+    }
+
+    .cta-row {
+      display: flex;
+      gap: var(--s-md);
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: var(--s-md);
+    }
+
+    .meter {
+      display: flex;
+      align-items: center;
+      gap: var(--s-md);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+    .meter .bar {
+      width: 160px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.12);
+      position: relative;
+    }
+    .meter .bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--c-possibility);
+      transform-origin: left;
+      animation: fill 8s var(--ease-out) forwards;
+    }
+    @keyframes fill {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <canvas class="starfield" data-starfield data-count="1400" data-speed="0.07" data-hue="cyan"></canvas>
+    <div class="your-star" aria-hidden="true"></div>
+
+    <div class="content">
+      <div class="final">
+        <p class="meta rise">The Observatory · Restored</p>
+
+        <p class="quote rise-2">
+          This future is not a prediction.<br />
+          It is an <em>invitation</em>.
+        </p>
+
+        <p class="body-lg rise-3 measure-sm">
+          One promise is now a star in this sky. It will keep moving whether or
+          not you look at it — that's what makes it real.
+        </p>
+
+        <div class="cta-row rise-3">
+          <a class="btn" href="s00.html">Return in time</a>
+          <a class="btn btn--ghost" href="../index.html">See you soon</a>
+        </div>
+
+        <div class="meter rise-3" aria-hidden="true">
+          <span>Possibility</span>
+          <span class="bar"></span>
+          <span>1,401 futures</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a class="screen-tag" href="../index.html">S14 · Final Observatory</a>
+  <nav class="pager">
+    <a href="s13.html">← S13</a>
+    <a href="../index.html">Index</a>
+  </nav>
+
+  <script src="../scripts/starfield.js"></script>
+</body>
+</html>

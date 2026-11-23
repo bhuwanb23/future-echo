@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>S11 · Letter Experience — Future Echo</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="../styles/base.css" />
+  <style>
+    .frame {
+      background: radial-gradient(70% 60% at 50% 40%, #1a1410 0%, #0a0807 70%, var(--c-void) 100%);
+      padding: var(--s-4xl) var(--s-lg);
+    }
+    .frame::after {
+      background: radial-gradient(80% 60% at 50% 45%, transparent 30%, rgba(5, 4, 3, 0.6) 100%);
+    }
+
+    .letter-wrap {
+      display: grid;
+      justify-items: center;
+      gap: var(--s-lg);
+    }
+
+    .letter {
+      position: relative;
+      width: 720px;
+      max-width: 100%;
+      padding: var(--s-3xl) var(--s-2xl);
+      border-radius: var(--r-lg);
+      background:
+        radial-gradient(120% 100% at 20% 0%, rgba(255, 244, 224, 0.96) 0%, rgba(243, 230, 207, 0.94) 45%, rgba(228, 212, 186, 0.92) 100%);
+      box-shadow:
+        0 40px 120px -30px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 234, 200, 0.18),
+        inset 0 0 80px rgba(140, 110, 70, 0.14);
+      color: #2a2118;
+      opacity: 0;
+      animation: unfold 2.4s var(--ease-cinema) 200ms forwards;
+    }
+
+    /* Letter texture: grain + fold. Never flat paper. */
+    .letter::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(120, 95, 60, 0.035) 0 1px, transparent 1px 3px),
+        radial-gradient(60% 40% at 80% 90%, rgba(150, 120, 80, 0.12), transparent 70%);
+      mix-blend-mode: multiply;
+    }
+
+    .letter::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(120, 95, 60, 0.14) 20%, rgba(120, 95, 60, 0.14) 80%, transparent);
+      pointer-events: none;
+    }
+
+    .letter .stamp {
+      position: absolute;
+      top: var(--s-lg);
+      right: var(--s-lg);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 1px solid rgba(120, 95, 60, 0.32);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(110, 85, 55, 0.72);
+      text-align: center;
+      line-height: 1.2;
+      transform: rotate(-8deg);
+    }
+
+    .letter .date {
+      font-family: var(--font-body);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(90, 70, 45, 0.55);
+      margin: 0 0 var(--s-xl);
+    }
+
+    .letter .salutation {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      margin: 0 0 var(--s-lg);
+      color: #2a2118;
+    }
+
+    .letter p {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      line-height: 1.8;
+      max-width: 60ch;
+      margin: 0 0 var(--s-lg);
+      color: #33281c;
+    }
+
+    .letter .hand {
+      font-family: var(--font-hand);
+      font-size: 30px;
+      line-height: 1.35;
+      color: #3a2c1d;
+      margin: var(--s-xl) 0 0;
+      max-width: 44ch;
+    }
+
+    .letter .sig {
+      margin-top: var(--s-xl);
+      display: flex;
+      align-items: baseline;
+      gap: var(--s-md);
+    }
+
+    .letter .sig span:first-child {
+      font-family: var(--font-body);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(90, 70, 45, 0.5);
+    }
+
+    .letter .sig span:last-child {
+      font-family: var(--font-hand);
+      font-size: 34px;
+      color: #2a2118;
+    }
+
+    .actions {
+      display: flex;
+      gap: var(--s-md);
+      opacity: 0;
+      animation: fade-in 1.4s var(--ease-out) 2.2s forwards;
+    }
+
+    @keyframes unfold {
+      from { opacity: 0; transform: translateY(40px) scale(0.97); filter: blur(10px) brightness(1.4); }
+      to { opacity: 1; transform: none; filter: none; }
+    }
+
+    @media (max-width: 767px) {
+      .letter { padding: var(--s-2xl) var(--s-lg); }
+      .letter p { font-size: 19px; }
+      .letter .stamp { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <canvas class="starfield" data-starfield data-count="220" data-speed="0.03" data-hue="warm" data-dim="0.35"></canvas>
+
+    <div class="content letter-wrap">
+      <article class="letter">
+        <div class="stamp">Echo<br />Room</div>
+
+        <p class="date">Written from the future you chose</p>
+
+        <p class="salutation">You,</p>
+
+        <p>
+          I remember exactly where you were when you stopped pretending. Not the
+          big decision — the small one. The evening you closed the laptop and
+          sat still for a while.
+        </p>
+
+        <p>
+          You were not behind. You were early, and it felt like late, because
+          nobody had told you that the version of you who starts is always
+          slightly ridiculous at first.
+        </p>
+
+        <p class="hand">
+          Keep the small promise. The large one is built out of it.
+        </p>
+
+        <div class="sig">
+          <span>From</span>
+          <span>Your Echo</span>
+        </div>
+      </article>
+
+      <div class="actions">
+        <a class="btn btn--gold" href="s12.html">Make your promise</a>
+        <button class="btn btn--ghost" type="button" onclick="window.print()">Save the letter</button>
+      </div>
+    </div>
+  </div>
+
+  <a class="screen-tag" href="../index.html">S11 · Letter Experience</a>
+  <nav class="pager">
+    <a href="s10.html">← S10</a>
+    <a href="../index.html">Index</a>
+    <a href="s12.html">S12 →</a>
+  </nav>
+
+  <script src="../scripts/starfield.js"></script>
+</body>
+</html>

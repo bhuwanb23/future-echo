@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="The Fracture: three worlds split by light">
+  <defs>
+    <radialGradient id="worldA" cx="30%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#6ee7ff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#6ee7ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="worldB" cx="55%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#ffd166" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="worldC" cx="45%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#6b7280" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#6b7280" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="crack" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#eafcff"/>
+      <stop offset="80%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="bloom" x="-50%" y="-200%" width="200%" height="500%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#04060b"/>
+
+  <rect width="1600" height="333" fill="url(#worldA)"/>
+  <rect y="333" width="1600" height="334" fill="url(#worldB)"/>
+  <rect y="667" width="1600" height="333" fill="url(#worldC)"/>
+
+  <g fill="#ffffff">
+    <circle cx="240" cy="120" r="1.6" opacity="0.7"/>
+    <circle cx="520" cy="210" r="1.2" opacity="0.5"/>
+    <circle cx="880" cy="96" r="1.8" opacity="0.65"/>
+    <circle cx="1260" cy="180" r="1.3" opacity="0.55"/>
+    <circle cx="1460" cy="80" r="1.5" opacity="0.5"/>
+    <circle cx="300" cy="440" r="1.6" opacity="0.6"/>
+    <circle cx="700" cy="380" r="1.2" opacity="0.45"/>
+    <circle cx="1100" cy="470" r="1.8" opacity="0.6"/>
+    <circle cx="1420" cy="400" r="1.3" opacity="0.5"/>
+    <circle cx="180" cy="760" r="1.4" opacity="0.35"/>
+    <circle cx="620" cy="820" r="1.6" opacity="0.4"/>
+    <circle cx="980" cy="900" r="1.2" opacity="0.3"/>
+    <circle cx="1340" cy="780" r="1.5" opacity="0.35"/>
+  </g>
+
+  <g filter="url(#soft)" opacity="0.55">
+    <rect x="0" y="318" width="1600" height="30" fill="#6ee7ff" opacity="0.18"/>
+    <rect x="0" y="652" width="1600" height="30" fill="#c084fc" opacity="0.16"/>
+  </g>
+
+  <g filter="url(#bloom)">
+    <rect x="0" y="332" width="1600" height="2" fill="url(#crack)"/>
+    <rect x="0" y="666" width="1600" height="2" fill="url(#crack)"/>
+  </g>
+
+  <g fill="#ecf4ff" fill-opacity="0.5" font-family="Inter, system-ui, sans-serif" font-size="14" letter-spacing="6" text-anchor="middle">
+    <text x="800" y="186">FAMILIAR</text>
+    <text x="800" y="520">BRAVE</text>
+    <text x="800" y="864">WAITING</text>
+  </g>
+</svg>

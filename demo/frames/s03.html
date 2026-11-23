@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>S03 · Fear Input — Future Echo</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="../styles/base.css" />
+  <style>
+    .frame {
+      background: radial-gradient(70% 60% at 50% 40%, #0c1424 0%, var(--c-void) 74%);
+      padding-top: var(--s-4xl);
+      padding-bottom: var(--s-4xl);
+    }
+    .stack {
+      display: grid;
+      justify-items: center;
+      gap: var(--s-2xl);
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .orb {
+      border-radius: 50%;
+      animation: breathe 8s var(--ease-in-out) infinite;
+    }
+    .orb--dream {
+      width: 96px;
+      height: 96px;
+      background: radial-gradient(circle at 50% 45%, #d9fbff 0%, var(--c-possibility) 40%, rgba(110, 231, 255, 0.12) 70%, transparent 72%);
+      box-shadow: 0 0 80px var(--glow-cyan), 0 0 180px rgba(110, 231, 255, 0.16);
+    }
+    .orb--fear {
+      width: 72px;
+      height: 72px;
+      /* Density, not evil. */
+      background: radial-gradient(circle at 50% 48%, rgba(96, 110, 150, 0.95) 0%, rgba(58, 68, 100, 0.85) 42%, rgba(28, 34, 54, 0.6) 68%, transparent 74%);
+      box-shadow: 0 0 70px rgba(90, 100, 140, 0.3), inset 0 0 24px rgba(0, 0, 0, 0.55);
+      animation-delay: -3s;
+    }
+    .connector {
+      width: 1px;
+      height: 96px;
+      background: linear-gradient(to bottom, rgba(110, 231, 255, 0.5), rgba(110, 231, 255, 0.06));
+    }
+    form { display: grid; justify-items: center; gap: var(--s-xl); width: 100%; }
+    .echo-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s-sm);
+      padding: 8px 16px;
+      border-radius: var(--r-full);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+    .echo-chip strong { color: var(--ink-2); font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <canvas class="starfield" data-starfield data-count="300" data-speed="0.05" data-hue="cyan" data-dim="0.8"></canvas>
+
+    <div class="content">
+      <div class="stack">
+        <div class="orb orb--dream rise" aria-hidden="true"></div>
+
+        <div class="rise-2">
+          <p class="echo-chip"><strong>Dream</strong> · held</p>
+          <h1 class="h2" style="margin-top: var(--s-lg)">What are you most afraid of becoming?</h1>
+          <p class="body" style="margin-top: var(--s-md); color: var(--ink-3)">
+            Fear is not the opposite of a dream. It's its shape.
+          </p>
+        </div>
+
+        <form onsubmit="event.preventDefault(); window.location.href='s04.html';">
+          <input
+            class="input"
+            id="fear"
+            type="text"
+            placeholder="Someone who never tried."
+            minlength="10"
+            maxlength="200"
+            required
+          />
+          <button class="btn" type="submit">Continue</button>
+        </form>
+
+        <div class="connector rise-3" aria-hidden="true"></div>
+        <div class="orb orb--fear rise-3" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <a class="screen-tag" href="../index.html">S03 · Fear Input</a>
+  <nav class="pager">
+    <a href="s02.html">← S02</a>
+    <a href="../index.html">Index</a>
+    <a href="s04.html">S04 →</a>
+  </nav>
+
+  <script src="../scripts/starfield.js"></script>
+</body>
+</html>

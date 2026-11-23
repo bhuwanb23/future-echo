@@ -1,0 +1,82 @@
+/* ============================================================
+   Future Echo — Design Tokens (FEDS v1.0)
+   Source: docs/05-design/stage-3-visual-design-system/3.2
+   ============================================================ */
+
+:root {
+  /* ---------- Surface palette ---------- */
+  --c-void: #05070d; /* deep void */
+  --c-space: #0b1020; /* observatory background */
+  --c-echo: #161a24; /* echo chamber background */
+  --c-echo-warm: #241c18;
+
+  /* ---------- Meaning colors ---------- */
+  --c-possibility: #6ee7ff; /* hope cyan */
+  --c-becoming: #c084fc; /* future violet */
+  --c-courage: #ffd166; /* gold */
+  --c-waiting: #6b7280;
+  --c-warning: #ff7a7a;
+
+  /* ---------- Ink ---------- */
+  --ink-1: rgba(238, 244, 255, 0.95);
+  --ink-2: rgba(203, 214, 233, 0.68);
+  --ink-3: rgba(170, 182, 205, 0.44);
+
+  /* ---------- Glows (never pure white) ---------- */
+  --glow-cyan: rgba(110, 231, 255, 0.34);
+  --glow-violet: rgba(192, 132, 252, 0.3);
+  --glow-gold: rgba(255, 209, 102, 0.35);
+  --glow-warm: rgba(255, 214, 170, 0.28);
+
+  /* ---------- Narrative glass ---------- */
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-bd: rgba(255, 255, 255, 0.1);
+  --glass-blur: blur(18px);
+
+  /* ---------- Spacing (8pt scale) ---------- */
+  --s-xs: 4px;
+  --s-sm: 8px;
+  --s-md: 16px;
+  --s-lg: 24px;
+  --s-xl: 32px;
+  --s-2xl: 48px;
+  --s-3xl: 64px;
+  --s-4xl: 96px;
+  --s-5xl: 128px;
+
+  /* ---------- Radius: Soft Precision ---------- */
+  --r-sm: 18px;
+  --r-md: 20px;
+  --r-lg: 24px;
+  --r-xl: 28px;
+  --r-full: 999px;
+
+  /* ---------- Typography ---------- */
+  --font-display: "Clash Display", "Sora", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-hand: "Caveat", "Segoe Script", cursive;
+
+  --t-hero: clamp(40px, 6.4vw, 96px);
+  --t-h1: clamp(32px, 4.4vw, 64px);
+  --t-h2: clamp(26px, 2.8vw, 40px);
+  --t-body-lg: clamp(18px, 1.7vw, 24px);
+  --t-body: 18px;
+  --t-meta: 14px;
+
+  /* ---------- Layout ---------- */
+  --frame-w: 1440px;
+  --margin-desk: 96px;
+  --gutter: 24px;
+
+  /* ---------- Motion tokens ---------- */
+  --m-xs: 200ms;
+  --m-sm: 400ms;
+  --m-md: 900ms;
+  --m-lg: 1600ms;
+  --m-xl: 3200ms;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-cinema: cubic-bezier(0.7, 0, 0.2, 1);
+}

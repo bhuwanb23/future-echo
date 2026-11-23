@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Future Echo — Component Library v1</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&family=Caveat:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <style>
+    body {
+      background:
+        radial-gradient(80% 50% at 50% -10%, rgba(110, 231, 255, 0.08), transparent 60%),
+        var(--c-void);
+    }
+
+    .doc {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: var(--s-5xl) var(--s-lg);
+    }
+
+    .doc > header {
+      margin-bottom: var(--s-5xl);
+    }
+
+    section {
+      padding-top: var(--s-3xl);
+      margin-top: var(--s-3xl);
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    section > h2 {
+      margin-bottom: var(--s-xl);
+    }
+
+    .note {
+      font-size: 13px;
+      color: var(--ink-3);
+      margin-top: var(--s-sm);
+      max-width: 60ch;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: var(--s-lg);
+    }
+
+    .swatch {
+      border-radius: var(--r-md);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .swatch .chip-color {
+      height: 92px;
+      background: var(--c);
+    }
+    .swatch .label {
+      padding: var(--s-md);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--ink-2);
+    }
+    .swatch .label code {
+      display: block;
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+
+    .type-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--s-lg);
+      padding: var(--s-md) 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .type-row .tag {
+      flex: none;
+      width: 120px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+
+    .stack {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--s-lg);
+    }
+
+    .panel {
+      padding: var(--s-lg);
+      max-width: 420px;
+    }
+
+    .node-demo {
+      display: flex;
+      align-items: center;
+      gap: var(--s-2xl);
+      flex-wrap: wrap;
+    }
+    .node {
+      position: relative;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(5, 7, 13, 0.75);
+      font-weight: 600;
+    }
+    .node--dream { width: 96px; height: 96px; background: radial-gradient(circle at 50% 42%, #e9fdff, #6ee7ff 60%, rgba(110,231,255,.2)); box-shadow: 0 0 60px var(--glow-cyan); }
+    .node--fear { width: 72px; height: 72px; background: radial-gradient(circle at 50% 45%, #8b97b8, #3a4464 70%); box-shadow: 0 0 50px rgba(90,100,140,.35); color: rgba(255,255,255,.7); }
+    .node--habit { width: 64px; height: 64px; background: radial-gradient(circle at 50% 45%, #e2ceff, #c084fc 70%); box-shadow: 0 0 50px var(--glow-violet); }
+    .node--path { width: 64px; height: 64px; background: radial-gradient(circle at 50% 45%, #fff1cc, #ffd166 70%); box-shadow: 0 0 50px var(--glow-gold); }
+    .node--chosen { outline: 1px solid rgba(255, 255, 255, 0.45); outline-offset: 10px; }
+    .node--fading { opacity: 0.3; filter: grayscale(0.6); box-shadow: none; }
+
+    .motion-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .motion-table th,
+    .motion-table td {
+      text-align: left;
+      padding: 12px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--ink-2);
+      font-weight: 400;
+    }
+    .motion-table th {
+      color: var(--ink-3);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .back {
+      display: inline-block;
+      margin-bottom: var(--s-xl);
+      color: var(--ink-3);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .back:hover { color: var(--ink-1); }
+  </style>
+</head>
+<body>
+  <main class="doc">
+    <a class="back" href="index.html">← Frame index</a>
+
+    <header>
+      <p class="meta">FEDS v1.0 · Working library</p>
+      <h1 class="display" style="margin-top: var(--s-md); font-size: clamp(36px, 4.6vw, 64px)">Components</h1>
+      <p class="body-lg" style="margin-top: var(--s-lg); max-width: 60ch">
+        The pieces the frames are built from. Every value here comes from Stage 3.2 —
+        if a number differs from the doc, the doc wins.
+      </p>
+    </header>
+
+    <section>
+      <h2 class="h2">Color</h2>
+      <div class="grid">
+        <div class="swatch" style="--c: var(--c-void)"><div class="chip-color"></div><div class="label">Deep Void<code>--c-void · #05070D</code></div></div>
+        <div class="swatch" style="--c: var(--c-space)"><div class="chip-color"></div><div class="label">Observatory<code>--c-space · #0B1020</code></div></div>
+        <div class="swatch" style="--c: var(--c-echo)"><div class="chip-color"></div><div class="label">Echo Chamber<code>--c-echo · #161A24</code></div></div>
+        <div class="swatch" style="--c: var(--c-possibility)"><div class="chip-color"></div><div class="label">Possibility<code>--c-possibility · #6EE7FF</code></div></div>
+        <div class="swatch" style="--c: var(--c-becoming)"><div class="chip-color"></div><div class="label">Becoming<code>--c-becoming · #C084FC</code></div></div>
+        <div class="swatch" style="--c: var(--c-courage)"><div class="chip-color"></div><div class="label">Courage<code>--c-courage · #FFD166</code></div></div>
+        <div class="swatch" style="--c: var(--c-waiting)"><div class="chip-color"></div><div class="label">Waiting<code>--c-waiting · #6B7280</code></div></div>
+        <div class="swatch" style="--c: var(--c-warning)"><div class="chip-color"></div><div class="label">Warning · sparingly<code>--c-warning · #FF7A7A</code></div></div>
+      </div>
+      <p class="note">
+        Glow tokens are never pure white: cyan <code>rgba(110,231,255,.34)</code>,
+        violet <code>rgba(192,132,252,.30)</code>, gold <code>rgba(255,209,102,.35)</code>.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="h2">Type</h2>
+      <div class="type-row"><span class="tag">Hero · 96</span><span class="display">Meet the person you're becoming.</span></div>
+      <div class="type-row"><span class="tag">Chapter · 64</span><span class="h1">Every choice creates a universe.</span></div>
+      <div class="type-row"><span class="tag">Scene · 40</span><span class="h2">What future calls to you?</span></div>
+      <div class="type-row"><span class="tag">Body large · 24</span><span class="body-lg">Narration lives here — short blocks, never more than three lines.</span></div>
+      <div class="type-row"><span class="tag">Body · 18</span><span class="body">Standard supporting text and interface copy.</span></div>
+      <div class="type-row"><span class="tag">Meta · 14</span><span class="meta">Screen label · state · chapter</span></div>
+      <p class="note">Headings ≤ 12 words. Paragraphs ≤ 60 characters per line.</p>
+    </section>
+
+    <section>
+      <h2 class="h2">Buttons &amp; inputs</h2>
+      <div class="stack">
+        <button class="btn">Enter Observatory</button>
+        <button class="btn btn--gold">Walk this road</button>
+        <button class="btn btn--ghost">Save the letter</button>
+        <input class="input" style="width: 360px" placeholder="Dream…" />
+      </div>
+      <p class="note">Hover never scales above 1.03. Focus is Possibility Cyan — never browser blue.</p>
+    </section>
+
+    <section>
+      <h2 class="h2">Choice chips</h2>
+      <div class="stack" style="flex-direction: column; align-items: flex-start">
+        <button class="chip" aria-pressed="false">Student</button>
+        <button class="chip" aria-pressed="true">Builder</button>
+      </div>
+      <p class="note">320 × 64, radius 18. Selected = cyan border + soft glow, never a filled block.</p>
+    </section>
+
+    <section>
+      <h2 class="h2">Future nodes</h2>
+      <div class="node-demo">
+        <div class="node node--dream">Dream</div>
+        <div class="node node--fear">Fear</div>
+        <div class="node node--habit">Habit</div>
+        <div class="node node--path">Path</div>
+        <div class="node node--path node--chosen">Chosen</div>
+        <div class="node node--fear node--fading">Fading</div>
+      </div>
+      <p class="note">48–96px by importance. Circular, always. Fading is how the Silence behaves.</p>
+    </section>
+
+    <section>
+      <h2 class="h2">Surfaces</h2>
+      <div class="stack" style="align-items: stretch">
+        <div class="glass panel">
+          <p class="meta">Narrative glass</p>
+          <p class="body" style="margin-top: var(--s-sm)">
+            blur(18px) · 8% white · 1px border at 10%. Memory, reflection, possibility.
+          </p>
+        </div>
+        <div class="glass panel" style="background: rgba(255,255,255,.03); border-style: dashed">
+          <p class="meta">Placeholder surface</p>
+          <p class="body" style="margin-top: var(--s-sm)">
+            Used for panels that have not earned a material yet.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="h2">Dialogue panel</h2>
+      <div style="max-width: 680px; text-align: center">
+        <p class="meta">Echo</p>
+        <p style="font-family: var(--font-serif); font-size: 28px; line-height: 1.35; margin: var(--s-md) 0">
+          You already know what you're avoiding.
+        </p>
+        <p class="note" style="margin-inline: auto">
+          One statement visible at a time. No bubbles. No message chrome. If it could be
+          mistaken for a chat app, it is wrong.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="h2">Motion tokens</h2>
+      <table class="motion-table">
+        <thead>
+          <tr><th>Token</th><th>Duration</th><th>Used for</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>XS</td><td>150–200ms</td><td>Hover, focus</td></tr>
+          <tr><td>SM</td><td>300–500ms</td><td>Selection feedback</td></tr>
+          <tr><td>MD</td><td>700–1200ms</td><td>Narrative transitions</td></tr>
+          <tr><td>LG</td><td>1500–2500ms</td><td>Chapter transitions</td></tr>
+          <tr><td>XL</td><td>3000–8000ms</td><td>Fracture · Echo arrival · Letter reveal</td></tr>
+        </tbody>
+      </table>
+      <p class="note">
+        Reduced motion: fades replace camera travel. No effect is allowed to be the only
+        way to understand a moment.
+      </p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>S02 · Dream Input — Future Echo</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="../styles/base.css" />
+  <style>
+    .frame {
+      background: radial-gradient(70% 55% at 50% 28%, #0c1526 0%, var(--c-void) 72%);
+    }
+    .dream {
+      display: grid;
+      justify-items: center;
+      gap: var(--s-2xl);
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .orb {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 45%, #d9fbff 0%, var(--c-possibility) 38%, rgba(110, 231, 255, 0.15) 70%, transparent 72%);
+      box-shadow: 0 0 80px var(--glow-cyan), 0 0 200px rgba(110, 231, 255, 0.18);
+      animation: breathe 7s var(--ease-in-out) infinite;
+    }
+    .dream .q {
+      margin-bottom: calc(var(--s-2xl) - var(--s-xl));
+    }
+    form {
+      display: grid;
+      justify-items: center;
+      gap: var(--s-xl);
+      width: 100%;
+    }
+    .counter {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: var(--ink-3);
+      min-height: 18px;
+    }
+    .counter.warn { color: var(--c-warning); }
+    .row { display: flex; align-items: center; gap: var(--s-lg); }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <canvas class="starfield" data-starfield data-count="380" data-speed="0.06" data-hue="cyan"></canvas>
+
+    <div class="content">
+      <div class="dream">
+        <div class="orb rise" aria-hidden="true"></div>
+
+        <div class="q">
+          <h1 class="h2 rise-2">What future calls to you?</h1>
+          <p class="body rise-2" style="margin-top: var(--s-md); color: var(--ink-3)">
+            Say it the way you'd say it to yourself.
+          </p>
+        </div>
+
+        <form onsubmit="event.preventDefault(); window.location.href='s03.html';">
+          <label class="meta" for="dream" style="justify-self: start; margin-bottom: -8px">Dream</label>
+          <input
+            class="input"
+            id="dream"
+            name="dream"
+            type="text"
+            placeholder="A studio where the work is mine."
+            minlength="10"
+            maxlength="200"
+            required
+            autofocus
+          />
+          <p class="counter" id="counter">0 / 200</p>
+          <div class="row">
+            <button class="btn" type="submit" disabled id="go">Continue</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <a class="screen-tag" href="../index.html">S02 · Dream Input</a>
+  <nav class="pager">
+    <a href="s01.html">← S01</a>
+    <a href="../index.html">Index</a>
+    <a href="s03.html">S03 →</a>
+  </nav>
+
+  <script src="../scripts/starfield.js"></script>
+  <script>
+    var input = document.getElementById("dream");
+    var counter = document.getElementById("counter");
+    var go = document.getElementById("go");
+
+    function sync() {
+      var n = input.value.trim().length;
+      counter.textContent = n + " / 200";
+      var ok = n >= 10 && n <= 200;
+      counter.classList.toggle("warn", n > 0 && n < 10);
+      go.disabled = !ok;
+      go.style.opacity = ok ? "1" : "0.45";
+      go.style.pointerEvents = ok ? "auto" : "none";
+    }
+
+    input.addEventListener("input", sync);
+    sync();
+  </script>
+</body>
+</html>

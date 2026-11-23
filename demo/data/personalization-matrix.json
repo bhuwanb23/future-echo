@@ -1,0 +1,132 @@
+{
+  "$schema": "future-echo/personalization-matrix@1",
+  "source": "docs/04-production-planning/stage-0-validation/personalization-architecture.md",
+  "inputs": {
+    "dream": {
+      "screen": "S02",
+      "type": "free text",
+      "constraints": { "min": 10, "max": 200 },
+      "feeds": ["archetypeScore", "futureWorldDetail", "promiseSuggestion"],
+      "weight": 0.35
+    },
+    "fear": {
+      "screen": "S03",
+      "type": "free text → category",
+      "constraints": { "min": 10, "max": 200 },
+      "feeds": ["fearCategory", "echoTheme", "letterReflection"],
+      "weight": 0.3
+    },
+    "path": {
+      "screen": "S04",
+      "type": "single select",
+      "options": ["student", "professional", "builder", "creator", "explorer"],
+      "feeds": ["archetypeScore", "weeklyAction"],
+      "weight": 0.2
+    },
+    "habit": {
+      "screen": "S05",
+      "type": "single select",
+      "options": ["building", "learning", "reflecting", "connecting", "avoiding"],
+      "feeds": ["visualMetaphor", "voiceTone", "becomingVector"],
+      "weight": 0.15
+    }
+  },
+  "fearCategories": [
+    {
+      "id": "failure",
+      "translation": "I might try and lose.",
+      "echoTheme": "Courage",
+      "message": "Mistakes are survivable."
+    },
+    {
+      "id": "regret",
+      "translation": "I may never try.",
+      "echoTheme": "Action",
+      "message": "Inaction has consequences."
+    },
+    {
+      "id": "rejection",
+      "translation": "I won't be accepted.",
+      "echoTheme": "Authenticity",
+      "message": "Authenticity attracts alignment."
+    },
+    {
+      "id": "mediocrity",
+      "translation": "My life may not matter.",
+      "echoTheme": "Contribution",
+      "message": "Small actions compound meaning."
+    },
+    {
+      "id": "uncertainty",
+      "translation": "I need guarantees.",
+      "echoTheme": "Trust",
+      "message": "Clarity follows movement."
+    },
+    {
+      "id": "wastedPotential",
+      "translation": "I'll never become who I could.",
+      "echoTheme": "Becoming",
+      "message": "Becoming is ongoing."
+    }
+  ],
+  "futureArchetypes": [
+    {
+      "id": "familiar",
+      "name": "The Familiar Future",
+      "question": "What happens if life continues normally?",
+      "outputs": ["career stability", "predictability", "comfort", "tradeoffs"],
+      "color": "#6EE7FF",
+      "motion": "stable"
+    },
+    {
+      "id": "brave",
+      "name": "The Brave Future",
+      "question": "What happens if courage increases?",
+      "outputs": ["growth", "new opportunities", "transformation"],
+      "color": "#FFD166",
+      "motion": "active"
+    },
+    {
+      "id": "waiting",
+      "name": "The Waiting Future",
+      "question": "What happens if postponement wins?",
+      "outputs": ["gradual stagnation", "missed opportunities", "reduced agency"],
+      "color": "#6B7280",
+      "motion": "minimal"
+    }
+  ],
+  "consequenceMatrix": [
+    { "choice": "archetype", "changes": "dialogue" },
+    { "choice": "fear", "changes": "advice themes" },
+    { "choice": "path chosen", "changes": "entire letter" },
+    { "choice": "habit", "changes": "visual metaphors" },
+    { "choice": "dream", "changes": "future world details" }
+  ],
+  "workedExample": {
+    "profile": { "archetype": "creator", "fear": "rejection" },
+    "choice": "brave",
+    "result": {
+      "room": "warm studio with unfinished work on the walls",
+      "letter": "rejection-variant brave letter",
+      "dialogue": "creator voice, authenticity theme",
+      "visuals": "cracks that open outward instead of collapsing",
+      "promiseSuggestions": [
+        "I will publish before I feel ready.",
+        "I will let one person see the unfinished thing."
+      ]
+    }
+  },
+  "flow": [
+    "userInput",
+    "identityAnalysis",
+    "archetypeClassification",
+    "fearDetection",
+    "futurePathSelection",
+    "echoPersonalization",
+    "letterGeneration",
+    "actionRecommendation",
+    "promiseCreation",
+    "timeCapsuleStorage",
+    "returnExperience"
+  ]
+}

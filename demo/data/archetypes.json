@@ -1,0 +1,102 @@
+{
+  "$schema": "future-echo/archetypes@1",
+  "source": "docs/04-production-planning/stage-0-validation/personalization-architecture.md",
+  "note": "We classify current becoming state. Not personality, not MBTI, not astrology.",
+  "archetypes": [
+    {
+      "id": "explorer",
+      "name": "The Explorer",
+      "coreDesire": "Discovery",
+      "coreFear": "Missing opportunities",
+      "signals": [
+        "wants multiple possibilities",
+        "constantly curious",
+        "considering many paths"
+      ],
+      "echoTone": "Adventure-oriented",
+      "echoLine": "The opportunities that changed my life rarely looked important when they arrived.",
+      "weeklyAction": "Reach out to one new person.",
+      "driftRisk": "Collecting beginnings and calling it progress."
+    },
+    {
+      "id": "builder",
+      "name": "The Builder",
+      "coreDesire": "Achievement",
+      "coreFear": "Underachievement",
+      "signals": ["career focused", "milestones", "goals", "measurable progress"],
+      "echoTone": "Purposeful",
+      "echoLine": "Success never arrived as a moment. It accumulated quietly through consistency.",
+      "weeklyAction": "Apply to 3 opportunities.",
+      "driftRisk": "Optimising a life that was never chosen on purpose."
+    },
+    {
+      "id": "creator",
+      "name": "The Creator",
+      "coreDesire": "Expression",
+      "coreFear": "Never creating meaningful work",
+      "signals": ["writing", "design", "content", "art", "innovation"],
+      "echoTone": "Reflective",
+      "echoLine": "The work that mattered most began when I stopped worrying whether people would approve.",
+      "weeklyAction": "Publish one thing.",
+      "driftRisk": "Polishing privately until the work stops existing."
+    },
+    {
+      "id": "caregiver",
+      "name": "The Caregiver",
+      "coreDesire": "Impact",
+      "coreFear": "Letting people down",
+      "signals": ["family", "service", "community", "relationships"],
+      "echoTone": "Warm",
+      "echoLine": "The people you showed up for ultimately shaped who you became.",
+      "weeklyAction": "Have one conversation where you are the one being cared for.",
+      "driftRisk": "Becoming a role instead of a person."
+    },
+    {
+      "id": "seeker",
+      "name": "The Seeker",
+      "coreDesire": "Purpose",
+      "coreFear": "Living without meaning",
+      "signals": ["identity questions", "directionlessness", "existential concerns"],
+      "echoTone": "Philosophical",
+      "echoLine": "Purpose arrived slowly. Usually disguised as curiosity.",
+      "weeklyAction": "Write down one question you are actually living with.",
+      "driftRisk": "Waiting for clarity before making anything testable."
+    },
+    {
+      "id": "rebuilder",
+      "name": "The Rebuilder",
+      "coreDesire": "Recovery",
+      "coreFear": "Being trapped by the past",
+      "signals": ["career change", "personal setback", "restarting life"],
+      "echoTone": "Hopeful",
+      "echoLine": "Starting over felt like failure until it became the reason everything improved.",
+      "weeklyAction": "Take one step that only makes sense in the new life.",
+      "driftRisk": "Rebuilding the same structure that failed, slightly newer."
+    },
+    {
+      "id": "dreamer",
+      "name": "The Dreamer",
+      "coreDesire": "Possibility",
+      "coreFear": "Regret",
+      "signals": ["ambitious dreams", "fear of action"],
+      "echoTone": "Encouraging",
+      "echoLine": "The dream never disappeared. It simply waited until I stopped postponing it.",
+      "weeklyAction": "Start one unfinished project.",
+      "driftRisk": "Keeping the dream safe by never testing it."
+    }
+  ],
+  "classification": {
+    "method": "score every archetype, sort descending, keep primary and secondary",
+    "range": [0, 100],
+    "example": {
+      "scores": {
+        "explorer": 63,
+        "creator": 82,
+        "dreamer": 91,
+        "builder": 35
+      },
+      "primary": "dreamer",
+      "secondary": "creator"
+    }
+  }
+}

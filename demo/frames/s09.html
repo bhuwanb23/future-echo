@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>S09 · Lost Futures — Future Echo</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="../styles/base.css" />
+  <style>
+    .frame {
+      background: linear-gradient(180deg, #080a11 0%, #05070d 55%, #04060a 100%);
+      align-items: end;
+      padding-bottom: var(--s-4xl);
+    }
+    .frame::after {
+      background:
+        radial-gradient(90% 70% at 50% 20%, rgba(5, 7, 13, 0.9), transparent 60%),
+        radial-gradient(60% 50% at 50% 100%, rgba(255, 214, 170, 0.05), transparent 70%);
+    }
+
+    /* The single warm light. The only hope on this screen. */
+    .hope {
+      position: absolute;
+      z-index: 1;
+      left: 50%;
+      top: 44%;
+      width: 10px;
+      height: 10px;
+      margin-left: -5px;
+      border-radius: 50%;
+      background: #ffd9a8;
+      box-shadow:
+        0 0 20px 4px rgba(255, 214, 170, 0.7),
+        0 0 80px 20px rgba(255, 209, 102, 0.28),
+        0 0 260px 70px rgba(255, 209, 102, 0.1);
+      animation: breathe 11s var(--ease-in-out) infinite;
+    }
+
+    /* 70% distance. Never closer than 30%. Maintain distance. */
+    .forgotten {
+      position: absolute;
+      z-index: 1;
+      left: 50%;
+      bottom: 32%;
+      width: 26px;
+      height: 74px;
+      transform: translateX(-50%);
+      opacity: 0.5;
+    }
+    .forgotten::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 18px;
+      height: 18px;
+      margin-left: -9px;
+      border-radius: 50%;
+      background: #0a0d14;
+      box-shadow: 0 0 24px 6px rgba(120, 132, 160, 0.12);
+    }
+    .forgotten::after {
+      content: "";
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      width: 26px;
+      height: 58px;
+      margin-left: -13px;
+      border-radius: 13px 13px 4px 4px;
+      background: linear-gradient(180deg, #0a0d14, #070a10);
+    }
+
+    .drift {
+      position: absolute;
+      z-index: 1;
+      width: 34px;
+      height: 44px;
+      border-radius: 3px;
+      border: 1px solid rgba(170, 182, 205, 0.14);
+      background: rgba(120, 132, 160, 0.045);
+      animation: drift-item 30s var(--ease-in-out) infinite alternate;
+    }
+    .d1 { left: 18%; top: 38%; animation-delay: -4s; }
+    .d2 { left: 76%; top: 30%; width: 46px; height: 34px; animation-delay: -11s; }
+    .d3 { left: 62%; top: 56%; width: 28px; height: 28px; border-radius: 50%; animation-delay: -18s; }
+    .d4 { left: 30%; top: 20%; width: 22px; height: 34px; animation-delay: -7s; }
+
+    @keyframes drift-item {
+      from { transform: translate3d(-10px, 8px, 0) rotate(-2deg); opacity: 0.3; }
+      to { transform: translate3d(14px, -12px, 0) rotate(3deg); opacity: 0.7; }
+    }
+
+    .copy {
+      position: relative;
+      z-index: 3;
+      max-width: 540px;
+      text-align: center;
+      display: grid;
+      gap: var(--s-lg);
+      justify-items: center;
+    }
+    .copy h1 { color: rgba(226, 235, 250, 0.8); }
+    .copy .body-lg { color: rgba(170, 182, 205, 0.55); }
+
+    .loss-meter {
+      display: flex;
+      gap: 6px;
+      margin-top: var(--s-md);
+    }
+    .loss-meter i {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.28);
+    }
+    .loss-meter i.dim { background: rgba(255, 255, 255, 0.07); }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <canvas class="starfield" data-starfield data-count="520" data-speed="0.02" data-hue="gray" data-fade="true" data-dim="0.55"></canvas>
+
+    <div class="hope" aria-hidden="true"></div>
+    <div class="forgotten" aria-hidden="true"></div>
+    <div class="drift d1" aria-hidden="true"></div>
+    <div class="drift d2" aria-hidden="true"></div>
+    <div class="drift d3" aria-hidden="true"></div>
+    <div class="drift d4" aria-hidden="true"></div>
+
+    <div class="content">
+      <div class="copy">
+        <p class="meta rise">Chapter 4 · The Waiting Room</p>
+        <h1 class="h2 rise-2">Most futures don't end.<br />They go unnoticed.</h1>
+        <p class="body-lg rise-3">
+          Somewhere in here is the version of you who started. Who kept going.
+          Who didn't wait for the right moment.
+        </p>
+        <div class="loss-meter rise-3" aria-label="Possibility fading">
+          <i></i><i></i><i></i><i class="dim"></i><i class="dim"></i><i class="dim"></i><i class="dim"></i>
+        </div>
+        <div class="rise-3" style="margin-top: var(--s-md)">
+          <a class="btn btn--gold" href="s10.html">Follow the light</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a class="screen-tag" href="../index.html">S09 · Lost Futures</a>
+  <nav class="pager">
+    <a href="s08.html">← S08</a>
+    <a href="../index.html">Index</a>
+    <a href="s10.html">S10 →</a>
+  </nav>
+
+  <script src="../scripts/starfield.js"></script>
+</body>
+</html>

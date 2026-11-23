@@ -1,0 +1,159 @@
+{
+  "$schema": "future-echo/copy-system@1",
+  "source": "docs/04-production-planning/stage-1-narrative-production/",
+  "rules": {
+    "headingsMaxWords": 12,
+    "narrationMaxLines": 3,
+    "lineLengthMaxCharacters": 60,
+    "tone": ["quiet", "specific", "unhurried", "never motivational-poster"],
+    "forbidden": ["exclamation marks", "emoji", "second-person hype", "the word 'journey'"]
+  },
+  "screens": {
+    "S00": {
+      "label": "Entry Portal",
+      "headline": "Every future begins as a possibility.",
+      "body": null,
+      "cta": null,
+      "hint": "Scroll · Tap · Space"
+    },
+    "S01": {
+      "label": "Observatory Hero",
+      "eyebrow": "The Observatory of Futures",
+      "headline": "Meet the person you're becoming.",
+      "body": "Every future begins as a possibility. Most possibilities disappear without anyone noticing.",
+      "cta": "Enter Observatory",
+      "meta": "≈ 4 minutes"
+    },
+    "S02": {
+      "label": "Dream Input",
+      "headline": "What future calls to you?",
+      "body": "Say it the way you'd say it to yourself.",
+      "fieldLabel": "Dream",
+      "placeholder": "A studio where the work is mine.",
+      "cta": "Continue"
+    },
+    "S03": {
+      "label": "Fear Input",
+      "held": "Dream · held",
+      "headline": "What are you most afraid of becoming?",
+      "body": "Fear is not the opposite of a dream. It's its shape.",
+      "placeholder": "Someone who never tried.",
+      "cta": "Continue"
+    },
+    "S04": {
+      "label": "Path Selection",
+      "eyebrow": "Identity · 3 of 4",
+      "headline": "Which road are you walking today?",
+      "options": ["Student", "Professional", "Builder", "Creator", "Explorer"],
+      "cta": "Continue"
+    },
+    "S05": {
+      "label": "Habit Selection",
+      "eyebrow": "Identity · 4 of 4",
+      "headline": "What do you practice most often?",
+      "body": "You become what you repeat.",
+      "options": ["Building", "Learning", "Reflecting", "Connecting", "Avoiding"],
+      "cta": "Reveal my constellation"
+    },
+    "S06": {
+      "label": "Constellation Build",
+      "eyebrow": "Identity becoming visible",
+      "headline": null,
+      "body": "This is the shape of you. Not fixed — forming. Every line here is something you chose, and something you keep choosing.",
+      "cta": "See where it leads"
+    },
+    "S07": {
+      "label": "The Fracture",
+      "eyebrow": null,
+      "headline": null,
+      "body": "Every choice creates a universe. You are not choosing a path — you are choosing which one you will be able to look at.",
+      "cta": "Step through",
+      "worlds": ["Familiar", "Brave", "Waiting"]
+    },
+    "S08": {
+      "label": "Three Futures",
+      "eyebrow": "Three futures survived",
+      "headline": "They are all still true.",
+      "futures": [
+        {
+          "id": "familiar",
+          "tag": "Familiar road",
+          "title": "The one that makes sense",
+          "body": "Safe, legible, already approved by everyone who loves you."
+        },
+        {
+          "id": "brave",
+          "tag": "Brave road",
+          "title": "The one you keep circling",
+          "body": "Uncertain, alive, and impossible to explain at dinner."
+        },
+        {
+          "id": "waiting",
+          "tag": "Waiting room",
+          "title": "The one you postponed",
+          "body": "Still open. Getting quieter every year."
+        }
+      ],
+      "cta": "Walk this road"
+    },
+    "S09": {
+      "label": "Lost Futures",
+      "eyebrow": "Chapter 4 · The Waiting Room",
+      "headline": "Most futures don't end. They go unnoticed.",
+      "body": "Somewhere in here is the version of you who started. Who kept going. Who didn't wait for the right moment.",
+      "cta": "Follow the light"
+    },
+    "S10": {
+      "label": "Echo Chamber",
+      "speaker": "Echo",
+      "lines": {
+        "loading": "…",
+        "listening": "I've been waiting for you.",
+        "speaking": "You already know what you're avoiding. You've known for a while.",
+        "reflecting": "Then why does it still feel like a risk?"
+      }
+    },
+    "S11": {
+      "label": "Letter Experience",
+      "date": "Written from the future you chose",
+      "salutation": "You,",
+      "body": [
+        "I remember exactly where you were when you stopped pretending. Not the big decision — the small one. The evening you closed the laptop and sat still for a while.",
+        "You were not behind. You were early, and it felt like late, because nobody had told you that the version of you who starts is always slightly ridiculous at first."
+      ],
+      "handwritten": "Keep the small promise. The large one is built out of it.",
+      "signature": "Your Echo",
+      "cta": "Make your promise",
+      "secondaryCta": "Save the letter"
+    },
+    "S12": {
+      "label": "Promise System",
+      "eyebrow": "Chapter 7 · The Promise",
+      "headline": "What promise will you make to the future you chose?",
+      "placeholder": "I will begin before I feel ready.",
+      "cta": "Make the promise"
+    },
+    "S13": {
+      "label": "Time Capsule",
+      "eyebrow": "Chapter 7 · The Time Capsule",
+      "headline": "When should your Echo return?",
+      "body": "Not a reminder. An arrival.",
+      "options": ["30 Days", "90 Days", "1 Year"],
+      "cta": "Seal it",
+      "confirmation": {
+        "eyebrow": "Sealed",
+        "headline": "Your Echo will find you.",
+        "body": "The promise is no longer a thought. It is a place in time."
+      }
+    },
+    "S14": {
+      "label": "Final Observatory",
+      "eyebrow": "The Observatory · Restored",
+      "headline": "This future is not a prediction. It is an invitation.",
+      "body": "One promise is now a star in this sky. It will keep moving whether or not you look at it — that's what makes it real.",
+      "cta": "Return in time",
+      "secondaryCta": "See you soon",
+      "meter": "1,401 futures"
+    }
+  }
+}

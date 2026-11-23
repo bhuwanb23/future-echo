@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>S12 · Promise System — Future Echo</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="../styles/base.css" />
+  <style>
+    .frame {
+      background: radial-gradient(70% 60% at 50% 38%, #0d1526 0%, var(--c-void) 74%);
+    }
+    .promise {
+      display: grid;
+      justify-items: center;
+      gap: var(--s-xl);
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .promise h1 { font-size: clamp(28px, 3.4vw, 48px); }
+
+    .sky {
+      width: 450px;
+      max-width: 86vw;
+      height: auto;
+      overflow: visible;
+    }
+
+    .promise-star {
+      transition: opacity var(--m-sm) var(--ease-out), transform var(--m-sm) var(--ease-out);
+      opacity: 0.14;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .promise-star.lit {
+      opacity: 1;
+      transform: scale(1.25);
+      filter: drop-shadow(0 0 10px rgba(110, 231, 255, 0.9));
+    }
+
+    form {
+      display: grid;
+      justify-items: center;
+      gap: var(--s-lg);
+      width: 100%;
+    }
+
+    .meta-count {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      color: var(--ink-3);
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <canvas class="starfield" data-starfield data-count="500" data-speed="0.05" data-hue="cyan" data-dim="0.7"></canvas>
+
+    <div class="content">
+      <div class="promise">
+        <p class="meta rise">Chapter 7 · The Promise</p>
+
+        <svg class="sky" viewBox="0 0 450 260" role="img" aria-label="Stars that light up as you type">
+          <circle class="promise-star" cx="40" cy="180" r="2.4" fill="#6ee7ff" />
+          <circle class="promise-star" cx="86" cy="94" r="2" fill="#6ee7ff" />
+          <circle class="promise-star" cx="132" cy="150" r="2.8" fill="#6ee7ff" />
+          <circle class="promise-star" cx="176" cy="62" r="1.8" fill="#6ee7ff" />
+          <circle class="promise-star" cx="214" cy="118" r="2.2" fill="#6ee7ff" />
+          <circle class="promise-star" cx="252" cy="52" r="2" fill="#6ee7ff" />
+          <circle class="promise-star" cx="284" cy="164" r="2.6" fill="#6ee7ff" />
+          <circle class="promise-star" cx="322" cy="96" r="1.9" fill="#6ee7ff" />
+          <circle class="promise-star" cx="356" cy="188" r="2.3" fill="#6ee7ff" />
+          <circle class="promise-star" cx="398" cy="120" r="2" fill="#6ee7ff" />
+          <circle class="promise-star" cx="228" cy="204" r="2.5" fill="#6ee7ff" />
+          <circle class="promise-star" cx="300" cy="222" r="1.7" fill="#6ee7ff" />
+          <circle class="promise-star" cx="150" cy="224" r="2.1" fill="#6ee7ff" />
+          <circle class="promise-star" cx="404" cy="46" r="1.8" fill="#6ee7ff" />
+          <circle class="promise-star" cx="62" cy="34" r="2" fill="#6ee7ff" />
+        </svg>
+
+        <h1 class="h1 rise-2">What promise will you make<br />to the future you chose?</h1>
+
+        <form onsubmit="event.preventDefault(); window.location.href='s13.html';">
+          <input
+            class="input"
+            id="promise"
+            type="text"
+            maxlength="120"
+            placeholder="I will begin before I feel ready."
+            required
+            autofocus
+          />
+          <p class="meta-count" id="count">0 / 120</p>
+          <button class="btn" type="submit">Make the promise</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <a class="screen-tag" href="../index.html">S12 · Promise System</a>
+  <nav class="pager">
+    <a href="s11.html">← S11</a>
+    <a href="../index.html">Index</a>
+    <a href="s13.html">S13 →</a>
+  </nav>
+
+  <script src="../scripts/starfield.js"></script>
+  <script>
+    var input = document.getElementById("promise");
+    var stars = document.querySelectorAll(".promise-star");
+    var count = document.getElementById("count");
+
+    function sync() {
+      var n = input.value.trim().length;
+      count.textContent = n + " / 120";
+
+      // Words illuminate the constellation. One star per ~4 characters.
+      var lit = Math.min(stars.length, Math.round((n / 120) * stars.length * 1.6));
+      stars.forEach(function (s, i) {
+        s.classList.toggle("lit", i < lit);
+      });
+    }
+
+    input.addEventListener("input", sync);
+    sync();
+  </script>
+</body>
+</html>

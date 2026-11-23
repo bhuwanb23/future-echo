@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>S13 · Time Capsule — Future Echo</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="../styles/base.css" />
+  <style>
+    .frame {
+      background: radial-gradient(60% 60% at 50% 40%, #0d1526 0%, var(--c-void) 74%);
+    }
+    .capsule-stage {
+      display: grid;
+      justify-items: center;
+      gap: var(--s-2xl);
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .capsule {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      display: grid;
+      place-items: center;
+      transition: transform var(--m-lg) var(--ease-cinema), opacity var(--m-lg) var(--ease-cinema);
+    }
+
+    .capsule .glass {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(110, 231, 255, 0.28);
+      background: radial-gradient(circle at 50% 40%, rgba(110, 231, 255, 0.14), rgba(110, 231, 255, 0.02) 60%, transparent 70%);
+      box-shadow:
+        inset 0 0 60px rgba(110, 231, 255, 0.12),
+        0 0 80px rgba(110, 231, 255, 0.14);
+    }
+
+    .capsule .core {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #eaffff 0%, #6ee7ff 55%, transparent 70%);
+      box-shadow: 0 0 40px 8px rgba(110, 231, 255, 0.6);
+      animation: breathe 5s var(--ease-in-out) infinite;
+    }
+
+    .capsule .ring {
+      position: absolute;
+      inset: -18px;
+      border-radius: 50%;
+      border: 1px solid rgba(110, 231, 255, 0.12);
+      animation: spin 34s linear infinite;
+    }
+    .capsule .ring::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: -3px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--c-possibility);
+      box-shadow: 0 0 16px var(--glow-cyan);
+    }
+
+    .capsule.launched {
+      transform: translateY(-140vh) scale(0.6);
+      opacity: 0;
+    }
+
+    .dates {
+      display: flex;
+      gap: var(--s-md);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .date {
+      font: inherit;
+      font-size: 15px;
+      color: var(--ink-2);
+      padding: 14px 24px;
+      border-radius: var(--r-full);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(255, 255, 255, 0.035);
+      cursor: pointer;
+      transition: color var(--m-xs) var(--ease-out), border-color var(--m-xs) var(--ease-out), box-shadow var(--m-xs) var(--ease-out);
+    }
+    .date:hover { color: var(--ink-1); border-color: rgba(255, 255, 255, 0.24); }
+    .date[aria-pressed="true"] {
+      color: var(--ink-1);
+      border-color: rgba(110, 231, 255, 0.55);
+      box-shadow: 0 0 32px rgba(110, 231, 255, 0.18);
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .launched-note {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background: rgba(5, 7, 13, 0.72);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--m-lg) var(--ease-out);
+    }
+    .launched-note.show { opacity: 1; pointer-events: auto; }
+    .launched-note p { max-width: 520px; }
+    .launched-note .h2 { margin-bottom: var(--s-lg); }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <canvas class="starfield" data-starfield data-count="600" data-speed="0.05" data-hue="cyan" data-dim="0.8"></canvas>
+
+    <div class="content">
+      <div class="capsule-stage">
+        <p class="meta rise">Chapter 7 · The Time Capsule</p>
+
+        <div class="capsule rise-2" id="capsule" aria-hidden="true">
+          <span class="glasses glass"></span>
+          <span class="ring"></span>
+          <span class="core"></span>
+        </div>
+
+        <h1 class="h1 rise-2">When should your Echo return?</h1>
+        <p class="body-lg rise-3">Not a reminder. An arrival.</p>
+
+        <div class="dates rise-3" role="group" aria-label="Return date">
+          <button class="date" aria-pressed="true">30 Days</button>
+          <button class="date" aria-pressed="false">90 Days</button>
+          <button class="date" aria-pressed="false">1 Year</button>
+        </div>
+
+        <button class="btn rise-3" id="launch" type="button">Seal it</button>
+      </div>
+    </div>
+
+    <div class="launched-note" id="note" role="status">
+      <div>
+        <p class="meta">Sealed</p>
+        <p class="h2">Your Echo will find you.</p>
+        <p class="body-lg" style="margin-top: var(--s-md); margin-bottom: var(--s-xl)">
+          The promise is no longer a thought. It is a place in time.
+        </p>
+        <a class="btn" href="s14.html">Continue</a>
+      </div>
+    </div>
+  </div>
+
+  <a class="screen-tag" href="../index.html">S13 · Time Capsule</a>
+  <nav class="pager">
+    <a href="s12.html">← S12</a>
+    <a href="../index.html">Index</a>
+    <a href="s14.html">S14 →</a>
+  </nav>
+
+  <script src="../scripts/starfield.js"></script>
+  <script>
+    var dates = document.querySelectorAll(".date");
+    dates.forEach(function (d) {
+      d.addEventListener("click", function () {
+        dates.forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+        d.setAttribute("aria-pressed", "true");
+      });
+    });
+
+    document.getElementById("launch").addEventListener("click", function () {
+      document.getElementById("capsule").classList.add("launched");
+      setTimeout(function () {
+        document.getElementById("note").classList.add("show");
+      }, 1200);
+    });
+  </script>
+</body>
+</html>

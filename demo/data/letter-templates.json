@@ -1,0 +1,115 @@
+{
+  "$schema": "future-echo/letter-templates@1",
+  "source": "docs/04-production-planning/stage-0-validation/personalization-architecture.md (Layer 6) + stage-1 letter generation system",
+  "skeleton": [
+    {
+      "id": "opening",
+      "purpose": "Specific user situation",
+      "slot": "{{memoryMoment}}",
+      "guidance": "One small, dated, physical detail from the user's own inputs. Not a summary of their dream.",
+      "maxWords": 55
+    },
+    {
+      "id": "reflection",
+      "purpose": "Fear acknowledgment",
+      "slot": "{{fearTranslation}}",
+      "guidance": "Name the fear plainly, without reassurance yet. The user must feel seen before they feel helped.",
+      "maxWords": 45
+    },
+    {
+      "id": "turningPoint",
+      "purpose": "Future-specific lesson",
+      "slot": "{{futureLesson}}",
+      "guidance": "Depends on the chosen future. Familiar = tradeoffs; Brave = cost and growth; Waiting = what quietly stopped.",
+      "maxWords": 55
+    },
+    {
+      "id": "becoming",
+      "purpose": "Identity shift",
+      "slot": "{{identityShift}}",
+      "guidance": "Describe the person, not the achievement. What did they stop needing?",
+      "maxWords": 45
+    },
+    {
+      "id": "promise",
+      "purpose": "Connection to today",
+      "slot": "{{smallPromise}}",
+      "guidance": "One action small enough to do this week. Handwritten in the frame, not typeset.",
+      "maxWords": 25
+    },
+    {
+      "id": "signature",
+      "purpose": "Your Echo",
+      "slot": "Your Echo",
+      "guidance": "Never a name. Never a title. The signature is the relationship."
+    }
+  ],
+  "voiceRules": {
+    "tense": "past tense for the life, present tense for the invitation",
+    "length": "five short paragraphs maximum, never more than 60 characters per line",
+    "never": [
+      "predicting real events",
+      "naming the user",
+      "exclamation marks",
+      "listing achievements",
+      "'everything happens for a reason'",
+      "promising the outcome"
+    ],
+    "always": [
+      "one unglamorous detail",
+      "one admission of cost",
+      "one line that could be read aloud"
+    ]
+  },
+  "variants": {
+    "familiar": {
+      "turningPoint": "You kept the life that worked. What surprised me was how much of it was a decision I made once and then stopped making.",
+      "becoming": "I did not become less ambitious. I became more honest about what the ambition was protecting.",
+      "smallPromise": "Name one thing you are keeping out of habit."
+    },
+    "brave": {
+      "turningPoint": "It cost more than I told anyone. It also stopped feeling like a performance for the first time in years.",
+      "becoming": "I stopped needing permission. That was the entire transformation, and it took embarrassingly long.",
+      "smallPromise": "Do the thing before you can explain it."
+    },
+    "waiting": {
+      "turningPoint": "Nothing dramatic happened. The days simply got shorter, and I kept assuming there would be a better week to start.",
+      "becoming": "I did not become someone else. I became the person who noticed, far too late, that the door was open the whole time.",
+      "smallPromise": "Pick the date. Not the plan."
+    }
+  },
+  "byFear": {
+    "failure": {
+      "reflection": "You were not afraid of failing. You were afraid of being seen trying, and then failing, in that order."
+    },
+    "regret": {
+      "reflection": "You called it patience. Some of it was. The rest was postponement with better manners."
+    },
+    "rejection": {
+      "reflection": "You edited yourself for an audience that was never actually watching."
+    },
+    "mediocrity": {
+      "reflection": "You were waiting to matter at a scale that would have made you unrecognisable to the people who already love you."
+    },
+    "uncertainty": {
+      "reflection": "You wanted the ending before the first step. That is not caution. That is a very polite way to stand still."
+    },
+    "wastedPotential": {
+      "reflection": "The potential was never the problem. It was the waiting for a version of yourself worthy of spending it."
+    }
+  },
+  "sampleLetter": {
+    "future": "brave",
+    "archetype": "creator",
+    "fear": "rejection",
+    "date": "Written from the future you chose",
+    "salutation": "You,",
+    "paragraphs": [
+      "I remember exactly where you were when you stopped pretending. Not the big decision — the small one. The evening you closed the laptop and sat still for a while.",
+      "You were not behind. You were early, and it felt like late, because nobody had told you that the version of you who starts is always slightly ridiculous at first.",
+      "You edited yourself for an audience that was never actually watching."
+    ],
+    "handwritten": "Keep the small promise. The large one is built out of it.",
+    "signature": "Your Echo"
+  }
+}
