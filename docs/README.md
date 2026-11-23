@@ -3,7 +3,7 @@
 > **Project:** Future Echo
 > **Tagline:** Meet the person you're becoming.
 > **Hackathon:** Build Your Own Website (Roxten Studios) — Nov 16–25, 2026
-> **Status:** Stage 0.2A Personalization Architecture locked — Stage 0.2B (Becoming Architecture) pending
+> **Status:** Stage 1 complete (Narrative Production) — next: Stage 2 Experience Architecture
 > **Last updated:** Nov 23, 2026
 
 ---
@@ -53,6 +53,17 @@ Empty folders are placeholders for upcoming phases. New docs should be added to 
 | [Master Execution Plan](./04-production-planning/master-execution-plan.md) | Stages 0–12 production plan, recommended execution order |
 | [Contradiction Review (Stage 0.1)](./04-production-planning/contradiction-review.md) | v1.0 critical audit: contradictions, missing systems, approval status |
 | [Personalization Architecture (Stage 0.2A)](./04-production-planning/personalization-architecture.md) | 10-layer cognitive engine: archetypes, fear, futures, consequence, echo, letter, replay, trust |
+| [Becoming Architecture (Stage 0.2B)](./04-production-planning/becoming-architecture.md) | Transformation engine: becoming loop, identity evolution, habit mapping, silence model, future-self construction |
+| [Scope Lock & Product Blueprint (Stage 0.3)](./04-production-planning/scope-lock-product-blueprint.md) | Tier A/B/C/D features, exact 5-field input model, AI responsibility lock, data flow, scene deps, 24/48/72h budget, success criteria |
+| [Production Screenplay Part I (Stage 1.1)](./04-production-planning/stage-1-narrative-production/screenplay-part1.md) | Opening, Ch1 Observatory, Ch2 Reflection incl. 2.5 Weight You Carry — canonical narration, timing, audio, UI cues |
+| [Production Screenplay Part II (Stage 1.1)](./04-production-planning/stage-1-narrative-production/screenplay-part2.md) | Ch3 The Fracture — biggest visual moment, three futures, Familiar/Brave/Waiting, success criteria |
+| [Production Screenplay Part III (Stage 1.1)](./04-production-planning/stage-1-narrative-production/screenplay-part3.md) | Ch4 The Lost Futures — Waiting Room, Hall of Unchosen Lives, The Silence, Forgotten Future, Mirror Moment, success criteria |
+| [Production Screenplay Part IV (Stage 1.1)](./04-production-planning/stage-1-narrative-production/screenplay-part4.md) | Ch5 The Echo — emotional climax: arrival, presence, recognition, personalized, central truth, fear, path wisdom, question, gift, success criteria |
+| [Production Screenplay Part V (Stage 1.1)](./04-production-planning/stage-1-narrative-production/screenplay-part5.md) | Ch6 The Letter — arrival, seal, personalized opening, gratitude, truth, turning point, philosophy of becoming, gratitude, final paragraph, signature, last line, success criteria |
+| [Production Screenplay Part VI (Stage 1.1)](./04-production-planning/stage-1-narrative-production/screenplay-part6.md) | Ch7 The Promise — return to Observatory, survivors, becoming mirror, final question, writing promise, commitment, naming, time capsule, final Echo return, closing, final line, success criteria; Stage 1.1 completion audit |
+| [Echo Dialogue Engine (Stage 1.2)](./04-production-planning/stage-1-narrative-production/echo-dialogue-engine.md) | Response formula, 250+ narrative assets: intro/fear/archetype/future/becoming libraries, promise & replay responses, microcopy, loading poetry, closing fragments |
+| [Letter Generation System (Stage 1.3)](./04-production-planning/stage-1-narrative-production/letter-generation-system.md) | 8-block letter architecture, archetype/fear/future-path modules, emotional calibration, safety constraints, quality rubric, judge-winning example |
+| [Copy System & Content Inventory (Stage 1.4)](./04-production-planning/stage-1-narrative-production/copy-system-content-inventory.md) | All visible copy: landing, chapter titles, inputs, future selection, Echo, letter, promise, time capsule, loading poetry, empty/error states, return journeys, easter eggs, Devpost pitches, voice checklist |
 
 ---
 
