@@ -3,7 +3,7 @@
 > **Project:** Future Echo
 > **Tagline:** Meet the person you're becoming.
 > **Hackathon:** Build Your Own Website (Roxten Studios) — Nov 16–25, 2026
-> **Status:** Stage 3 complete (Art Direction, Design System, Visual Blueprint, Motion Choreography) — next: Stage 4 UX & Screen Design
+> **Status:** Stage 4 complete (Wireframes, High-Fidelity Specs, Production Planning & Asset Manifest) — next: Stage 5 Technical Architecture & Engineering Design
 > **Last updated:** Nov 23, 2026
 
 ---
@@ -51,6 +51,14 @@ Empty folders are placeholders for upcoming phases. New docs should be added to 
 | Document | Purpose |
 |---|---|
 | [Stage 3 – Visual Design System (folder)](./05-design/stage-3-visual-design-system/) | Art direction & visual worldbuilding (3.1) + future phases |
+| [Stage 4 – UX & Screen Design (folder)](./05-design/stage-4-ux-screen-design/) | Low-fidelity wireframes & screen specifications (4.1) + future phases |
+
+#### Stage 4 sub-phases (`05-design/stage-4-ux-screen-design/`)
+| File | Phase |
+|---|---|
+| [4.1-low-fidelity-wireframes-screen-specifications.md](./05-design/stage-4-ux-screen-design/4.1-low-fidelity-wireframes-screen-specifications.md) | Phase 4.1 — Screen inventory (S00–S14), wireframes, user flow map, inputs/outputs, personalization points, mobile strategy |
+| [4.2-high-fidelity-screen-design-specification.md](./05-design/stage-4-ux-screen-design/4.2-high-fidelity-screen-design-specification.md) | Phase 4.2 — High-fidelity screen specs: global frame system, layer hierarchy, S01–S14 layouts/typography/spacing, desktop vs mobile adaptation, design QA checklist |
+| [4.3-production-planning-asset-manifest.md](./05-design/stage-4-ux-screen-design/4.3-production-planning-asset-manifest.md) | Phase 4.3 — Production planning & asset manifest: 5 production streams, Figma architecture, asset/audio/AI/motion manifests, component inventory, repo structure, build order, critical path, risk matrix, milestones |
 
 #### Stage 3 sub-phases (`05-design/stage-3-visual-design-system/`)
 | File | Phase |
