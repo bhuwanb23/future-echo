@@ -3,7 +3,7 @@
 > **Project:** Future Echo
 > **Tagline:** Meet the person you're becoming.
 > **Hackathon:** Build Your Own Website (Roxten Studios) — Nov 16–25, 2026
-> **Status:** Stage 1 complete (Narrative Production) — next: Stage 2 Experience Architecture
+> **Status:** Stage 2 complete (Experience Architecture) — next: Stage 3 Visual Design System (Phase 3.1 Art Direction)
 > **Last updated:** Nov 23, 2026
 
 ---
@@ -15,7 +15,7 @@
 | `01-discovery/` | Empathize + Define research (Agents A–E, research tasks F/G/H, opportunity mapping) |
 | `02-ideation/` | Ideation spec (Future Echo) + validated tech stack |
 | `03-narrative-foundation/` | The 4 Bibles: Narrative, Character (Deep), Story Arc, Experience Design |
-| `04-production-planning/` | Master Execution Plan, Contradiction Review (0.1), Personalization Architecture (0.2A) |
+| `04-production-planning/` | Master Execution Plan (root) + stage-0/1/2 subfolders (validation, narrative production, experience architecture) |
 | `05-design/` | *(Stage 3–4 outputs: art direction, design system, wireframes, high-fi screens)* |
 | `06-development/` | *(Stage 5–7 outputs: architecture, assets, implementation)* |
 | `07-launch/` | *(Stage 8–12 outputs: polish, judge engineering, submission, release)* |
@@ -50,20 +50,45 @@ Empty folders are placeholders for upcoming phases. New docs should be added to 
 ### 04-production-planning/
 | Document | Purpose |
 |---|---|
-| [Master Execution Plan](./04-production-planning/master-execution-plan.md) | Stages 0–12 production plan, recommended execution order |
-| [Contradiction Review (Stage 0.1)](./04-production-planning/contradiction-review.md) | v1.0 critical audit: contradictions, missing systems, approval status |
-| [Personalization Architecture (Stage 0.2A)](./04-production-planning/personalization-architecture.md) | 10-layer cognitive engine: archetypes, fear, futures, consequence, echo, letter, replay, trust |
-| [Becoming Architecture (Stage 0.2B)](./04-production-planning/becoming-architecture.md) | Transformation engine: becoming loop, identity evolution, habit mapping, silence model, future-self construction |
-| [Scope Lock & Product Blueprint (Stage 0.3)](./04-production-planning/scope-lock-product-blueprint.md) | Tier A/B/C/D features, exact 5-field input model, AI responsibility lock, data flow, scene deps, 24/48/72h budget, success criteria |
-| [Production Screenplay Part I (Stage 1.1)](./04-production-planning/stage-1-narrative-production/screenplay-part1.md) | Opening, Ch1 Observatory, Ch2 Reflection incl. 2.5 Weight You Carry — canonical narration, timing, audio, UI cues |
-| [Production Screenplay Part II (Stage 1.1)](./04-production-planning/stage-1-narrative-production/screenplay-part2.md) | Ch3 The Fracture — biggest visual moment, three futures, Familiar/Brave/Waiting, success criteria |
-| [Production Screenplay Part III (Stage 1.1)](./04-production-planning/stage-1-narrative-production/screenplay-part3.md) | Ch4 The Lost Futures — Waiting Room, Hall of Unchosen Lives, The Silence, Forgotten Future, Mirror Moment, success criteria |
-| [Production Screenplay Part IV (Stage 1.1)](./04-production-planning/stage-1-narrative-production/screenplay-part4.md) | Ch5 The Echo — emotional climax: arrival, presence, recognition, personalized, central truth, fear, path wisdom, question, gift, success criteria |
-| [Production Screenplay Part V (Stage 1.1)](./04-production-planning/stage-1-narrative-production/screenplay-part5.md) | Ch6 The Letter — arrival, seal, personalized opening, gratitude, truth, turning point, philosophy of becoming, gratitude, final paragraph, signature, last line, success criteria |
-| [Production Screenplay Part VI (Stage 1.1)](./04-production-planning/stage-1-narrative-production/screenplay-part6.md) | Ch7 The Promise — return to Observatory, survivors, becoming mirror, final question, writing promise, commitment, naming, time capsule, final Echo return, closing, final line, success criteria; Stage 1.1 completion audit |
-| [Echo Dialogue Engine (Stage 1.2)](./04-production-planning/stage-1-narrative-production/echo-dialogue-engine.md) | Response formula, 250+ narrative assets: intro/fear/archetype/future/becoming libraries, promise & replay responses, microcopy, loading poetry, closing fragments |
-| [Letter Generation System (Stage 1.3)](./04-production-planning/stage-1-narrative-production/letter-generation-system.md) | 8-block letter architecture, archetype/fear/future-path modules, emotional calibration, safety constraints, quality rubric, judge-winning example |
-| [Copy System & Content Inventory (Stage 1.4)](./04-production-planning/stage-1-narrative-production/copy-system-content-inventory.md) | All visible copy: landing, chapter titles, inputs, future selection, Echo, letter, promise, time capsule, loading poetry, empty/error states, return journeys, easter eggs, Devpost pitches, voice checklist |
+| [Master Execution Plan](./04-production-planning/master-execution-plan.md) | Stages 0–12 production plan, recommended execution order (kept at folder root) |
+| [Stage 0 – Validation (folder)](./04-production-planning/stage-0-validation/) | 4 sub-phase files |
+| [Stage 1 – Narrative Production (folder)](./04-production-planning/stage-1-narrative-production/) | Screenplay parts I–VI + dialogue engine + letter system + copy system |
+| [Stage 2 – Experience Architecture (folder)](./04-production-planning/stage-2-experience-architecture/) | 10 sub-phase files |
+
+#### Stage 0 sub-phases (`04-production-planning/stage-0-validation/`)
+| File | Phase |
+|---|---|
+| [contradiction-review.md](./04-production-planning/stage-0-validation/contradiction-review.md) | Stage 0.1 — v1.0 critical audit |
+| [personalization-architecture.md](./04-production-planning/stage-0-validation/personalization-architecture.md) | Stage 0.2A — 10-layer cognitive engine |
+| [becoming-architecture.md](./04-production-planning/stage-0-validation/becoming-architecture.md) | Stage 0.2B — Transformation engine |
+| [scope-lock-product-blueprint.md](./04-production-planning/stage-0-validation/scope-lock-product-blueprint.md) | Stage 0.3 — Scope lock & product blueprint |
+
+#### Stage 1 sub-phases (`04-production-planning/stage-1-narrative-production/`)
+| File | Phase |
+|---|---|
+| [screenplay-part1.md](./04-production-planning/stage-1-narrative-production/screenplay-part1.md) | Stage 1.1 Part I — Opening, Ch1, Ch2 (incl. 2.5) |
+| [screenplay-part2.md](./04-production-planning/stage-1-narrative-production/screenplay-part2.md) | Stage 1.1 Part II — Ch3 The Fracture |
+| [screenplay-part3.md](./04-production-planning/stage-1-narrative-production/screenplay-part3.md) | Stage 1.1 Part III — Ch4 The Lost Futures |
+| [screenplay-part4.md](./04-production-planning/stage-1-narrative-production/screenplay-part4.md) | Stage 1.1 Part IV — Ch5 The Echo |
+| [screenplay-part5.md](./04-production-planning/stage-1-narrative-production/screenplay-part5.md) | Stage 1.1 Part V — Ch6 The Letter |
+| [screenplay-part6.md](./04-production-planning/stage-1-narrative-production/screenplay-part6.md) | Stage 1.1 Part VI — Ch7 The Promise |
+| [echo-dialogue-engine.md](./04-production-planning/stage-1-narrative-production/echo-dialogue-engine.md) | Stage 1.2 — Dialogue engine & asset library |
+| [letter-generation-system.md](./04-production-planning/stage-1-narrative-production/letter-generation-system.md) | Stage 1.3 — Letter generation system |
+| [copy-system-content-inventory.md](./04-production-planning/stage-1-narrative-production/copy-system-content-inventory.md) | Stage 1.4 — Copy system & content inventory |
+
+#### Stage 2 sub-phases (`04-production-planning/stage-2-experience-architecture/`)
+| File | Phase |
+|---|---|
+| [2.1-experience-flow-architecture.md](./04-production-planning/stage-2-experience-architecture/2.1-experience-flow-architecture.md) | Experience flow, master user journey, duration budget |
+| [2.2-information-architecture.md](./04-production-planning/stage-2-experience-architecture/2.2-information-architecture.md) | 5 inputs, derived data |
+| [2.3-emotion-architecture.md](./04-production-planning/stage-2-experience-architecture/2.3-emotion-architecture.md) | Emotional timeline, no-consecutive-same-emotion rule |
+| [2.4-personalization-orchestration.md](./04-production-planning/stage-2-experience-architecture/2.4-personalization-orchestration.md) | Static vs personalized vs deep personalization |
+| [2.5-ai-experience-architecture.md](./04-production-planning/stage-2-experience-architecture/2.5-ai-experience-architecture.md) | 4 AI triggers, AI never generates authored narrative |
+| [2.6-state-architecture.md](./04-production-planning/stage-2-experience-architecture/2.6-state-architecture.md) | Core states, global audio/motion/save states |
+| [2.7-data-architecture.md](./04-production-planning/stage-2-experience-architecture/2.7-data-architecture.md) | User profile object, local-first persistence |
+| [2.8-failure-fallback-architecture.md](./04-production-planning/stage-2-experience-architecture/2.8-failure-fallback-architecture.md) | AI/letter/audio/motion/mobile fallbacks |
+| [2.9-replay-architecture.md](./04-production-planning/stage-2-experience-architecture/2.9-replay-architecture.md) | 4 return visits: potential/progress/transformation/legacy |
+| [2.10-production-blueprint.md](./04-production-planning/stage-2-experience-architecture/2.10-production-blueprint.md) | 7 engineering modules, 4 architectural risks, completion status |
 
 ---
 
