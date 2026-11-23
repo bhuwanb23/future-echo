@@ -3,7 +3,7 @@
 > **Project:** Future Echo
 > **Tagline:** Meet the person you're becoming.
 > **Hackathon:** Build Your Own Website (Roxten Studios) — Nov 16–25, 2026
-> **Status:** Stage 2 complete (Experience Architecture) — next: Stage 3 Visual Design System (Phase 3.1 Art Direction)
+> **Status:** Stage 3 complete (Art Direction, Design System, Visual Blueprint, Motion Choreography) — next: Stage 4 UX & Screen Design
 > **Last updated:** Nov 23, 2026
 
 ---
@@ -46,6 +46,19 @@ Empty folders are placeholders for upcoming phases. New docs should be added to 
 | 02 | [Character Bible (Deep)](./03-narrative-foundation/02-character-bible.md) | Traveler, Echo, Silence, Futures — voices, matrix, dialogue framework |
 | 03 | [Story Arc Bible](./03-narrative-foundation/03-story-arc-bible.md) | 7 chapters, emotional arc, transitions, narrative objectives |
 | 04 | [Experience Design Bible](./03-narrative-foundation/04-experience-design-bible.md) | Visual/motion/sound/interaction language, composition, memory & judge strategy |
+
+### 05-design/
+| Document | Purpose |
+|---|---|
+| [Stage 3 – Visual Design System (folder)](./05-design/stage-3-visual-design-system/) | Art direction & visual worldbuilding (3.1) + future phases |
+
+#### Stage 3 sub-phases (`05-design/stage-3-visual-design-system/`)
+| File | Phase |
+|---|---|
+| [3.1-art-direction-visual-worldbuilding.md](./05-design/stage-3-visual-design-system/3.1-art-direction-visual-worldbuilding.md) | Phase 3.1 — Art direction: visual north star, 3 design pillars, 5 visual realms, material/camera/lighting/typography/motion languages, signature frames, red flags, art direction lock |
+| [3.2-design-system-interface-language.md](./05-design/stage-3-visual-design-system/3.2-design-system-interface-language.md) | Phase 3.2 — Design system: grid, spacing (8pt), typography scale, color/glow tokens, glassmorphism, shape language, 6 components, interaction/motion tokens, accessibility, responsive, signature components |
+| [3.3-scene-by-scene-visual-blueprint.md](./05-design/stage-3-visual-design-system/3.3-scene-by-scene-visual-blueprint.md) | Phase 3.3 — Scene-by-scene visual blueprint: cinematic storyboard, global visual structure, 17 screens (O-01 to 7.5), 5 locked Devpost screenshots, visual production audit |
+| [3.4-motion-language-choreography-bible.md](./05-design/stage-3-visual-design-system/3.4-motion-language-choreography-bible.md) | Phase 3.4 — Motion language & choreography bible: 4 motion states, motion hierarchy, scroll choreography, particle/star behavior, Fracture/Echo/Letter choreography, motion tokens, performance budgets, signature motion moments |
 
 ### 04-production-planning/
 | Document | Purpose |
