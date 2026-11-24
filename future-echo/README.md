@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Future Echo
 
-## Getting Started
+Meet the person you're becoming.
 
-First, run the development server:
+Future Echo is an AI-powered narrative experience that helps people build a stronger relationship with their future selves through immersive storytelling and personalized reflection.
+
+## Project Overview
+
+Future Echo transforms future planning from goal-setting into a conversation. Users reflect on dreams and fears, explore possible futures, meet a future version of themselves, receive a personalized letter, and leave with a commitment they choose to keep alive.
+
+## Problem
+
+Most people plan goals for the future but never build a relationship with their future self. Future Echo closes that gap.
+
+## Solution
+
+Through AI-driven personalization, users explore possible futures, meet a future version of themselves, receive a personalized letter, and leave with a commitment they choose to keep alive.
+
+## Features
+
+- Observatory
+- Identity Reflection
+- Fracture
+- The Echo
+- Personalized Letter
+- Promise System
+- Time Capsule
+
+## Architecture
+
+See `docs/architecture.md`.
+
+## Tech Stack
+
+- Next.js
+- TypeScript
+- Tailwind CSS
+- Zustand
+- GSAP
+- Framer Motion
+- Three.js / React Three Fiber
+- Howler
+- Deterministic narrative engines
+
+## Setup
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Checks:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npx tsc --noEmit
+npx eslint src --max-warnings=0
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Environment:
 
-## Learn More
+Copy `.env.example` to `.env.local`.
 
-To learn more about Next.js, take a look at the following resources:
+## Screenshots
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Official screenshots are in `public/screenshots/`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Roadmap
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Extended time capsule return journey
+- Richer promise tracking
+- Expanded narrative branches

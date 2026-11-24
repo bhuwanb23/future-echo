@@ -1,31 +1,38 @@
-# Future Echo Architecture
+# Architecture
 
-```text
-User Input
-  ↓
-Identity Engine
-  ↓
-Fear Engine
-  ↓
-Becoming Engine
-  ↓
-Future Engine
-  ↓
-Echo Engine
-  ↓
-Letter Engine
-  ↓
-Promise Engine
-  ↓
-Time Capsule
-```
+## System Architecture
 
-## Technical Highlights
+Frontend: Next.js + React + Tailwind
+State: Zustand
+Motion: GSAP, Framer Motion, Three.js/R3F
+Storage: localStorage autosave
 
-- Identity Engine classifies archetypes.
-- Fear Engine detects emotional themes.
-- Becoming Engine maps personal growth stage.
-- Narrative Engine produces future simulations.
-- Echo Engine builds personalized conversations.
-- Letter Engine creates dynamic future-self letters.
-- Promise Engine turns reflection into commitment.
+## Scene Architecture
+
+Opening
+Observatory
+Reflection
+Fracture
+Waiting Room
+Echo
+Letter
+Promise
+Finale
+
+## Data Flow
+
+Input
+↓
+Identity
+↓
+Fear
+↓
+Becoming
+↓
+Future
+↓
+Echo
+↓
+Letter
+↓
+Promise
