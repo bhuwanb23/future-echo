@@ -27,7 +27,7 @@ export class ExperienceErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen items-center justify-center bg-[#0B1020] px-6 text-center text-white">
+        <div role="alert" className="flex min-h-screen items-center justify-center bg-[#0B1020] px-6 text-center text-white">
           <div className="max-w-md space-y-4">
             <h1 className="text-2xl font-semibold">Something went wrong.</h1>
             <p className="text-white/70">Please refresh to continue your journey.</p>

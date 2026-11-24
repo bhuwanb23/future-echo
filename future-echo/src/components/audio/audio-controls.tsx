@@ -21,15 +21,18 @@ export function AudioControls() {
       <button
         type="button"
         onClick={() => setMuted(!muted)}
-        className="rounded-full border border-white/15 bg-black/30 px-3 py-2 text-[9px] tracking-[0.2em] text-white/60 uppercase backdrop-blur transition hover:border-white/35 hover:text-white"
+        className="rounded-full border border-white/15 bg-black/30 px-3 py-2 text-[9px] tracking-[0.2em] text-white/60 uppercase backdrop-blur transition hover:border-white/35 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD166]"
         aria-pressed={muted}
+        aria-label={muted ? "Unmute audio" : "Mute audio"}
       >
         {muted ? "Audio off" : "Audio on"}
       </button>
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="rounded-full border border-white/15 bg-black/30 px-3 py-2 text-[9px] tracking-[0.2em] text-white/60 uppercase backdrop-blur transition hover:border-white/35 hover:text-white"
+        className="rounded-full border border-white/15 bg-black/30 px-3 py-2 text-[9px] tracking-[0.2em] text-white/60 uppercase backdrop-blur transition hover:border-white/35 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD166]"
+        aria-expanded={open}
+        aria-controls="audio-volume-control"
       >
         Volume
       </button>
@@ -43,6 +46,7 @@ export function AudioControls() {
           onChange={(event) => setVolume(Number(event.target.value))}
           className="h-2 w-28 accent-[#FFD166]"
           aria-label="Audio volume"
+          id="audio-volume-control"
         />
       )}
     </div>
