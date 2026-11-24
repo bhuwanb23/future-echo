@@ -2,6 +2,7 @@ import { useFutureStore } from "@/stores/future-store";
 import { useIdentityStore } from "@/stores/identity-store";
 import { useProfileStore } from "@/stores/profile-store";
 import { useLetterStore } from "@/stores/letter-store";
+import { DEMO_MODE, demoProfiles } from "@/lib/demo-mode";
 
 const KEY = "future-echo-progress";
 
@@ -22,6 +23,19 @@ export function saveProgress() {
 export function loadProgress() {
   if (typeof window === "undefined") return;
   const raw = window.localStorage.getItem(KEY);
+  if (!raw && DEMO_MODE) {
+    const profile = demoProfiles.creator;
+    useFutureStore.getState().selectFuture(profile.future);
+    useIdentityStore.getState().setIdentity(profile.archetype, profile.fearType, profile.becomingStage);
+    useProfileStore.getState().setProfile({
+      dream: profile.dream,
+      fear: profile.fear,
+      path: profile.path,
+      habit: profile.habit,
+      ageBracket: profile.ageBracket,
+    });
+    return;
+  }
   if (!raw) return;
   try {
     const data = JSON.parse(raw);
