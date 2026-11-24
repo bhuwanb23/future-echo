@@ -1,0 +1,1 @@
+export { loadCapsule } from "./time-capsule";

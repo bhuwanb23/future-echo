@@ -11,6 +11,7 @@ import { WaitingRoomScene } from "@/scenes/waiting-room/waiting-room-scene";
 import { EchoScene } from "@/scenes/echo/EchoScene";
 import { LetterScene } from "@/scenes/letter/letter-scene";
 import { PromiseScene } from "@/scenes/promise/PromiseScene";
+import { FinaleScene } from "@/scenes/finale/FinaleScene";
 import { sceneTransition } from "@/motion/transitions";
 
 export function ExperienceOrchestrator() {
@@ -42,6 +43,9 @@ export function ExperienceOrchestrator() {
       break;
     case "promise":
       content = <PromiseScene />;
+      break;
+    case "finale":
+      content = <FinaleScene />;
       break;
     default:
       content = <OpeningScene />;
