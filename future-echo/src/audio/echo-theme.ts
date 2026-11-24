@@ -8,6 +8,13 @@ export class EchoAudio {
   private oscillators: OscillatorNode[] = [];
   private started = false;
 
+  setVolume(value: number) {
+    if (!this.master || !this.context) return;
+    const now = this.context.currentTime;
+    this.master.gain.cancelScheduledValues(now);
+    this.master.gain.setTargetAtTime(Math.max(0.0001, value), now, 0.25);
+  }
+
   async start() {
     if (typeof window === "undefined") return;
     if (!this.context) this.build();

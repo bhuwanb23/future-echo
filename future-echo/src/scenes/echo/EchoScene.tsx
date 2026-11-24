@@ -10,6 +10,7 @@ import { useEchoStore } from "@/stores/echo-store";
 import { useLetterStore } from "@/stores/letter-store";
 import { useAnalyticsStore } from "@/stores/analytics-store";
 import { useEchoController } from "./echo-controller";
+import { echoAudio } from "@/audio/echo-theme";
 import { EchoChamber } from "./echo-chamber";
 import { Echo } from "@/components/narrative/echo";
 import { SharedConstellation } from "@/components/narrative/shared-constellation";
@@ -86,6 +87,12 @@ export function EchoScene() {
     profile,
     track,
   ]);
+
+  useEffect(() => {
+    if (runtimeState === "ARRIVAL") return;
+    echoAudio.setVolume(0.04);
+    return () => echoAudio.setVolume(0.05);
+  }, [runtimeState]);
 
   const showDialogue = runtimeState !== "ARRIVAL" && currentNode;
 

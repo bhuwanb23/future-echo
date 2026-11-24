@@ -8,14 +8,31 @@ import { ReflectionScene } from "@/scenes/reflection/ReflectionScene";
 import { ConstellationScene } from "@/scenes/constellation/ConstellationScene";
 import { FractureScene } from "@/scenes/fracture/FractureScene";
 import { WaitingRoomScene } from "@/scenes/waiting-room/waiting-room-scene";
+import { useEffect } from "react";
 import { EchoScene } from "@/scenes/echo/EchoScene";
 import { LetterScene } from "@/scenes/letter/letter-scene";
 import { PromiseScene } from "@/scenes/promise/PromiseScene";
 import { FinaleScene } from "@/scenes/finale/FinaleScene";
+import { AudioControls } from "@/components/audio/audio-controls";
+import { audioManager } from "@/audio/audio-singleton";
+import { SCENE_AUDIO } from "@/audio/router";
 import { sceneTransition } from "@/motion/transitions";
 
 export function ExperienceOrchestrator() {
   const scene = useExperienceStore((state) => state.currentScene);
+
+  useEffect(() => {
+    const track = SCENE_AUDIO[scene] ?? "silence";
+    void audioManager.playScene(track === "silence" ? "opening" : track).catch(() => undefined);
+  }, [scene]);
+
+  useEffect(() => {
+    const unlock = () => {
+      void audioManager.playScene(SCENE_AUDIO[scene] ?? "opening").catch(() => undefined);
+    };
+    window.addEventListener("pointerdown", unlock, { once: true });
+    return () => window.removeEventListener("pointerdown", unlock);
+  }, [scene]);
 
   let content = <OpeningScene />;
 
@@ -52,7 +69,9 @@ export function ExperienceOrchestrator() {
   }
 
   return (
-    <AnimatePresence mode="wait">
+    <>
+      <AudioControls />
+      <AnimatePresence mode="wait">
       <motion.div
         key={scene}
         initial={sceneTransition.initial}
@@ -63,5 +82,6 @@ export function ExperienceOrchestrator() {
         {content}
       </motion.div>
     </AnimatePresence>
+    </>
   );
 }
