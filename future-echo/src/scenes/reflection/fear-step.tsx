@@ -50,7 +50,8 @@ export function FearStep() {
             }
           }}
           placeholder={placeholders[0]}
-          className="w-full rounded-2xl border border-white/15 bg-white/5 px-5 py-4 text-lg outline-none transition focus:border-cyan-200"
+          aria-label="Fear of becoming"
+          className="w-full rounded-2xl border border-white/15 bg-white/5 px-5 py-4 text-lg outline-none transition focus:border-cyan-200 focus:ring-2 focus:ring-cyan-200/30"
           maxLength={200}
           autoFocus
         />

@@ -21,7 +21,7 @@ export function ObservatoryScene() {
         </p>
         <button
           onClick={() => setScene("reflection")}
-          className="rounded-full border border-white/20 px-8 py-4 text-sm tracking-[0.2em] uppercase transition hover:border-cyan-200 hover:text-cyan-100"
+          className="rounded-full border border-white/20 px-8 py-4 text-sm tracking-[0.2em] uppercase transition hover:border-cyan-200 hover:text-cyan-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6EE7FF]"
         >
           Enter The Observatory
         </button>

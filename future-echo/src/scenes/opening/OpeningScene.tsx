@@ -58,7 +58,7 @@ export function OpeningScene() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             onClick={() => setScene("observatory")}
-            className="mt-8 rounded-full border border-white/20 px-6 py-3 text-sm tracking-[0.2em] uppercase transition hover:border-cyan-200 hover:text-cyan-100"
+            className="mt-8 rounded-full border border-white/20 px-6 py-3 text-sm tracking-[0.2em] uppercase transition hover:border-cyan-200 hover:text-cyan-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6EE7FF]"
           >
             Continue
           </motion.button>
