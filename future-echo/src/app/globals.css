@@ -49,6 +49,15 @@ body {
   100% { transform: translate3d(var(--waiting-drift, 0px), -220px, 0) scale(1); opacity: 0; }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 @media print {
   body {
     background: #ffffff;

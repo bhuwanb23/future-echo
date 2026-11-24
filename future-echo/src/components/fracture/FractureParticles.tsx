@@ -5,7 +5,9 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import type { FracturePhase } from "@/stores/fracture-store";
 
-const COUNT = 1200;
+import { getParticleBudget } from "@/lib/particle-budget";
+
+const COUNT = getParticleBudget();
 const clusters = [
   [0, 1.5, 0],
   [-1.5, 0, 0],
