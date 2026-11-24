@@ -9,6 +9,8 @@ import { ConstellationScene } from "@/scenes/constellation/ConstellationScene";
 import { FractureScene } from "@/scenes/fracture/FractureScene";
 import { WaitingRoomScene } from "@/scenes/waiting-room/waiting-room-scene";
 import { EchoScene } from "@/scenes/echo/EchoScene";
+import { LetterScene } from "@/scenes/letter/letter-scene";
+import { PromiseScene } from "@/scenes/promise/PromiseScene";
 import { sceneTransition } from "@/motion/transitions";
 
 export function ExperienceOrchestrator() {
@@ -34,6 +36,12 @@ export function ExperienceOrchestrator() {
       break;
     case "echo":
       content = <EchoScene />;
+      break;
+    case "letter":
+      content = <LetterScene />;
+      break;
+    case "promise":
+      content = <PromiseScene />;
       break;
     default:
       content = <OpeningScene />;

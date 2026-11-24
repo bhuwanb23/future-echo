@@ -57,11 +57,13 @@ export function EchoScene() {
         advance();
       } else {
         setLetterContext({
-          archetype: archetype ?? null,
-          fear: fearType ?? null,
-          stage: becomingStage ?? null,
-          future: selectedFuture ?? null,
-          dream: profile?.dream ?? null,
+          archetype: archetype ?? "dreamer",
+          fear: fearType ?? profile?.fear ?? "",
+          becomingStage: becomingStage ?? "awakening",
+          selectedFuture: selectedFuture ?? "waiting",
+          dream: profile?.dream ?? "",
+          path: profile?.path ?? "",
+          habit: profile?.habit ?? "",
         });
         setRuntimeState("LETTER_TRANSITION");
         track("finished_dialogue");
@@ -137,7 +139,7 @@ export function EchoScene() {
             </p>
             <button
               type="button"
-              onClick={() => setScene("opening")}
+              onClick={() => setScene("letter")}
               className="rounded-full border border-[#FFD166]/35 px-7 py-3 text-[10px] tracking-[0.25em] text-[#FFE3A3] uppercase transition hover:border-[#FFD166]/70"
             >
               Return to the beginning

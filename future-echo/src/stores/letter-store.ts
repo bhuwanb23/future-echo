@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { LetterContext } from "@/types/dialogue";
+import type { LetterContext } from "@/types/letter";
 
 interface LetterState {
   letterContext: LetterContext | null;
