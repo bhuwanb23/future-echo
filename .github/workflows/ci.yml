@@ -13,12 +13,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Run demo unit tests (115, no dependencies)
+      - name: Run demo unit tests (118, no dependencies)
         working-directory: demo
         run: node --test engine/*.test.mjs scripts/scene-engine.test.mjs plan/*.test.mjs system/*.test.mjs screens/*.test.mjs
 
   app:
-    name: Future Echo app (typecheck, lint, build)
+    name: Future Echo app (typecheck, test, lint, build)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -38,6 +38,8 @@ jobs:
         run: npx next typegen
       - name: Typecheck
         run: npx tsc --noEmit
+      - name: Narrative content tests
+        run: npm test
       - name: Lint
         run: npm run lint -- --max-warnings=0
       - name: Build

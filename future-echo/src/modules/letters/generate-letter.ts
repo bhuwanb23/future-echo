@@ -1,3 +1,4 @@
+import type { FearType } from "@/types/identity";
 import type { LetterContext, GeneratedLetter } from "@/types/letter";
 import { buildLetterBlocks } from "./blocks";
 
@@ -5,6 +6,7 @@ export function normalizeLetterContext(input: Partial<LetterContext>): LetterCon
   return {
     dream: input.dream?.trim() ?? "",
     fear: input.fear?.trim() ?? "",
+    fearType: (input.fearType as FearType | null | undefined) ?? null,
     archetype: input.archetype?.trim() || "dreamer",
     becomingStage: input.becomingStage?.trim() || "awakening",
     selectedFuture: input.selectedFuture?.trim() || "waiting",

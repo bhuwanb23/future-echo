@@ -1,7 +1,5 @@
-export const endingLines = [
-  "Every future begins as a possibility.",
-  "Every possibility begins as a choice.",
-  "The rest is up to you.",
-];
+import { COPY } from "@/content/copy";
 
-export const finalMessage = "See you soon.\n\n— Your Echo";
+export const endingLines = COPY.finale.lines;
+
+export const finalMessage = COPY.finale.message;

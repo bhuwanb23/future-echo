@@ -10,6 +10,8 @@ import { useEchoStore } from "@/stores/echo-store";
 import { useLetterStore } from "@/stores/letter-store";
 import { useAnalyticsStore } from "@/stores/analytics-store";
 import { useEchoController } from "./echo-controller";
+import { COPY } from "@/content/copy";
+import { ECHO_TURN_MS } from "@/content/timing";
 import { echoAudio } from "@/audio/echo-theme";
 import { EchoChamber } from "./echo-chamber";
 import { Echo } from "@/components/narrative/echo";
@@ -47,10 +49,11 @@ export function EchoScene() {
   useEffect(() => {
     if (runtimeState === "ARRIVAL" || runtimeState === "LETTER_TRANSITION" || dialogue.length === 0) return;
 
-    if (currentIndex <= 1) setRuntimeState("GREETING");
-    else if (currentIndex <= 3) setRuntimeState("RECOGNITION");
-    else if (currentIndex === 4) setRuntimeState("TRUTH");
-    else if (currentIndex <= 8) setRuntimeState("REFLECTION");
+    const stage = dialogue[currentIndex]?.stage;
+    if (stage === "memory") setRuntimeState("GREETING");
+    else if (stage === "recognition") setRuntimeState("RECOGNITION");
+    else if (stage === "perspective") setRuntimeState("REFLECTION");
+    else if (stage === "truth") setRuntimeState("TRUTH");
     else setRuntimeState("INVITATION");
 
     const timer = window.setTimeout(() => {
@@ -59,7 +62,8 @@ export function EchoScene() {
       } else {
         setLetterContext({
           archetype: archetype ?? "dreamer",
-          fear: fearType ?? profile?.fear ?? "",
+          fear: profile?.fear ?? fearType ?? "",
+          fearType,
           becomingStage: becomingStage ?? "awakening",
           selectedFuture: selectedFuture ?? "waiting",
           dream: profile?.dream ?? "",
@@ -70,12 +74,13 @@ export function EchoScene() {
         track("finished_dialogue");
         track("started_letter");
       }
-    }, 6000);
+    }, ECHO_TURN_MS);
 
     return () => window.clearTimeout(timer);
   }, [
     runtimeState,
     currentIndex,
+    dialogue,
     dialogue.length,
     advance,
     setRuntimeState,
@@ -110,7 +115,7 @@ export function EchoScene() {
           className="text-[10px] tracking-[0.45em] uppercase"
           style={{ color: accent }}
         >
-          The Echo
+          {COPY.echo.eyebrow}
         </motion.p>
 
         <Echo accent={accent} />
@@ -142,14 +147,14 @@ export function EchoScene() {
             className="mt-2 max-w-xl space-y-5"
           >
             <p className="text-base leading-relaxed text-white/70 md:text-lg">
-              The conversation has become a letter. It is waiting for you.
+              {COPY.echo.letterReady}
             </p>
             <button
               type="button"
               onClick={() => setScene("letter")}
               className="rounded-full border border-[#FFD166]/35 px-7 py-3 text-[10px] tracking-[0.25em] text-[#FFE3A3] uppercase transition hover:border-[#FFD166]/70"
             >
-              Return to the beginning
+              {COPY.echo.letterCta}
             </button>
           </motion.div>
         )}
@@ -160,7 +165,7 @@ export function EchoScene() {
             onClick={advance}
             className="text-[10px] tracking-[0.3em] text-white/35 uppercase transition hover:text-white/65"
           >
-            Continue
+            {COPY.echo.continue}
           </button>
         )}
       </div>

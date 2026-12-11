@@ -3,20 +3,17 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useExperienceStore } from "@/stores/experience-store";
+import { COPY } from "@/content/copy";
+import { OPENING_CONTINUE_MS } from "@/content/timing";
 
-const lines = [
-  "Every future begins as a possibility.",
-  "Most possibilities disappear without anyone noticing.",
-  "People only arrive here at crossroads.",
-  "Something brought you here.",
-];
+const { lines, cta } = COPY.opening;
 
 export function OpeningScene() {
   const setScene = useExperienceStore((state) => state.setScene);
   const [showContinue, setShowContinue] = useState(false);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setShowContinue(true), 4200);
+    const timer = window.setTimeout(() => setShowContinue(true), OPENING_CONTINUE_MS);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -60,7 +57,7 @@ export function OpeningScene() {
             onClick={() => setScene("observatory")}
             className="mt-8 rounded-full border border-white/20 px-6 py-3 text-sm tracking-[0.2em] uppercase transition hover:border-cyan-200 hover:text-cyan-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6EE7FF]"
           >
-            Continue
+            {cta}
           </motion.button>
         )}
       </motion.div>

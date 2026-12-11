@@ -25,6 +25,7 @@ export function useLetterController() {
     return normalizeLetterContext({
       dream: profile?.dream ?? "",
       fear: profile?.fear ?? fearType ?? "",
+      fearType,
       archetype: archetype ?? "dreamer",
       becomingStage: becomingStage ?? "awakening",
       selectedFuture: selectedFuture ?? "waiting",

@@ -1,95 +1,9 @@
+import { MEMORY_FRAGMENT_TITLES } from "@/content/fragments";
 import type { Archetype } from "@/types/identity";
 import type {
   MemoryFragmentData,
   MemoryFragmentPosition,
 } from "@/types/waiting";
-
-const fragmentTitles: Record<Archetype, string[]> = {
-  dreamer: [
-    "Unwritten Book",
-    "Unsent Message",
-    "Empty Stage",
-    "Unused Ticket",
-    "Closed Journal",
-    "Abandoned Blueprint",
-    "Unfinished Song",
-    "Unopened Letter",
-    "Blank Canvas",
-    "Unbuilt Treehouse",
-  ],
-  builder: [
-    "Abandoned Venture",
-    "Unlaunched Product",
-    "Draft Business Plan",
-    "Unopened Office",
-    "Unsent Investor Email",
-    "Empty Roadmap",
-    "Unbuilt Prototype",
-    "Closed Notebook",
-    "Unfinished Pitch",
-    "Vacant Storefront",
-  ],
-  creator: [
-    "Unfinished Manuscript",
-    "Blank Gallery Wall",
-    "Unpublished Ideas",
-    "Unsent Pitch",
-    "Half-built Portfolio",
-    "Closed Sketchbook",
-    "Nameless Draft",
-    "Empty Stage",
-    "Unfinished Film",
-    "Unwritten Ending",
-  ],
-  explorer: [
-    "Unused Passport",
-    "Untaken Journey",
-    "Unknown Map",
-    "Unbooked Flight",
-    "Unpacked Bag",
-    "Unlearned Language",
-    "Unwalked Street",
-    "Unsent Postcard",
-    "Empty Train Platform",
-    "Closed Atlas",
-  ],
-  seeker: [
-    "Unanswered Question",
-    "Unread Book",
-    "Unfinished Pilgrimage",
-    "Silent Altar",
-    "Unwritten Truth",
-    "Empty Classroom",
-    "Closed Notebook",
-    "Unasked Question",
-    "Unfound Answer",
-    "Unopened Door",
-  ],
-  caregiver: [
-    "Unwritten Letter",
-    "Empty Chair",
-    "Unsaid Thank You",
-    "Unmade Meal",
-    "Unvisited Home",
-    "Closed Guestbook",
-    "Unfinished Quilt",
-    "Unsent Invitation",
-    "Quiet Kitchen",
-    "Open Hand",
-  ],
-  rebuilder: [
-    "Unfinished Foundation",
-    "Closed Blueprint",
-    "Unsent Apology",
-    "Empty Lot",
-    "Unbuilt Bridge",
-    "Unopened Toolbox",
-    "Unfinished Garden",
-    "Blank Page",
-    "Unstarted Rebuild",
-    "Quiet Workshop",
-  ],
-};
 
 const placements: MemoryFragmentPosition[] = [
   { x: 9, y: 24 },
@@ -107,7 +21,7 @@ const placements: MemoryFragmentPosition[] = [
 export function createMemoryFragments(
   archetype: Archetype,
 ): MemoryFragmentData[] {
-  const titles = fragmentTitles[archetype];
+  const titles = MEMORY_FRAGMENT_TITLES[archetype];
 
   return titles.map((title, index) => ({
     id: `${archetype}-${index}`,

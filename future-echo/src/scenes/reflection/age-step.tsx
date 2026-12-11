@@ -9,6 +9,7 @@ import { queueIdentityAnalysis } from "@/modules/identity/analyze";
 import { ReflectionLayout } from "@/components/narrative/reflection-layout";
 import { ReflectionNavigation } from "@/components/narrative/reflection-navigation";
 import { PathCard } from "@/components/ui/path-card";
+import { COPY } from "@/content/copy";
 
 const options = ["18-24", "25-34", "35-49", "50+"] as const;
 
@@ -21,7 +22,7 @@ export function AgeStep() {
 
   const ageBracket = profile?.ageBracket ?? "";
   const canContinue = ageSchema.safeParse(ageBracket).success;
-  const message = canContinue ? null : "Choose the chapter you are in.";
+  const message = canContinue ? null : COPY.reflection.age.message;
 
   const handleContinue = () => {
     if (!canContinue || !profile) return;
@@ -34,7 +35,7 @@ export function AgeStep() {
 
   return (
     <ReflectionLayout
-      question="Which chapter are you in?"
+      question={COPY.reflection.age.question}
       progress={5}
       total={5}
       navigation={

@@ -15,6 +15,7 @@ import { validatePromise } from "./promise-evaluator";
 import { createPromiseStar } from "./promise-star";
 import { createCapsule, saveCapsule } from "./time-capsule";
 import { SharedConstellation } from "@/components/narrative/shared-constellation";
+import { COPY } from "@/content/copy";
 
 export function PromiseScene() {
   const setScene = useExperienceStore((state) => state.setScene);
@@ -119,8 +120,8 @@ export function PromiseScene() {
         {stage === "question" && (
           <>
             <div className="space-y-3 text-center">
-              <h1 className="text-3xl font-semibold md:text-5xl">What promise will you make to the future you chose?</h1>
-              <p className="text-sm tracking-[0.2em] text-white/50 uppercase">Keep it small. Keep it real. Keep it alive.</p>
+              <h1 className="text-3xl font-semibold md:text-5xl">{COPY.promise.question}</h1>
+              <p className="text-sm tracking-[0.2em] text-white/50 uppercase">{COPY.promise.helper}</p>
             </div>
 
             <SharedConstellation />
@@ -129,7 +130,7 @@ export function PromiseScene() {
               <textarea
                 value={promiseText}
                 onChange={(event) => setPromiseText(event.target.value)}
-                placeholder="I will..."
+                placeholder={COPY.promise.placeholder}
                 maxLength={200}
                 className="min-h-[120px] w-full rounded-2xl border border-white/15 bg-white/5 px-5 py-4 text-lg outline-none transition focus:border-[#FFD166]"
               />
@@ -139,20 +140,20 @@ export function PromiseScene() {
                   onClick={handleSuggest}
                   className="rounded-full border border-white/20 px-5 py-3 text-[10px] tracking-[0.25em] text-white/70 uppercase transition hover:border-white/50"
                 >
-                  Suggest a Promise
+                  {COPY.promise.suggest}
                 </button>
                 <button
                   type="button"
                   onClick={handleSubmit}
                   className="rounded-full bg-[#FFD166]/15 px-6 py-3 text-[10px] tracking-[0.25em] text-[#FFE3A3] uppercase transition hover:bg-[#FFD166]/25"
                 >
-                  Make This Promise
+                  {COPY.promise.submit}
                 </button>
               </div>
               {issues.length > 0 && (
                 <p className="text-center text-sm text-red-300/80">{issues.join(" ")}</p>
               )}
-              <p className="text-center text-xs text-white/35">Suggestion: {suggestion}</p>
+              <p className="text-center text-xs text-white/35">{COPY.promise.suggestionPrefix} {suggestion}</p>
             </div>
           </>
         )}
@@ -170,7 +171,7 @@ export function PromiseScene() {
               animate={{ scale: [0.1, 1.5, 1], opacity: [0, 1, 1] }}
               transition={{ duration: 6, ease: "easeOut" }}
             />
-            <p className="text-xl text-white/80">Your promise has become a star.</p>
+            <p className="text-xl text-white/80">{COPY.promise.star}</p>
           </motion.div>
         )}
 
@@ -180,7 +181,7 @@ export function PromiseScene() {
             animate={{ opacity: 1 }}
             className="flex w-full max-w-2xl flex-col items-center gap-6"
           >
-            <h2 className="text-2xl font-semibold">When should your Echo return?</h2>
+            <h2 className="text-2xl font-semibold">{COPY.promise.capsuleQuestion}</h2>
             <div className="flex flex-wrap justify-center gap-3">
               {[30, 90, 365].map((days) => (
                 <button
@@ -203,7 +204,7 @@ export function PromiseScene() {
               disabled={!selectedDays}
               className="rounded-full bg-[#FFD166]/15 px-6 py-3 text-[10px] tracking-[0.25em] text-[#FFE3A3] uppercase transition hover:bg-[#FFD166]/25 disabled:opacity-40"
             >
-              Seal Time Capsule
+              {COPY.promise.seal}
             </button>
           </motion.div>
         )}
@@ -220,7 +221,7 @@ export function PromiseScene() {
               animate={{ y: [0, -120], opacity: [1, 0], scale: [1, 0.4] }}
               transition={{ duration: 6, ease: "easeIn" }}
             />
-            <p className="text-xl text-white/80">Your promise is on its way.</p>
+            <p className="text-xl text-white/80">{COPY.promise.launch}</p>
           </motion.div>
         )}
       </div>

@@ -6,6 +6,7 @@ import { useFutureStore } from "@/stores/future-store";
 import { SharedConstellation } from "@/components/narrative/shared-constellation";
 import { Starfield } from "@/components/constellation/starfield";
 import { endingLines, finalMessage } from "@/scenes/promise/ending-controller";
+import { COPY } from "@/content/copy";
 
 export function FinaleScene() {
   const selectedFuture = useFutureStore((state) => state.selectedFuture);
@@ -47,7 +48,7 @@ export function FinaleScene() {
 
         {stage === "observatory" && (
           <p className="text-center text-sm tracking-[0.3em] text-white/50 uppercase">
-            Your promise is now part of your constellation.
+            {COPY.finale.promiseInConstellation}
           </p>
         )}
 

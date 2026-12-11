@@ -5,7 +5,8 @@
 ## Exists
 
 - `future-echo/docs/STAGE_9_QA_REPORT.md` — functional, AI red-team, emotional, UX, a11y and performance claims
-- Demo test suite: 115 tests (engine, scene engine, plan, design system, screens) — but it tests a different codebase
+- Demo test suite: 118 tests (engine, scene engine, plan, design system, screens, narrative parity) — but it tests a different codebase
+- Narrative suite in the product: 11 tests (`future-echo/src/content/content.test.ts`) covering letters, Echo, voice rules, timing and snapshot parity — scenes, stores and identity remain untested
 - Build, typecheck and lint pass
 
 ## Missing work

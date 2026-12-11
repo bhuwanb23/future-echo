@@ -1,6 +1,7 @@
 "use client";
 
 import { useProfileStore } from "@/stores/profile-store";
+import { COPY } from "@/content/copy";
 import { useReflectionStore } from "@/stores/reflection-store";
 import { DreamStep } from "./dream-step";
 import { FearStep } from "./fear-step";
@@ -17,10 +18,10 @@ export function ReflectionScene() {
       <section className="relative flex min-h-screen items-center justify-center bg-[#0B1020] px-6 text-center">
         <div className="max-w-2xl space-y-6">
           <h1 className="text-4xl font-semibold md:text-6xl">
-            Your constellation is forming.
+            {COPY.reflection.constellationForming.headline}
           </h1>
           <p className="text-lg opacity-80">
-            The Observatory has enough to begin.
+            {COPY.reflection.constellationForming.body}
           </p>
         </div>
       </section>

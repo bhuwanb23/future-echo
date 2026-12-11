@@ -1,6 +1,9 @@
+import type { FearType } from "@/types/identity";
+
 export interface LetterContext {
   dream: string;
   fear: string;
+  fearType?: FearType | null;
   archetype: string;
   becomingStage: string;
   selectedFuture: string;

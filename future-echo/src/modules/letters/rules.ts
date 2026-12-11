@@ -1,28 +1,14 @@
-export const LETTER_WORD_MIN = 300;
-export const LETTER_WORD_MAX = 900;
+/**
+ * Compatibility surface for the letter rules. The values live in
+ * `src/content/voice.ts` so the tests and the evaluator cannot drift apart.
+ */
+export {
+  LETTER_MAX_WORDS as LETTER_WORD_MAX,
+  LETTER_MIN_WORDS as LETTER_WORD_MIN,
+  FORBIDDEN_PREDICTION_PATTERNS,
+} from "@/content/voice";
 
-export const FORBIDDEN_PREDICTION_PATTERNS = [
-  /\byou will\b/i,
-  /\byou'll\b/i,
-  /\bwill become\b/i,
-  /\bguaranteed\b/i,
-  /\bcertainly\b/i,
-  /\bdefinitely\b/i,
-  /\bin \d+ years\b/i,
-  /\bsalary\b/i,
-  /\bjob\b/i,
-];
-
-export const CANONICAL_BECOMING_BLOCK = `Becoming happened quietly.
-
-A choice became a habit.
-
-A habit became a pattern.
-
-A pattern became a belief.
-
-A belief became an identity.`;
-
-export const CANONICAL_CLOSING = `The future is not waiting for you.
-
-It is depending on you.`;
+export {
+  LETTER_BECOMING as CANONICAL_BECOMING_BLOCK,
+  LETTER_CLOSING as CANONICAL_CLOSING,
+} from "@/content/letters";

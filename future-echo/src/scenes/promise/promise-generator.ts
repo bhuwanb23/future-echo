@@ -1,16 +1,12 @@
 import type { LetterContext } from "@/types/letter";
-
-const habitAction: Record<string, string> = {
-  building: "build one small thing",
-  learning: "learn one new idea",
-  reflecting: "write one honest reflection",
-  connecting: "reach out to one person",
-  avoiding: "take one step you have been avoiding",
-};
+import { COPY } from "@/content/copy";
 
 export function suggestPromise(context: LetterContext): string {
   const dream = context.dream.trim() || "the future you chose";
   const habit = context.habit.toLowerCase().trim();
-  const action = habitAction[habit] ?? "take one small step";
+  const action =
+    COPY.promise.habitActions[habit as keyof typeof COPY.promise.habitActions] ??
+    COPY.promise.fallbackAction;
+
   return `I will ${action} this week toward ${dream}.`;
 }

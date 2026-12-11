@@ -1,42 +1,8 @@
-const fearBlocks: Record<string, string> = {
-  "wasted-potential": `You sensed there was more inside you than you had expressed.
+import { quoteExcerpt } from "@/content";
+import { LETTER_FEAR, LETTER_FEAR_QUOTE_TEMPLATE } from "@/content/letters";
+import type { FearType } from "@/types/identity";
 
-What frightened you was not failure. It was the possibility of never reaching what you carried.
-
-That fear was not evidence of emptiness. It was evidence of depth.`,
-
-  failure: `You believed mistakes would define your story.
-
-You treated every risk as a verdict instead of a lesson.
-
-They rarely defined you. They refined you.`,
-
-  regret: `The thought that lingered was not failure.
-
-It was never beginning.
-
-You were afraid that one day you would look back and realize you had waited too long.`,
-
-  rejection: `You learned to anticipate being misunderstood.
-
-You protected yourself by staying one step away from full visibility.
-
-Being seen felt riskier than being safe.`,
-
-  uncertainty: `You wanted a guarantee before you moved.
-
-You waited for the path to become clear, and the waiting quietly became a habit.
-
-Certainty was never the requirement. Movement was.`,
-
-  mediocrity: `You were afraid of becoming ordinary.
-
-You compared your private struggle to other people's visible success.
-
-Ordinary was never the real danger. Abandonment was.`,
-};
-
-function classifyFear(fear: string): string {
+export function classifyFear(fear: string): FearType {
   const value = fear.toLowerCase();
   if (value.includes("regret")) return "regret";
   if (value.includes("fail")) return "failure";
@@ -47,10 +13,14 @@ function classifyFear(fear: string): string {
   return "uncertainty";
 }
 
-export function getFearBlock(fear: string): string {
-  const key = classifyFear(fear);
-  const base = fearBlocks[key];
+export function getFearBlock(fear: string, fearType?: FearType | null): string {
+  const key = fearType ?? classifyFear(fear);
+  const base = LETTER_FEAR[key];
   const named = fear.trim();
   if (!named) return base;
-  return `${base}\n\nYou named it as: "${named}".`;
+
+  const quoted = quoteExcerpt(named, 18);
+  if (!quoted) return base;
+
+  return `${base}\n\n${LETTER_FEAR_QUOTE_TEMPLATE.replace("{fear}", quoted)}`;
 }

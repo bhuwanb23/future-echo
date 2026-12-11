@@ -1,0 +1,447 @@
+{
+  "version": "future-echo/narrative-content@1",
+  "source": "future-echo/src/content",
+  "rules": {
+    "headingMaxWords": 12,
+    "letterMinWords": 300,
+    "letterMaxWords": 900,
+    "letterTargetWords": {
+      "min": 400,
+      "max": 700
+    },
+    "letterParts": [
+      "recognition",
+      "identity",
+      "fear",
+      "truth",
+      "turningPoint",
+      "becoming",
+      "gratitude",
+      "closing"
+    ],
+    "echoTurnCount": 9,
+    "echoStageOrder": [
+      "memory",
+      "memory",
+      "recognition",
+      "recognition",
+      "perspective",
+      "perspective",
+      "truth",
+      "invitation",
+      "invitation"
+    ],
+    "bannedWords": [
+      "journey",
+      "hustle",
+      "grind",
+      "optimize",
+      "optimization",
+      "synergy",
+      "leverage",
+      "kpi",
+      "growth-hack"
+    ]
+  },
+  "echo": {
+    "opening": "I've been waiting for you.",
+    "dreamTemplate": "You wrote {dream} I kept that sentence.",
+    "dreamFallback": "You came here with something you could not name yet. I kept that too.",
+    "archetypeRecognition": {
+      "dreamer": "You worried there was a version of yourself you might never become. I carried that fear too.",
+      "builder": "You measured yourself against a finish line nobody drew for you. I did the same for years.",
+      "creator": "You worried your best work might stay trapped inside you. I know that silence.",
+      "explorer": "You kept looking for the life that felt fully alive. I recognized that search.",
+      "seeker": "You wanted meaning before you allowed yourself to move. I understand that hesitation.",
+      "caregiver": "You learned to hold everyone else together. I know how heavy that becomes.",
+      "rebuilder": "You have already survived a collapse. That changes what courage means."
+    },
+    "fearRecognition": {
+      "failure": "You treat every risk as a verdict. I did too, until the verdicts stopped arriving.",
+      "regret": "You are afraid of looking back and finding a life you postponed. I know that fear by name.",
+      "rejection": "You are afraid that being seen clearly would cost you the people you love. It did not cost me mine.",
+      "uncertainty": "You want a guarantee before you move. I spent years waiting for the same one.",
+      "mediocrity": "You are afraid of becoming ordinary. The fear was louder than the evidence.",
+      "wasted-potential": "You are afraid of carrying something you never use. I felt that weight every day."
+    },
+    "futureWisdom": {
+      "familiar": "Stability is valuable. The risk is that it begins to replace the life it was meant to protect.",
+      "brave": "Confidence did not create action. Action created confidence.",
+      "waiting": "Potential survives uncertainty. It rarely survives neglect."
+    },
+    "becoming": {
+      "awakening": "You are beginning to see what has been calling you.",
+      "exploration": "You are standing between possibility and commitment.",
+      "commitment": "You are learning to build what you once only imagined.",
+      "becoming": "You are becoming the person your future requires.",
+      "stewardship": "You are learning to carry what you have built."
+    },
+    "truth": "The fear never disappeared. I simply stopped letting it make every decision.",
+    "invitation": {
+      "familiar": "Which part of the life that works are you holding out of habit?",
+      "brave": "What would you do this week if you stopped waiting to feel ready?",
+      "waiting": "What is the smallest version of this you could begin before the month ends?"
+    },
+    "closing": "I am not asking you to be certain. I am asking you to be specific."
+  },
+  "letters": {
+    "title": "A Letter From Your Future",
+    "dreamTemplate": "You wrote {dream} I have read that sentence more times than you have.",
+    "dreamFallback": "You carried a future you had not said out loud yet. I remember it.",
+    "fearQuoteTemplate": "You called it {fear} That naming took courage.",
+    "recognition": {
+      "awakening": "I remember exactly where you were.\n\nStanding between possibilities, trying to move forward without knowing which direction mattered most.\n\nYou were not lost. You were listening.",
+      "exploration": "I remember the restless middle.\n\nYou had enough awareness to see the gap, but not enough certainty to close it.\n\nYou were already becoming, even when it felt like waiting.",
+      "commitment": "I remember when possibility started turning into practice.\n\nYou stopped asking whether you were ready and began building evidence through action.\n\nThat shift was quieter than you expected.",
+      "becoming": "I remember the moment you stopped negotiating with your future.\n\nYou were no longer trying to become someone else. You were finally allowing yourself to arrive.",
+      "stewardship": "I remember when the work became larger than your fear.\n\nYou were no longer only building a life for yourself. You were carrying something that could outlast you."
+    },
+    "archetype": {
+      "dreamer": "You carried entire worlds inside your imagination.\n\nIdeas arrived faster than confidence, and showing them to others felt harder than creating them.\n\nYou were never lacking vision. You were learning courage.",
+      "builder": "You measured progress constantly.\n\nYou looked for evidence that your effort mattered long before the results appeared.\n\nLooking back, progress was happening quietly the entire time.",
+      "creator": "You sensed that your best work might stay trapped inside you.\n\nCreating felt natural. Sharing it felt dangerous.\n\nThe silence around your work was never proof that it did not matter.",
+      "explorer": "You trusted curiosity more than certainty.\n\nYou kept searching for the version of life that felt fully alive, even when the path was unclear.\n\nThe search itself was already shaping who you were becoming.",
+      "seeker": "You wanted meaning before you allowed yourself to move.\n\nYou waited for clarity, then discovered that clarity usually arrived after the first step.\n\nMeaning was not something you found. It was something you built.",
+      "caregiver": "You learned to hold everyone else together.\n\nYou became strong by carrying what others could not.\n\nThat strength was real, but it was never meant to be your entire identity.",
+      "rebuilder": "You have already survived a collapse.\n\nYou know what it means to start again with fewer illusions and more honesty.\n\nThat kind of beginning is not weakness. It is a deeper form of courage."
+    },
+    "habit": {
+      "building": "You kept finishing small things on ordinary days. That is the only part of this that was ever load-bearing.",
+      "learning": "You kept learning past the point where it would have impressed anyone, which is when it started to matter.",
+      "reflecting": "You kept telling yourself the truth in private, which is where most of it actually happens.",
+      "connecting": "You let people see the middle of it, not only the finished part. That is rarer than talent.",
+      "avoiding": "For a while the waiting looked like strategy. Then it looked like a habit."
+    },
+    "habitFallback": "You kept returning to the same quiet work, even when nobody asked you to.",
+    "fear": {
+      "wasted-potential": "You sensed there was more inside you than you had expressed.\n\nWhat frightened you was not failure. It was the possibility of never reaching what you carried.\n\nThat fear was not evidence of emptiness. It was evidence of depth.",
+      "failure": "You believed mistakes would define your story.\n\nYou treated every risk as a verdict instead of a lesson.\n\nThey rarely defined you. They refined you.",
+      "regret": "The thought that lingered was not failure.\n\nIt was never beginning.\n\nYou were afraid that one day you would look back and realize you had waited too long.",
+      "rejection": "You learned to anticipate being misunderstood.\n\nYou protected yourself by staying one step away from full visibility.\n\nBeing seen felt riskier than being safe.",
+      "uncertainty": "You wanted a guarantee before you moved.\n\nYou waited for the path to become clear, and the waiting quietly became a habit.\n\nCertainty was never the requirement. Movement was.",
+      "mediocrity": "You were afraid of becoming ordinary.\n\nYou compared your private struggle to other people's visible success.\n\nOrdinary was never the real danger. Abandonment was."
+    },
+    "truth": "There is something I wish we had understood sooner.\n\nThe greatest danger was never failure. Failure was survivable. Rejection was survivable. Embarrassment was survivable. Each one left a mark and then, slowly, became information.\n\nWaiting was not survivable in the same way. Waiting quietly reshaped a life, one postponed beginning at a time, until the person who might have started became a person who was still deciding.",
+    "turningPoint": {
+      "familiar": "Everything changed when stability became a foundation rather than a destination.\n\nI stopped confusing safety with purpose. The familiar life did not disappear; it stopped being the final answer.",
+      "brave": "Everything changed when I acted before confidence arrived.\n\nI stopped waiting to feel ready and started collecting proof through movement.\n\nConfidence did not create action. Action created confidence.",
+      "waiting": "The future returned the moment I stopped feeding delay.\n\nI did not need certainty. I needed one honest step.\n\nAction did not require a perfect plan. It required a beginning."
+    },
+    "becoming": "You spent a long time believing transformation would feel dramatic.\n\nIt did not.\n\nBecoming happened quietly. A choice became a habit. A habit became a pattern. A pattern became a belief. A belief became an identity.\n\nOne day I looked back and realized I had become someone new. Not because of one decision, but because of hundreds. None of them looked important at the time.",
+    "gratitude": {
+      "familiar": "Thank you for choosing steadiness when the world asked for noise.\n\nThe life you built was not small. It was durable.",
+      "brave": "Thank you for choosing courage before certainty.\n\nThe risks you took became the architecture of a life that could hold more than fear.",
+      "waiting": "Thank you for choosing movement over delay.\n\nThe future did not arrive all at once. It returned one decision at a time."
+    },
+    "gratitudeArchetype": {
+      "dreamer": "The dream you protected was never wasted. It was waiting for practice.",
+      "builder": "The effort you made compounded long before it became visible.",
+      "creator": "The work you hesitated to share mattered more than you knew.",
+      "explorer": "Some of the most important discoveries arrived while you were looking for something else.",
+      "seeker": "Meaning rarely arrived as an answer. It arrived as a direction.",
+      "caregiver": "The people you carried learned how to carry themselves because of you.",
+      "rebuilder": "The second beginning was the one that lasted."
+    },
+    "closing": "You came here looking for the future.\n\nThat was never the point. The point was remembering that it is still being created, in small decisions, on ordinary days, with no audience.\n\nNothing you saw here is promised. Nothing you saw here is impossible.\n\nThe distance between those two truths is called choice. That choice still belongs to you.",
+    "signature": "Your Echo"
+  },
+  "copy": {
+    "opening": {
+      "lines": [
+        "Every future begins as a possibility.",
+        "Most possibilities disappear without anyone noticing.",
+        "People only arrive here at crossroads.",
+        "Something brought you here."
+      ],
+      "cta": "Continue"
+    },
+    "observatory": {
+      "eyebrow": "The Observatory of Futures",
+      "headline": "Meet the person you're becoming.",
+      "body": "Every future begins as a possibility.",
+      "cta": "Enter The Observatory"
+    },
+    "reflection": {
+      "dream": {
+        "question": "What future calls to you?",
+        "placeholders": [
+          "Build something meaningful",
+          "Create work people remember",
+          "Explore beyond certainty",
+          "Help people heal",
+          "Leave something behind worth finding"
+        ],
+        "ariaLabel": "Dream for your future"
+      },
+      "fear": {
+        "question": "What are you most afraid of becoming?",
+        "placeholders": [
+          "Someone who never tried",
+          "Someone who settled",
+          "Someone who gave up",
+          "Someone who stopped growing"
+        ],
+        "ariaLabel": "Fear of becoming"
+      },
+      "path": {
+        "question": "Which road are you walking today?",
+        "message": "Choose the road you are walking today."
+      },
+      "habit": {
+        "question": "What do you practice most often?",
+        "message": "Choose what you practice most often."
+      },
+      "age": {
+        "question": "Which chapter are you in?",
+        "message": "Choose the chapter you are in."
+      },
+      "constellationForming": {
+        "headline": "Your constellation is forming.",
+        "body": "The Observatory has enough to begin."
+      }
+    },
+    "constellation": {
+      "headline": "Your constellation",
+      "body": "The shape of what you carry, and what you are becoming.",
+      "cta": "Continue Forward",
+      "back": "Return to Reflection",
+      "missingHeadline": "Your constellation needs a profile."
+    },
+    "fracture": {
+      "prompt": "Three futures. One becomes yours.",
+      "cta": "Continue Forward",
+      "captions": {
+        "stable": "There is something every future has in common.",
+        "vibrating": "None of them remain unchanged.",
+        "collapsing": "Identity becoming compressed.",
+        "singularity": "",
+        "fracturing": "Multiple possibilities are born.",
+        "revealed": "Choose the future that feels like yours.",
+        "selected": "The path is chosen."
+      }
+    },
+    "waiting": {
+      "captions": {
+        "arrival": "Every choice leaves a room behind.",
+        "unchosen": "Not every possibility becomes a life.",
+        "silence": "Nothing here is angry. Nothing here is waiting for an apology."
+      },
+      "thresholdEyebrow": "One future survived.",
+      "thresholdHeadline": "The Echo",
+      "cta": "Enter the Echo",
+      "roomLabel": "The Waiting Room",
+      "soundOn": "Sound on",
+      "soundOff": "Sound off",
+      "soundOnAria": "Turn Waiting Room sound on",
+      "soundOffAria": "Mute Waiting Room sound"
+    },
+    "echo": {
+      "eyebrow": "The Echo",
+      "letterReady": "The conversation has become a letter. It is waiting for you.",
+      "letterCta": "Open The Letter",
+      "continue": "Continue"
+    },
+    "letter": {
+      "preparing": "Preparing your letter...",
+      "keep": "Keep This Letter",
+      "kept": "Letter Kept",
+      "export": "Export / Print",
+      "promise": "Leave A Promise",
+      "qualityPrefix": "Quality check:"
+    },
+    "promise": {
+      "question": "What promise will you make to the future you chose?",
+      "helper": "Keep it small. Keep it real. Keep it alive.",
+      "placeholder": "I will...",
+      "suggest": "Suggest a Promise",
+      "submit": "Make This Promise",
+      "star": "Your promise has become a star.",
+      "capsuleQuestion": "When should your Echo return?",
+      "seal": "Seal Time Capsule",
+      "launch": "Your promise is on its way.",
+      "suggestionPrefix": "Suggestion:",
+      "habitActions": {
+        "building": "build one small thing",
+        "learning": "learn one new idea",
+        "reflecting": "write one honest reflection",
+        "connecting": "reach out to one person",
+        "avoiding": "take one step you have been avoiding"
+      },
+      "fallbackAction": "take one small step"
+    },
+    "finale": {
+      "lines": [
+        "Every future begins as a possibility.",
+        "Every possibility begins as a choice.",
+        "The rest is up to you."
+      ],
+      "message": "See you soon.\n\n— Your Echo",
+      "promiseInConstellation": "Your promise is now part of your constellation."
+    },
+    "errors": {
+      "title": "Something went wrong.",
+      "body": "The signal faded. Reload to continue.",
+      "reload": "Reload"
+    },
+    "futures": {
+      "familiar": {
+        "title": "Familiar",
+        "description": "Nothing terrible happened.\nNothing extraordinary happened either.",
+        "motionLabel": "Slow / Stable / Ordered"
+      },
+      "brave": {
+        "title": "Brave",
+        "description": "I never became fearless.\nI simply stopped letting fear vote.",
+        "motionLabel": "Energetic / Expanding"
+      },
+      "waiting": {
+        "title": "Waiting",
+        "description": "Tomorrow became a habit.",
+        "motionLabel": "Minimal / Slow / Fading"
+      }
+    }
+  },
+  "fragments": {
+    "memoryFragmentTitles": {
+      "dreamer": [
+        "Unwritten Book",
+        "Unsent Message",
+        "Empty Stage",
+        "Unused Ticket",
+        "Closed Journal",
+        "Abandoned Blueprint",
+        "Unfinished Song",
+        "Unopened Letter",
+        "Blank Canvas",
+        "Unbuilt Treehouse"
+      ],
+      "builder": [
+        "Abandoned Venture",
+        "Unlaunched Product",
+        "Draft Business Plan",
+        "Unopened Office",
+        "Unsent Investor Email",
+        "Empty Roadmap",
+        "Unbuilt Prototype",
+        "Closed Notebook",
+        "Unfinished Pitch",
+        "Vacant Storefront"
+      ],
+      "creator": [
+        "Unfinished Manuscript",
+        "Blank Gallery Wall",
+        "Unpublished Ideas",
+        "Unsent Pitch",
+        "Half-built Portfolio",
+        "Closed Sketchbook",
+        "Nameless Draft",
+        "Empty Stage",
+        "Unfinished Film",
+        "Unwritten Ending"
+      ],
+      "explorer": [
+        "Unused Passport",
+        "Untaken Path",
+        "Unknown Map",
+        "Unbooked Flight",
+        "Unpacked Bag",
+        "Unlearned Language",
+        "Unwalked Street",
+        "Unsent Postcard",
+        "Empty Train Platform",
+        "Closed Atlas"
+      ],
+      "seeker": [
+        "Unanswered Question",
+        "Unread Book",
+        "Unfinished Pilgrimage",
+        "Silent Altar",
+        "Unwritten Truth",
+        "Empty Classroom",
+        "Closed Notebook",
+        "Unasked Question",
+        "Unfound Answer",
+        "Unopened Door"
+      ],
+      "caregiver": [
+        "Unwritten Letter",
+        "Empty Chair",
+        "Unsaid Thank You",
+        "Unmade Meal",
+        "Unvisited Home",
+        "Closed Guestbook",
+        "Unfinished Quilt",
+        "Unsent Invitation",
+        "Quiet Kitchen",
+        "Open Hand"
+      ],
+      "rebuilder": [
+        "Unfinished Foundation",
+        "Closed Blueprint",
+        "Unsent Apology",
+        "Empty Lot",
+        "Unbuilt Bridge",
+        "Unopened Toolbox",
+        "Unfinished Garden",
+        "Blank Page",
+        "Unstarted Rebuild",
+        "Quiet Workshop"
+      ]
+    },
+    "forgottenFutureDialogue": [
+      {
+        "id": "more-time",
+        "lines": [
+          "I remember when I thought there would be more time."
+        ]
+      },
+      {
+        "id": "stopped-choosing",
+        "lines": [
+          "I never chose to abandon my future.",
+          "I simply stopped choosing it."
+        ]
+      },
+      {
+        "id": "slowly-stopped",
+        "lines": [
+          "The life I imagined didn't disappear because it was impossible.",
+          "It disappeared because I slowly stopped becoming the person capable of reaching it."
+        ]
+      }
+    ],
+    "lightDialogue": {
+      "go": "Go.",
+      "reason": "They know something I never learned."
+    }
+  },
+  "timing": {
+    "openingContinueMs": 4200,
+    "echoArrivalMs": 1200,
+    "echoTurnMs": 6000,
+    "letterReadMarkerMs": 9000,
+    "fractureDurations": {
+      "stable": 4000,
+      "vibrating": 3000,
+      "collapsing": 4000,
+      "singularity": 2000,
+      "fracturing": 7000
+    },
+    "waitingDurations": {
+      "arrival": 4500,
+      "unchosen": 7000,
+      "silence": 5500,
+      "forgotten": 13000,
+      "darkest": 3000,
+      "light": 8000
+    },
+    "waitingPhaseOrder": [
+      "arrival",
+      "unchosen",
+      "silence",
+      "forgotten",
+      "darkest",
+      "light"
+    ]
+  }
+}

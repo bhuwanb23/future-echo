@@ -2,29 +2,12 @@
 
 import { useFutureStore } from "@/stores/future-store";
 import { FutureWorld } from "./FutureWorld";
+import { COPY } from "@/content/copy";
 
 const futures = [
-  {
-    type: "familiar" as const,
-    title: "Familiar",
-    description: "Nothing terrible happened.\nNothing extraordinary happened either.",
-    color: "#6EE7FF",
-    motionLabel: "Slow / Stable / Ordered",
-  },
-  {
-    type: "brave" as const,
-    title: "Brave",
-    description: "I never became fearless.\nI simply stopped letting fear vote.",
-    color: "#FFD166",
-    motionLabel: "Energetic / Expanding",
-  },
-  {
-    type: "waiting" as const,
-    title: "Waiting",
-    description: "Tomorrow became a habit.",
-    color: "#6B7280",
-    motionLabel: "Minimal / Slow / Fading",
-  },
+  { type: "familiar" as const, color: "#6EE7FF", ...COPY.futures.familiar },
+  { type: "brave" as const, color: "#FFD166", ...COPY.futures.brave },
+  { type: "waiting" as const, color: "#6B7280", ...COPY.futures.waiting },
 ];
 
 export function FutureSelector() {

@@ -9,6 +9,7 @@ import { useProfileStore } from "@/stores/profile-store";
 import { useWaitingStore } from "@/stores/waiting-store";
 import { detectArchetype } from "@/modules/identity/archetype-engine";
 import { waitingCaptions } from "@/motion/waiting-timeline";
+import { COPY } from "@/content/copy";
 import { lightDialogue } from "@/modules/future/dialogue";
 import { WaitingAtmosphere } from "@/components/waiting-room/waiting-atmosphere";
 import { RisingMotes } from "@/components/waiting-room/rising-motes";
@@ -104,7 +105,7 @@ export function WaitingRoomScene() {
 
       <div className="pointer-events-none absolute inset-x-0 top-6 z-40 flex justify-center">
         <p className="text-[9px] tracking-[0.42em] text-white/25 uppercase md:text-[10px]">
-          The Waiting Room
+          {COPY.waiting.roomLabel}
         </p>
       </div>
 
@@ -113,10 +114,10 @@ export function WaitingRoomScene() {
           type="button"
           onClick={toggleSound}
           aria-pressed={muted}
-          aria-label={muted ? "Turn Waiting Room sound on" : "Mute Waiting Room sound"}
+          aria-label={muted ? COPY.waiting.soundOnAria : COPY.waiting.soundOffAria}
           className="rounded-full border border-white/10 bg-black/10 px-3 py-2 text-[9px] tracking-[0.2em] text-white/45 uppercase backdrop-blur transition hover:border-white/25 hover:text-white/75"
         >
-          {muted ? "Sound off" : "Sound on"}
+          {muted ? COPY.waiting.soundOff : COPY.waiting.soundOn}
         </button>
       </div>
 
@@ -184,7 +185,7 @@ export function WaitingRoomScene() {
               transition={{ delay: 0.5, duration: 1.2 }}
               className="mb-4 text-[10px] tracking-[0.38em] text-[#FFD166]/70 uppercase"
             >
-              One future survived.
+              {COPY.waiting.thresholdEyebrow}
             </motion.p>
             <motion.h1
               initial={{ opacity: 0, y: 10 }}
@@ -192,7 +193,7 @@ export function WaitingRoomScene() {
               transition={{ delay: 1.1, duration: 1.5 }}
               className="text-4xl font-light tracking-wide text-[#FFE3A3] md:text-6xl"
             >
-              The Echo
+              {COPY.waiting.thresholdHeadline}
             </motion.h1>
             <motion.button
               type="button"
@@ -202,7 +203,7 @@ export function WaitingRoomScene() {
               onClick={() => setScene("echo")}
               className="mt-10 rounded-full border border-[#FFD166]/35 bg-[#FFD166]/5 px-8 py-4 text-xs tracking-[0.25em] text-[#FFE3A3] uppercase transition hover:border-[#FFD166]/70 hover:bg-[#FFD166]/10"
             >
-              Enter the Echo
+              {COPY.waiting.cta}
             </motion.button>
           </motion.div>
         )}

@@ -6,6 +6,7 @@ import { pathSchema } from "@/lib/validation/reflection";
 import { ReflectionLayout } from "@/components/narrative/reflection-layout";
 import { ReflectionNavigation } from "@/components/narrative/reflection-navigation";
 import { PathCard } from "@/components/ui/path-card";
+import { COPY } from "@/content/copy";
 
 const options = ["Student", "Professional", "Builder", "Creator", "Explorer"] as const;
 
@@ -16,11 +17,11 @@ export function PathStep() {
   const back = useReflectionStore((state) => state.back);
 
   const canContinue = pathSchema.safeParse(path).success;
-  const message = canContinue ? null : "Choose the road you are walking today.";
+  const message = canContinue ? null : COPY.reflection.path.message;
 
   return (
     <ReflectionLayout
-      question="Which road are you walking today?"
+      question={COPY.reflection.path.question}
       progress={3}
       total={5}
       navigation={

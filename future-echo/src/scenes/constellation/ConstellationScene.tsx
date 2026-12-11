@@ -8,6 +8,7 @@ import { analyzeIdentity } from "@/modules/identity/analyze-identity";
 import { createConstellation } from "@/modules/identity/create-constellation";
 import { ConstellationCanvas } from "@/components/constellation/constellation-canvas";
 import { IdentityReveal } from "@/components/constellation/identity-reveal";
+import { COPY } from "@/content/copy";
 
 const visualFor = (type: "dream" | "fear" | "habit" | "path") => {
   switch (type) {
@@ -57,12 +58,12 @@ export function ConstellationScene() {
     return (
       <section className="relative flex min-h-screen items-center justify-center bg-[#0B1020] px-6 text-center">
         <div className="max-w-2xl space-y-6">
-          <h1 className="text-4xl font-semibold md:text-6xl">Your constellation needs a profile.</h1>
+          <h1 className="text-4xl font-semibold md:text-6xl">{COPY.constellation.missingHeadline}</h1>
           <button
             onClick={() => setScene("reflection")}
             className="rounded-full border border-white/20 px-6 py-3 text-sm tracking-[0.2em] uppercase transition hover:border-cyan-200 hover:text-cyan-100"
           >
-            Return to Reflection
+            {COPY.constellation.back}
           </button>
         </div>
       </section>
@@ -73,10 +74,10 @@ export function ConstellationScene() {
     <section className="relative min-h-screen bg-[#0B1020] px-6 py-16">
       <div className="mx-auto max-w-5xl">
         <h1 className="mb-3 text-center text-4xl font-semibold md:text-6xl">
-          Your constellation
+          {COPY.constellation.headline}
         </h1>
         <p className="mb-10 text-center text-lg opacity-80">
-          The shape of what you carry, and what you are becoming.
+          {COPY.constellation.body}
         </p>
 
         <ConstellationCanvas nodes={nodes} />
@@ -88,7 +89,7 @@ export function ConstellationScene() {
             onClick={() => setScene("fracture")}
             className="rounded-full border border-cyan-200/40 px-8 py-4 text-sm tracking-[0.2em] uppercase transition hover:bg-cyan-200/10"
           >
-            Continue Forward
+            {COPY.constellation.cta}
           </button>
         </div>
       </div>

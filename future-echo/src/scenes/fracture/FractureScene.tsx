@@ -9,6 +9,7 @@ import { useFractureController } from "./fracture-controller";
 import { FractureCanvas } from "@/components/fracture/FractureParticles";
 import { FutureSelector } from "@/components/future-worlds/FutureSelector";
 import { fractureCaptions } from "@/motion/fracture";
+import { COPY } from "@/content/copy";
 
 export function FractureScene() {
   const setScene = useExperienceStore((state) => state.setScene);
@@ -88,7 +89,7 @@ export function FractureScene() {
             className="w-full max-w-6xl"
           >
             <p className="mb-10 text-center text-xl text-white/80">
-              Three futures. One becomes yours.
+              {COPY.fracture.prompt}
             </p>
             <FutureSelector />
           </motion.div>
@@ -106,7 +107,7 @@ export function FractureScene() {
               onClick={() => setScene("waiting-room")}
               className="rounded-full border border-white/30 px-8 py-4 text-sm tracking-[0.2em] uppercase transition hover:border-cyan-200 hover:text-cyan-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6EE7FF]"
             >
-              Continue Forward
+              {COPY.fracture.cta}
             </button>
           </motion.div>
         )}

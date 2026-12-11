@@ -5,13 +5,9 @@ import { useReflectionStore } from "@/stores/reflection-store";
 import { fearSchema } from "@/lib/validation/reflection";
 import { ReflectionLayout } from "@/components/narrative/reflection-layout";
 import { ReflectionNavigation } from "@/components/narrative/reflection-navigation";
+import { COPY } from "@/content/copy";
 
-const placeholders = [
-  "Someone who never tried",
-  "Someone who settled",
-  "Someone who gave up",
-  "Someone who stopped growing",
-];
+const { placeholders, question, ariaLabel } = COPY.reflection.fear;
 
 export function FearStep() {
   const fear = useProfileStore((state) => state.profile?.fear ?? "");
@@ -25,7 +21,7 @@ export function FearStep() {
 
   return (
     <ReflectionLayout
-      question="What are you most afraid of becoming?"
+      question={question}
       progress={2}
       total={5}
       navigation={
@@ -50,7 +46,7 @@ export function FearStep() {
             }
           }}
           placeholder={placeholders[0]}
-          aria-label="Fear of becoming"
+          aria-label={ariaLabel}
           className="w-full rounded-2xl border border-white/15 bg-white/5 px-5 py-4 text-lg outline-none transition focus:border-cyan-200 focus:ring-2 focus:ring-cyan-200/30"
           maxLength={200}
           autoFocus

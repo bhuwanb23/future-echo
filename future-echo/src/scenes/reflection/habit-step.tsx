@@ -6,6 +6,7 @@ import { habitSchema } from "@/lib/validation/reflection";
 import { ReflectionLayout } from "@/components/narrative/reflection-layout";
 import { ReflectionNavigation } from "@/components/narrative/reflection-navigation";
 import { PathCard } from "@/components/ui/path-card";
+import { COPY } from "@/content/copy";
 
 const options = ["Building", "Learning", "Reflecting", "Connecting", "Avoiding"] as const;
 
@@ -16,11 +17,11 @@ export function HabitStep() {
   const back = useReflectionStore((state) => state.back);
 
   const canContinue = habitSchema.safeParse(habit).success;
-  const message = canContinue ? null : "Choose what you practice most often.";
+  const message = canContinue ? null : COPY.reflection.habit.message;
 
   return (
     <ReflectionLayout
-      question="What do you practice most often?"
+      question={COPY.reflection.habit.question}
       progress={4}
       total={5}
       navigation={

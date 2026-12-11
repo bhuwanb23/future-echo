@@ -1,31 +1,64 @@
 import type { LetterContext } from "@/types/letter";
-import { getArchetypeBlock } from "./archetype-blocks";
-import { getFearBlock } from "./fear-blocks";
+import type { Archetype, BecomingStage } from "@/types/identity";
+import type { FutureType } from "@/types/experience";
+import { quoteExcerpt } from "@/content";
+import {
+  LETTER_ARCHETYPE,
+  LETTER_BECOMING,
+  LETTER_CLOSING,
+  LETTER_DREAM_FALLBACK,
+  LETTER_DREAM_TEMPLATE,
+  LETTER_GRATITUDE,
+  LETTER_GRATITUDE_ARCHETYPE,
+  LETTER_GRATITUDE_UNIVERSAL,
+  LETTER_HABIT,
+  LETTER_HABIT_FALLBACK,
+  LETTER_SIGNATURE,
+  LETTER_TITLE,
+  LETTER_TRUTH,
+} from "@/content/letters";
 import { getRecognitionBlock } from "./recognition-blocks";
+import { getFearBlock } from "./fear-blocks";
 import { getTurningPointBlock } from "./turning-point-blocks";
-import { gratitudeByFuture, truthBlock } from "./templates";
-import { CANONICAL_BECOMING_BLOCK, CANONICAL_CLOSING } from "./rules";
 
+function archetypeFor(value: string): Archetype {
+  const key = value.toLowerCase().trim() as Archetype;
+  return key in LETTER_ARCHETYPE ? key : "dreamer";
+}
+
+function futureFor(value: string): FutureType {
+  const key = value.toLowerCase().trim() as FutureType;
+  return key in LETTER_GRATITUDE ? key : "waiting";
+}
+
+/**
+ * Assembles the eight letter blocks. Every block comes from
+ * `src/content/letters.ts`; this function only chooses and joins.
+ */
 export function buildLetterBlocks(context: LetterContext) {
-  const archetype = context.archetype || "dreamer";
-  const future = context.selectedFuture || "waiting";
-  const gratitude = gratitudeByFuture[future.toLowerCase()] ?? gratitudeByFuture.waiting;
+  const archetype = archetypeFor(context.archetype);
+  const future = futureFor(context.selectedFuture);
 
-  const identity = `${getArchetypeBlock(archetype)}\n\nYou are a ${archetype}.`;
-  const dreamLine = context.dream?.trim()
-    ? `The dream you carried was "${context.dream.trim()}". It did not disappear. It waited for practice.`
-    : "The dream you carried did not disappear. It waited for practice.";
+  const dreamQuote = context.dream?.trim() ? quoteExcerpt(context.dream, 24) : "";
+  const dreamLine = dreamQuote
+    ? LETTER_DREAM_TEMPLATE.replace("{dream}", dreamQuote)
+    : LETTER_DREAM_FALLBACK;
+
+  const habitLine = LETTER_HABIT[context.habit.toLowerCase().trim()] ?? LETTER_HABIT_FALLBACK;
 
   return {
-    title: "A Letter From Your Future",
+    title: LETTER_TITLE,
     recognition: getRecognitionBlock(context),
-    identity: `${identity}\n\n${dreamLine}`,
-    fear: getFearBlock(context.fear),
-    truth: truthBlock,
+    identity: `${dreamLine}\n\n${LETTER_ARCHETYPE[archetype]}\n\n${habitLine}`,
+    fear: getFearBlock(context.fear, context.fearType),
+    truth: LETTER_TRUTH,
     turningPoint: getTurningPointBlock(context),
-    becoming: CANONICAL_BECOMING_BLOCK,
-    gratitude,
-    closing: CANONICAL_CLOSING,
-    signature: "— Echo",
+    becoming: LETTER_BECOMING,
+    gratitude: `${LETTER_GRATITUDE[future]}\n\n${LETTER_GRATITUDE_UNIVERSAL}\n\n${LETTER_GRATITUDE_ARCHETYPE[archetype]}`,
+    closing: LETTER_CLOSING,
+    signature: LETTER_SIGNATURE,
   };
 }
+
+export type LetterBlocks = ReturnType<typeof buildLetterBlocks>;
+export type LetterStage = BecomingStage;

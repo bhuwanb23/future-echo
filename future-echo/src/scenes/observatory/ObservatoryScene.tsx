@@ -2,6 +2,7 @@
 
 import { Atmosphere } from "@/components/narrative/atmosphere";
 import { Starfield } from "@/components/constellation/starfield";
+import { COPY } from "@/content/copy";
 import { useExperienceStore } from "@/stores/experience-store";
 
 export function ObservatoryScene() {
@@ -12,18 +13,16 @@ export function ObservatoryScene() {
       <Starfield />
       <div className="relative z-10 flex min-h-screen flex-col items-center justify-center px-6 text-center">
         <h1 className="mb-4 text-5xl font-semibold md:text-7xl">
-          Meet the person
-          <br />
-          you&apos;re becoming.
+          {COPY.observatory.headline}
         </h1>
         <p className="mb-8 text-xl opacity-80">
-          Every future begins as a possibility.
+          {COPY.observatory.body}
         </p>
         <button
           onClick={() => setScene("reflection")}
           className="rounded-full border border-white/20 px-8 py-4 text-sm tracking-[0.2em] uppercase transition hover:border-cyan-200 hover:text-cyan-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6EE7FF]"
         >
-          Enter The Observatory
+          {COPY.observatory.cta}
         </button>
       </div>
     </Atmosphere>

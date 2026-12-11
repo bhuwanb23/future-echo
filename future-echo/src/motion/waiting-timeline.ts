@@ -1,29 +1,17 @@
 import gsap from "gsap";
 import type { WaitingPhase } from "@/types/waiting";
+import { COPY } from "@/content/copy";
+import {
+  WAITING_DURATIONS,
+  WAITING_PHASE_ORDER,
+} from "@/content/timing";
 
-export const waitingDurations: Record<Exclude<WaitingPhase, "echo">, number> = {
-  arrival: 4500,
-  unchosen: 7000,
-  silence: 5500,
-  forgotten: 13000,
-  darkest: 3000,
-  light: 8000,
-};
+export const waitingDurations = WAITING_DURATIONS;
 
-export const waitingPhaseOrder: Exclude<WaitingPhase, "echo">[] = [
-  "arrival",
-  "unchosen",
-  "silence",
-  "forgotten",
-  "darkest",
-  "light",
-];
+export const waitingPhaseOrder = WAITING_PHASE_ORDER;
 
-export const waitingCaptions: Partial<Record<WaitingPhase, string>> = {
-  arrival: "Every choice leaves a room behind.",
-  unchosen: "Not every possibility becomes a life.",
-  silence: "Nothing here is angry. Nothing here is waiting for an apology.",
-};
+export const waitingCaptions: Partial<Record<WaitingPhase, string>> =
+  COPY.waiting.captions;
 
 export function createWaitingTimeline(
   onPhase: (phase: WaitingPhase) => void,

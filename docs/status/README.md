@@ -22,7 +22,7 @@ Size: **S** under a day · **M** one to three days · **L** more than three days
 | Stage | File | Status | Blocking issue |
 |---|---|---|---|
 | 0 | [Validation & Scope](stage-00-validation.md) | ⚠️ Analysis done, gate conditional | Tier A 7/9 — promise screen unwired |
-| 1 | [Narrative Production](stage-01-narrative.md) | ✅ Docs / ⚠️ drift | Three copies of the copy; Echo never quotes the dream |
+| 1 | [Narrative Production](stage-01-narrative.md) | ✅ Done | Canonical `src/content`, nine-turn Echo, 630-variant letters; demo runtime frozen |
 | 2 | [Experience Architecture](stage-02-experience-architecture.md) | ⚠️ Partial | No return visit in the app; no state guards |
 | 3 | [Visual Design System](stage-03-visual-design-system.md) | ⚠️ Parallel systems | App uses ad-hoc tokens, not FEDS |
 | 4 | [UX & Screen Design](stage-04-ux-screen-design.md) | ⚠️ Prototype only | No Figma artifact, no mobile pass |
@@ -43,7 +43,7 @@ Dependencies decide the order, not the stage numbers:
 2. **Stage 5 deployment** — a live URL unblocks Stage 9, 11 and 12 at once.
 3. **Stage 6 guardrails + fallbacks** — the submission claims safety and fallback behaviour that the shipped app does not have.
 4. **Stage 10 tests and accessibility** — the smallest honest evidence base before submission.
-5. **Stage 1 copy source of truth** — prevents every later fix from being made twice.
+5. ~~**Stage 1 copy source of truth**~~ — done: edit `future-echo/src/content/` and run `npm run content:export`.
 6. Stages 3, 4, 8, 9, 11, 12 — polish and packaging, once the experience is trustworthy.
 
 Stage 0's analysis is complete; its gate re-runs automatically after the Stage 7 fix. Stage 2 is mostly closed apart from the return visit and state guards.

@@ -9,6 +9,7 @@ import { useLetterStore } from "@/stores/letter-store";
 import { useAnalyticsStore } from "@/stores/analytics-store";
 import { buildEchoDialogue } from "@/modules/echo/dialogue-engine";
 import { echoAudio } from "@/audio/echo-theme";
+import { ECHO_ARRIVAL_MS } from "@/content/timing";
 
 export function useEchoController() {
   const selectedFuture = useFutureStore((state) => state.selectedFuture);
@@ -43,7 +44,7 @@ export function useEchoController() {
 
     const startTimer = window.setTimeout(() => {
       setRuntimeState("GREETING");
-    }, 1200);
+    }, ECHO_ARRIVAL_MS);
 
     return () => {
       window.clearTimeout(startTimer);

@@ -11,8 +11,8 @@ It is not a goal tracker and it is not a chatbot. The narrative is handcrafted; 
 | Path | What it is |
 |---|---|
 | [`future-echo/`](future-echo/) | **The product.** Next.js 16 + React 19 + TypeScript + Tailwind CSS 4. Start here to run the experience. |
-| [`demo/`](demo/) | Framework-free vanilla-JS prototype that made the design docs falsifiable — 115 passing unit tests, screen registry, design-system spec. Not the product; see its README. |
-| [`docs/`](docs/) | The full planning corpus (83 files): discovery, narrative Bibles, Stages 0–7 architecture and AI-intelligence design. |
+| [`demo/`](demo/) | Framework-free vanilla-JS prototype that made the design docs falsifiable — 118 passing unit tests, screen registry, design-system spec. Not the product; see its README. |
+| [`docs/`](docs/) | The full planning corpus (105 files): discovery, narrative Bibles, Stages 0–7 architecture and AI-intelligence design, plus the phase status backlog. |
 | [`STATUS.md`](STATUS.md) | Honest stage-by-stage status: what the build plan promised vs. what exists today, with evidence. Read this before trusting any older "completion" doc. |
 
 ## Run it
@@ -28,6 +28,7 @@ Checks (also run in CI):
 
 ```bash
 npm run typecheck   # next typegen + tsc --noEmit
+npm test            # narrative content suite
 npm run lint
 npm run build
 ```
