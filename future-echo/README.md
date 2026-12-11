@@ -28,7 +28,7 @@ Through AI-driven personalization, users explore possible futures, meet a future
 
 ## Architecture
 
-See `docs/architecture.md`.
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and the repo-root [`STATUS.md`](../STATUS.md) for current status versus the build plan.
 
 ## Tech Stack
 
@@ -46,20 +46,19 @@ See `docs/architecture.md`.
 
 ```bash
 npm install
+cp .env.example .env.local   # optional; see below
 npm run dev
 ```
+
+Optional: set `NEXT_PUBLIC_DEMO_MODE=true` in `.env.local` to seed a sample profile on first load (handy for demos). No API keys are needed — generation runs on deterministic in-repo engines in `src/modules/`.
 
 Checks:
 
 ```bash
+npm run typecheck   # next typegen + tsc --noEmit (typegen first: layout.tsx uses generated route types)
+npm run lint
 npm run build
-npx tsc --noEmit
-npx eslint src --max-warnings=0
 ```
-
-Environment:
-
-Copy `.env.example` to `.env.local`.
 
 ## Screenshots
 

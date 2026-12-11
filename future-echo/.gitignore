@@ -44,3 +44,5 @@ next-env.d.ts
 .tmp-chrome-2/
 
 *.log
+# keep the template trackable
+!.env.example

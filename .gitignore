@@ -1,0 +1,22 @@
+# Dependencies & build output
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+*.pem
+
+# Tooling / local state
+.freebuff/
+.tmp-chrome*/
+.vercel/
+*.log
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
