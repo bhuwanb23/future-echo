@@ -8,5 +8,6 @@ export const SCENE_AUDIO: Record<string, string> = {
   echo: "echo",
   letter: "letter",
   promise: "promise",
-  finale: "finale",
+    finale: "finale",
+  return: "finale",
 };

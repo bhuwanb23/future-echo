@@ -2,14 +2,18 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { useExperienceStore } from "@/stores/experience-store";
 import { useFutureStore } from "@/stores/future-store";
 import { SharedConstellation } from "@/components/narrative/shared-constellation";
 import { Starfield } from "@/components/constellation/starfield";
 import { endingLines, finalMessage } from "@/scenes/promise/ending-controller";
+import { recordCompletion, clearJourney } from "@/lib/autosave";
 import { COPY } from "@/content/copy";
+import { FINALE_OBSERVATORY_MS, FINALE_ENDING_MS } from "@/content/timing";
 
 export function FinaleScene() {
   const selectedFuture = useFutureStore((state) => state.selectedFuture);
+  const setScene = useExperienceStore((state) => state.setScene);
   const [stage, setStage] = useState<"observatory" | "ending" | "black">("observatory");
 
   const starColor =
@@ -20,8 +24,12 @@ export function FinaleScene() {
         : "#C084FC";
 
   useEffect(() => {
-    const t1 = window.setTimeout(() => setStage("ending"), 4000);
-    const t2 = window.setTimeout(() => setStage("black"), 14000);
+    // Stage 2.9: reaching the ending completes the journey exactly once
+    // per sealed capsule; the return visit reads this counter.
+    recordCompletion();
+
+    const t1 = window.setTimeout(() => setStage("ending"), FINALE_OBSERVATORY_MS);
+    const t2 = window.setTimeout(() => setStage("black"), FINALE_OBSERVATORY_MS + FINALE_ENDING_MS);
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
@@ -29,7 +37,26 @@ export function FinaleScene() {
   }, []);
 
   if (stage === "black") {
-    return <div className="min-h-screen bg-black" />;
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-black">
+        <div className="flex flex-wrap items-center justify-center gap-3 px-6">
+          <button
+            type="button"
+            onClick={() => setScene("return")}
+            className="rounded-full border border-white/20 px-6 py-3 text-[10px] tracking-[0.25em] text-white/70 uppercase transition hover:border-white/50"
+          >
+            {COPY.finale.readEnding}
+          </button>
+          <button
+            type="button"
+            onClick={clearJourney}
+            className="rounded-full border border-white/20 px-6 py-3 text-[10px] tracking-[0.25em] text-white/70 uppercase transition hover:border-white/50"
+          >
+            {COPY.finale.beginAgain}
+          </button>
+        </div>
+      </div>
+    );
   }
 
   return (
@@ -65,6 +92,22 @@ export function FinaleScene() {
               </p>
             ))}
             <p className="mt-6 whitespace-pre-line text-base text-white/60">{finalMessage}</p>
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
+              <button
+                type="button"
+                onClick={() => setScene("return")}
+                className="rounded-full border border-white/20 px-6 py-3 text-[10px] tracking-[0.25em] text-white/70 uppercase transition hover:border-white/50"
+              >
+                {COPY.finale.readEnding}
+              </button>
+              <button
+                type="button"
+                onClick={clearJourney}
+                className="rounded-full border border-white/20 px-6 py-3 text-[10px] tracking-[0.25em] text-white/70 uppercase transition hover:border-white/50"
+              >
+                {COPY.finale.beginAgain}
+              </button>
+            </div>
           </motion.div>
         )}
       </div>

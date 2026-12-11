@@ -1,6 +1,6 @@
 # Future Echo — Project Status vs. Build Plan
 
-_Updated: 11 December 2026, by direct audit (not by reading the older completion docs at face value)._
+_Updated: 11 December 2026, by direct audit (not by reading the older completion docs at face value). Phase 2 (Stage 2 experience architecture) closed the same day; see `docs/04-production-planning/stage-2-experience-architecture/2.12-stage-2-completion.md`._
 _This file is the one to trust where it disagrees with Stage 9–12 docs inside `future-echo/docs/`._
 
 > The work queue lives in [`docs/status/`](docs/status/README.md): one file per stage, with each stage's missing work as checkboxes. This file is the snapshot; that folder is the backlog.
@@ -13,16 +13,17 @@ Three layers, only one of which is the product:
 |---|---|---|
 | `docs/` | 105-file planning corpus: discovery → narrative Bibles → Stages 0–7 architecture/intelligence docs + phase status backlog | Written and internally cross-checked (contradiction passes exist). Planning, not code. |
 | `demo/` | Framework-free vanilla-JS prototype ("throwaway-but-arguable" per its README) | **Working and tested: 118/118 unit tests pass.** The most rigorously tested code in the repo. |
-| `future-echo/` | The real product: Next.js 16 + React 19 + TypeScript + Tailwind 4, ~5,400 LOC in `src/` | **Builds, typechecks, lints clean, 11 narrative tests pass.** No scene/UI tests yet. |
+| `future-echo/` | The real product: Next.js 16 + React 19 + TypeScript + Tailwind 4, ~5,400 LOC in `src/` | **Builds, typechecks, lints clean, 22 tests pass** (11 narrative + 11 flow). No scene/UI tests yet. |
 
-The experience: Opening → Observatory → Reflection (5 inputs: dream, fear, path, habit, age) → Constellation → Fracture → Future selection (Familiar / Brave / Waiting) → Waiting Room (Lost Futures) → Echo (future-self dialogue) → Letter → Promise → Time Capsule → Finale. All ten scenes exist and are lazy-loaded through `experience-orchestrator.tsx` behind an error boundary, with localStorage autosave/restore, a `NEXT_PUBLIC_DEMO_MODE` seeded-profile mode, procedural WebAudio scene themes, and reduced-motion + print styles.
+The experience: Opening → Observatory → Reflection (5 inputs: dream, fear, path, habit, age) → Constellation → Fracture → Future selection (Familiar / Brave / Waiting) → Waiting Room (Lost Futures) → Echo (future-self dialogue) → Letter → Promise → Time Capsule → Finale → Return visit. All eleven scenes exist and are lazy-loaded through `experience-orchestrator.tsx` behind an error boundary, with localStorage autosave/restore, a `NEXT_PUBLIC_DEMO_MODE` seeded-profile mode, procedural WebAudio scene themes, and reduced-motion + print styles. Navigation is fail-closed (`src/experience/flow.ts`): every `setScene` consults the legal-transition map and entry guards, and a sealed capsule lands a returning user on the return-visit scene instead of replaying the flow.
 
 ## Verification performed for this audit
 
 - `future-echo`: `npm install`, then `next build` ✓ (`/` and `/_not-found`, static), `eslint src --max-warnings=0` ✓, `tsc --noEmit` ✓ **after** build-generated `.next/types` exist. On a fresh clone `tsc` fails on `LayoutProps` in `src/app/layout.tsx` until `next typegen` (or a build) has run — CI now runs typegen first. This is a Next 16 route-types quirk, not a code defect, but it means the old "typecheck passes" claim only held on a tree that had already been built.
-- `future-echo`: `npm test` → **11 narrative tests pass** (630 letter variants, 630 Echo permutations, voice bans, timing, demo-snapshot parity).
+- `future-echo`: `npm test` → **22 tests pass** (11 narrative: 630 letter variants, 630 Echo permutations, voice bans, timing, demo-snapshot parity; 11 flow: budgets 780/815/480, audits, transition map, fail-closed guards, resume derivation, return-visit model, pacing).
 - `demo`: `node --test engine/*.test.mjs scripts/scene-engine.test.mjs plan/*.test.mjs system/*.test.mjs screens/*.test.mjs` → **118 passed, 0 failed** (115 original + 3 narrative-parity tests).
-- Not done: no browser run of the Next app this session, no screenshot re-capture, no audio listened to, no mobile/device pass, no Lighthouse run. Claims below about scenes are from code inspection + successful production build, not visual QA.
+- Browser (production build, CDP-driven real clicks): fresh load lands on Opening; a seeded sealed capsule lands on the return visit (Visit 2 · Progress, sealed promise, 29-day countdown); “Read the ending” reaches the finale; “Begin again” clears the capsule and returns to Opening while preserving the visit count; Opening “Continue” reaches the Observatory. The full first-journey walk (reflection → letter → promise) was not driven through the browser; its guards/audits are unit-tested.
+- Not done: no screenshot re-capture, no audio listened to, no mobile/device pass, no Lighthouse run. Scene claims not listed above are from code inspection + successful production build + unit tests, not visual QA.
 
 ## Stage-by-stage: plan vs. reality (Master Execution Plan, Stages 0–12)
 
@@ -30,7 +31,7 @@ The experience: Opening → Observatory → Reflection (5 inputs: dream, fear, p
 |---|---|---|---|
 | 0 Validation & scope lock | Contradiction review, scope lock, judge-journey audit | Done in `docs/04-production-planning/stage-0-validation/`; Tier A–D scope is explicit and the app matches Tier A closely | ✅ Done |
 | 1 Narrative production | Screenplay, Echo dialogue engine, letter system, copy system | Screenplay parts 1–6 + dialogue/letter/copy docs written. The app now has a canonical store (`src/content/`), a nine-turn Echo that quotes the dream, eight-block letters (405–437 words across 630 validated variants), centralized copy/timing, and a generated `demo/data/canonical-content.json`. Demo runtime remains frozen; its tests enforce parity. | ✅ Done — close-out in `stage-1-narrative-production/1.0-stage-1-completion.md` |
-| 2 Experience architecture | Flow, IA, emotion, personalization, AI, state, data, failure, replay | Fully documented (2.1–2.11). Demo engine implements it faithfully. App implements flow/state/data; **replay/return-journey (2.9) is not in the app** — no visit counter, no return-visit scene (demo has it) | ✅ Docs + demo; ⚠️ app missing return journey |
+| 2 Experience architecture | Flow, IA, emotion, personalization, AI, state, data, failure, replay | Fully documented (2.1–2.11). Demo engine implements it faithfully. App now implements it too: fixed scene order + chapters/emotions/budgets (`src/experience/flow.ts`), fail-closed guards and legal-transition map in the store, flow/emotion audits enforced by app tests, judge-cut pacing measured per run, and the 2.9 return visit (`ReturnScene`) driven by the sealed capsule. | ✅ Done — close-out in `2.12-stage-2-completion.md`; full first-journey browser walk tracked under Stage 10 |
 | 3 Visual design system | Art direction, design system, illustration, motion bible | Documented (3.1–3.5); demo `system/` encodes tokens as tested code. App has its own Tailwind theme in `globals.css` — parallel token system, not shared with demo FEDS tokens | ✅ Docs + demo; ⚠️ app tokens diverge |
 | 4 UX / screen design | Wireframes → hi-fi screens → prototype | Documented (4.1–4.4); demo `screens/` registry (17 screens) + frames s00–s14 are the prototype. Hi-fi screens are HTML frames, not Figma | ✅ As prototype; demo explicitly not the product |
 | 5 Technical architecture | System, scene engine, state, AI orchestration, prompts, persistence, performance, security, analytics, deployment | 5.1–5.11 written. Demo closed 5.2/5.7/5.8/5.9 in prototype form (per 5.12). App: Zustand stores (11 files, plan said 4 — it grew), scene orchestrator (not the demo's guaranteed-order scene engine), localStorage persistence, particle budget, analytics store wired into Echo/Letter/Promise. **No deployment has ever been run; no live URL anywhere in the repo** | ⚠️ Partial — architecture exists, deployment simply not done |
@@ -45,7 +46,7 @@ The experience: Opening → Observatory → Reflection (5 inputs: dream, fear, p
 ### Scope-lock Tier check (Stage 0.3)
 
 - **Tier A (must exist):** All nine present in the app — Observatory, Identity Capture (exactly 5 inputs), Constellation, Fracture, Three Futures, Echo, Letter, Promise, Time Capsule (local only).
-- **Tier B (jury-wow):** Dynamic future rooms — partial (per-future accent colour/glow on selection cards; not distinct environments). Echo voice narration — **absent** (no TTS/speech anywhere). Adaptive visual metaphors by fear — not wired (Waiting Room atmosphere reacts to silence phase, not to the user's fear type). Letter reveal animation — present (Framer Motion reveal in `LetterRenderer`). Return journey — **absent in app**, present in demo.
+- **Tier B (jury-wow):** Dynamic future rooms — partial (per-future accent colour/glow on selection cards; not distinct environments). Echo voice narration — **absent** (no TTS/speech anywhere). Adaptive visual metaphors by fear — not wired (Waiting Room atmosphere reacts to silence phase, not to the user's fear type). Letter reveal animation — present (Framer Motion reveal in `LetterRenderer`). Return journey — **present in app** (Phase 2: sealed-capsule resume to `ReturnScene`, visit counter, countdown).
 - **Tier C:** Face aging, voice cloning, multi-year travel, social sharing — correctly cut; none attempted. No share affordance exists (Tier C, fine).
 - **Tier D (hard cuts):** Respected — no chat UI, no productivity features, no predictions, no personality-test framing. Promise validation exists (`promise-evaluator` + Zod reflection validation).
 
@@ -53,7 +54,7 @@ The experience: Opening → Observatory → Reflection (5 inputs: dream, fear, p
 
 1. **No live URL.** The repo has never been deployed (Stage 5.10/12 claim otherwise). Everything else is secondary to a judge being unable to open it.
 2. **No "AI" provider.** Fine as a design choice (deterministic engines, Stage 6.12 fallback-*is*-the-demo), but the app silently dropped the demo's guardrails/evaluation parity, and the fallback library in `modules/fallback/` was dead code. Either wire the guardrails into the app or state clearly that generation is fully authored.
-3. **Product app still has only one test suite.** The 11 narrative tests cover content, letters, Echo, timing and snapshot parity; scenes, stores, identity and promise logic are untested. The 118 demo tests test a different codebase. A reviewer still cannot distinguish "tested" from "compiles" for most of the app.
+3. **Product app still has only two test suites.** The 11 narrative tests cover content, letters, Echo, timing and snapshot parity, and the 11 Phase 2 flow tests cover budgets, audits, guards, resume derivation and pacing; scenes, stores (beyond the flow layer) and identity/promise UI logic remain untested. The 118 demo tests test a different codebase. A reviewer still cannot distinguish "tested" from "compiles" for most of the app's UI.
 4. **No release tag, no video.** Submission package is text-complete, artifact-incomplete.
 5. **Duplicated truth, partly resolved:** narrative copy now has one canonical store (`future-echo/src/content/`), exported to `demo/data/canonical-content.json`; the frozen demo engine still reads its own data, but parity tests catch rule drift. Design tokens remain duplicated (FEDS vs Tailwind theme).
 6. **Shipped dead weight (now removed):** stub `AudioManager` shadow (`audio/manager.ts` vs the real `audio-manager.ts`), unused re-export shims, unused `types/scene.ts`, orphaned `dialogue-library.ts`, 6 unused deps (`lenis`, `howler`, `@react-three/drei`, `@gsap/react`, `nanoid`, `clsx` — note: `three`/`@react-three/fiber`/`gsap`/`zod` *are* used), create-next-app SVG leftovers, byte-identical duplicate screenshots, empty `docs/README.md`, and a README that linked to `docs/architecture.md` (wrong case/path) and a nonexistent `.env.example`.
@@ -77,11 +78,19 @@ The experience: Opening → Observatory → Reflection (5 inputs: dream, fear, p
 - `npm test` (11 tests) + `npm run content:export` → `demo/data/canonical-content.json`; CI runs the suite; 3 demo parity tests added (demo now 118).
 - Close-out record: `docs/04-production-planning/stage-1-narrative-production/1.0-stage-1-completion.md`.
 
+### Phase 2 — experience architecture (same day)
+
+- `future-echo/src/experience/flow.ts` is the app's single navigation contract: fixed scene order (11 scenes incl. `return`), ten chapters with the 2.11 budgets (780 s documented / 815 s full / 480 s judge cut), `LEGAL_TRANSITIONS` + `ENTRY_GUARDS` (fail-closed), `deriveScene` resume ladder, `buildRunReport` pacing. Flow/emotion audits run in the app test suite.
+- The experience store is now guarded (returns `false` and leaves the scene unchanged on refusal), records history/dwell, and resumes on boot. A sealed capsule lands on the return visit; `clearJourney()` preserves the lifetime visit counter by design.
+- The real Promise scene is wired (placeholder deleted — Stage 7 S7-1 closed); dead shims `letter-generator`, `letter-evaluator`, `capsule-loader`, `FutureScene` removed. Promise/finale holds moved to `content/timing.ts`.
+- `npm test` → 22/22; demo suite 118/118; production build green. Browser-verified: fresh → Opening, sealed capsule → Return visit (sealed promise + countdown), Read the ending → Finale, Begin again → Opening (capsule cleared, visits preserved).
+- Close-out record: `docs/04-production-planning/stage-2-experience-architecture/2.12-stage-2-completion.md`.
+
 ## Recommended next steps (in order)
 
 1. Deploy `future-echo/` (Vercel or any static host — it's a single static route) and put the URL in the root README + Devpost draft. Tag `v1.0.0` for real this time.
 2. Port `demo/engine/guardrails.js` + banned-content audit into the app letter/echo path, or delete the claim. Wire or delete `modules/fallback/` — dead safety code is worse than none.
-3. Add a minimal app test suite: the pure engines in `src/modules/` are framework-free and testable today with `node --test` or Vitest; start with letter evaluator, promise evaluator, identity/fear/becoming.
+3. Add the remaining minimal app test suite: scene/store/UI coverage (reflection flow end to end in a browser, letter/promise scene logic, identity/fear/becoming derivation in the app stores); the full first-journey walkthrough is still undone. `src/modules/*` is framework-free and testable today with `node --test` or Vitest.
 4. ~~Pick one source of truth for copy~~ — done in Stage 1: `future-echo/src/content/` is canonical, `npm run content:export` updates the demo snapshot.
 5. Record a 60–120s demo video (script already in `future-echo/docs/DEMO_VIDEO_SCRIPT.md`) and run one real user session; attach notes to Stage 10 instead of asserting emotional QA.
 6. Decide on an actual model provider behind the Stage 6 prompt contracts (`demo/engine/prompts.js` already defines the schemas a model must return) — or pitch honestly as a deterministic narrative engine.

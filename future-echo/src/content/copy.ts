@@ -138,7 +138,7 @@ export const COPY = {
     fallbackAction: "take one small step",
   },
 
-  finale: {
+    finale: {
     lines: [
       "Every future begins as a possibility.",
       "Every possibility begins as a choice.",
@@ -146,6 +146,21 @@ export const COPY = {
     ],
     message: "See you soon.\n\n— Your Echo",
     promiseInConstellation: "Your promise is now part of your constellation.",
+    readEnding: "Read the ending",
+    beginAgain: "Begin again",
+  },
+
+  return: {
+    eyebrow: "Welcome back",
+    sealedPromise: "Your sealed promise",
+    capsuleSealed: "Your capsule is sealed.",
+    capsuleReady: "Your capsule is ready to open.",
+    daysUntil: "days until your capsule opens.",
+    dayUntil: "day until your capsule opens.",
+    readEnding: "Read the ending",
+    beginAgain: "Begin again",
+    missingHeadline: "There is no sealed capsule to return to yet.",
+        beginJourney: "Begin",
   },
 
   errors: {

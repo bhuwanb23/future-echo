@@ -18,6 +18,18 @@ export const ECHO_TURN_MS = 6000;
 /** The letter marks itself read after this long, without blocking the user. */
 export const LETTER_READ_MARKER_MS = 9000;
 
+/** How long the promise star holds after a valid promise is made. */
+export const PROMISE_STAR_HOLD_MS = 6000;
+
+/** How long the capsule launch holds before the finale begins. */
+export const PROMISE_LAUNCH_HOLD_MS = 6000;
+
+/** How long the finale observatory holds before the ending lines appear. */
+export const FINALE_OBSERVATORY_MS = 4000;
+
+/** How long the finale ending lines hold before the screen rests dark. */
+export const FINALE_ENDING_MS = 10000;
+
 export const FRACTURE_DURATIONS = {
   stable: 4000,
   vibrating: 3000,

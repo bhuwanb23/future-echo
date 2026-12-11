@@ -21,14 +21,14 @@ Size: **S** under a day · **M** one to three days · **L** more than three days
 
 | Stage | File | Status | Blocking issue |
 |---|---|---|---|
-| 0 | [Validation & Scope](stage-00-validation.md) | ⚠️ Analysis done, gate conditional | Tier A 7/9 — promise screen unwired |
+| 0 | [Validation & Scope](stage-00-validation.md) | ⚠️ Analysis done, gate conditional | Tier A 7/9 — re-run gate now that the flow is reachable |
 | 1 | [Narrative Production](stage-01-narrative.md) | ✅ Done | Canonical `src/content`, nine-turn Echo, 630-variant letters; demo runtime frozen |
-| 2 | [Experience Architecture](stage-02-experience-architecture.md) | ⚠️ Partial | No return visit in the app; no state guards |
+| 2 | [Experience Architecture](stage-02-experience-architecture.md) | ✅ Done | Full flow reachable; return visit + fail-closed guards; 22 app tests |
 | 3 | [Visual Design System](stage-03-visual-design-system.md) | ⚠️ Parallel systems | App uses ad-hoc tokens, not FEDS |
 | 4 | [UX & Screen Design](stage-04-ux-screen-design.md) | ⚠️ Prototype only | No Figma artifact, no mobile pass |
 | 5 | [Technical Architecture](stage-05-technical-architecture.md) | ⚠️ Partial | Never deployed |
 | 6 | [AI Intelligence](stage-06-ai-intelligence.md) | ❌ Regressed in app | Guardrails and fallbacks absent from the shipped app |
-| 7 | [Development](stage-07-development.md) | ⚠️ Built, blocked | Promise → capsule → finale unreachable |
+| 7 | [Development](stage-07-development.md) | ⚠️ Built | Promise scene wired (Phase 2); scene/store/UI tests still thin |
 | 8 | [Polish](stage-08-polish.md) | ⚠️ Procedural only | Zero audio assets vs 7 in the manifest |
 | 9 | [Judge Experience](stage-09-judge-experience.md) | ⚠️ Text done | No video, stale screenshots |
 | 10 | [Evaluation & Testing](stage-10-evaluation-testing.md) | ❌ Asserted | No app tests, no a11y run, no user sessions |
@@ -39,14 +39,15 @@ Size: **S** under a day · **M** one to three days · **L** more than three days
 
 Dependencies decide the order, not the stage numbers:
 
-1. **Stage 7 blocker first** — make the full journey reachable. Everything downstream (demo video, screenshots, QA, judging) is invalid while the last three scenes cannot be entered.
-2. **Stage 5 deployment** — a live URL unblocks Stage 9, 11 and 12 at once.
-3. **Stage 6 guardrails + fallbacks** — the submission claims safety and fallback behaviour that the shipped app does not have.
-4. **Stage 10 tests and accessibility** — the smallest honest evidence base before submission.
-5. ~~**Stage 1 copy source of truth**~~ — done: edit `future-echo/src/content/` and run `npm run content:export`.
-6. Stages 3, 4, 8, 9, 11, 12 — polish and packaging, once the experience is trustworthy.
+1. ~~**Stage 7 blocker first — make the full journey reachable**~~ — done in Phase 2: the real Promise scene is wired, the placeholder deleted, and Promise → Capsule → Finale is browser-verified.
+2. ~~**Stage 2 guards + return visit**~~ — done in Phase 2 (`src/experience/flow.ts`, `ReturnScene`); see `2.12-stage-2-completion.md`.
+3. **Stage 5 deployment** — a live URL unblocks Stage 9, 11 and 12 at once.
+4. **Stage 6 guardrails + fallbacks** — the submission claims safety and fallback behaviour that the shipped app does not have.
+5. **Stage 10 tests and accessibility** — the smallest honest evidence base before submission.
+6. ~~**Stage 1 copy source of truth**~~ — done: edit `future-echo/src/content/` and run `npm run content:export`.
+7. Stages 3, 4, 8, 9, 11, 12 — polish and packaging, once the experience is trustworthy.
 
-Stage 0's analysis is complete; its gate re-runs automatically after the Stage 7 fix. Stage 2 is mostly closed apart from the return visit and state guards.
+Stage 0's analysis is complete; its gate re-runs automatically now that the flow is reachable. Stage 2 is closed; the remaining full first-journey browser walkthrough is tracked under Stage 10.
 
 ## Rule
 

@@ -16,6 +16,7 @@ import { createPromiseStar } from "./promise-star";
 import { createCapsule, saveCapsule } from "./time-capsule";
 import { SharedConstellation } from "@/components/narrative/shared-constellation";
 import { COPY } from "@/content/copy";
+import { PROMISE_STAR_HOLD_MS, PROMISE_LAUNCH_HOLD_MS } from "@/content/timing";
 
 export function PromiseScene() {
   const setScene = useExperienceStore((state) => state.setScene);
@@ -85,7 +86,7 @@ export function PromiseScene() {
     setIssues([]);
     setStage("star");
 
-    window.setTimeout(() => setStage("capsule"), 6000);
+    window.setTimeout(() => setStage("capsule"), PROMISE_STAR_HOLD_MS);
   };
 
   const handleSelectDays = (days: number) => {
@@ -111,7 +112,7 @@ export function PromiseScene() {
     window.setTimeout(() => {
       track("experience_completed");
       setScene("finale");
-    }, 6000);
+    }, PROMISE_LAUNCH_HOLD_MS);
   };
 
   return (

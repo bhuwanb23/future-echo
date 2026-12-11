@@ -276,7 +276,21 @@
         "The rest is up to you."
       ],
       "message": "See you soon.\n\n— Your Echo",
-      "promiseInConstellation": "Your promise is now part of your constellation."
+      "promiseInConstellation": "Your promise is now part of your constellation.",
+      "readEnding": "Read the ending",
+      "beginAgain": "Begin again"
+    },
+    "return": {
+      "eyebrow": "Welcome back",
+      "sealedPromise": "Your sealed promise",
+      "capsuleSealed": "Your capsule is sealed.",
+      "capsuleReady": "Your capsule is ready to open.",
+      "daysUntil": "days until your capsule opens.",
+      "dayUntil": "day until your capsule opens.",
+      "readEnding": "Read the ending",
+      "beginAgain": "Begin again",
+      "missingHeadline": "There is no sealed capsule to return to yet.",
+      "beginJourney": "Begin"
     },
     "errors": {
       "title": "Something went wrong.",
@@ -420,6 +434,10 @@
     "echoArrivalMs": 1200,
     "echoTurnMs": 6000,
     "letterReadMarkerMs": 9000,
+    "promiseStarHoldMs": 6000,
+    "promiseLaunchHoldMs": 6000,
+    "finaleObservatoryMs": 4000,
+    "finaleEndingMs": 10000,
     "fractureDurations": {
       "stable": 4000,
       "vibrating": 3000,
