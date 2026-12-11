@@ -13,6 +13,7 @@ This folder is the design and production record behind the product in [`../futur
 
 Key entry points:
 
+- Phase-by-phase backlog with missing work: [`status/README.md`](status/README.md)
 - Master plan: [`04-production-planning/master-execution-plan.md`](04-production-planning/master-execution-plan.md)
 - Scope lock (Tier A–D): [`04-production-planning/stage-0-validation/scope-lock-product-blueprint.md`](04-production-planning/stage-0-validation/scope-lock-product-blueprint.md)
 - MVP build order: [`06-development/stage-7-engineering-execution/7.11-mvp-build-order.md`](06-development/stage-7-engineering-execution/7.11-mvp-build-order.md)

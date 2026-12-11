@@ -3,6 +3,8 @@
 _Updated: 11 December 2026, by direct audit (not by reading the older completion docs at face value)._
 _This file is the one to trust where it disagrees with Stage 9–12 docs inside `future-echo/docs/`._
 
+> The work queue lives in [`docs/status/`](docs/status/README.md): one file per stage, with each stage's missing work as checkboxes. This file is the snapshot; that folder is the backlog.
+
 ## What this repo actually is
 
 Three layers, only one of which is the product:
