@@ -15,6 +15,7 @@
 - [ ] **P1 · S — Video link and assets.** Devpost requires the video; the script exists, the recording does not (Stage 9).
 - [ ] **P1 · S — Complete the Devpost fields.** Built-with list must match `package.json` (drop removed deps), team/author details, "try it out" instructions verified on a clean machine (`git clone` → `npm ci` → `npm run build` → start), and the demo-mode note.
 - [ ] **P1 · S — State the deterministic-engine position in the submission.** The pitch implies AI generation; the shipped product is authored engines with no model. Say it plainly ("no model at runtime; the narrative engine is deterministic and the fallback is the demo") so the technical judge does not discover it as a gap.
+- [ ] **P1 · S — Fix the "AI-powered" claim.** Lead with the three-part statement: handcrafted narrative, deterministic multi-stage personalization engine, no model at request time. "AI-powered" as the opening claim is unsupported by the build and contradicts the in-world fiction that the Echo is not an AI (`0.7-contradiction-re-review.md` §12).
 - [ ] **P2 · S — Judge-facing repository polish.** Pin the two or three files worth reading (`STATUS.md`, `docs/status/README.md`, `src/modules/`), verify all relative links resolve, and confirm the repo has a description, topics and a screenshot in the About panel.
 
 ## Definition of done
